@@ -1053,14 +1053,15 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .flybook{box-shadow:none!important}
 
 /* desktop: real phone frame drawn over the app (9-slice, so height can flex without bending the corners) */
-.phone{position:relative;display:flex;flex-direction:column;align-items:center;flex:none;height:min(844px,calc(100vh - 150px));min-height:560px;margin:51px 0 43px}
+/* the phone is always laid out at a real 390x844 and scaled as one piece, so short screens get a smaller phone, never a squashed one */
+.phone{--s:1;position:relative;display:flex;flex-direction:column;align-items:center;flex:none;width:390px;height:844px;transform:scale(var(--s));transform-origin:50% 0;margin:calc(51px * var(--s)) 0 calc(43px * var(--s) - 844px * (1 - var(--s)))}
 .phone .device{height:100%!important;min-height:0!important;width:390px;border:0!important;border-radius:58px!important;box-shadow:none!important;background:#000}
 .pframe{position:absolute;z-index:30;pointer-events:none;top:-51px;left:calc(50% - 195px - 39px);width:calc(390px + 39px + 41px);height:calc(100% + 51px + 43px);box-sizing:border-box;
   border-style:solid;border-width:122px 41px 122px 39px;border-image:url(phone-frame.webp) 230 77 230 74 stretch}
 .phone::before{content:"";position:absolute;z-index:-1;top:-40px;bottom:-30px;left:calc(50% - 215px);width:430px;border-radius:80px;box-shadow:0 40px 90px -30px rgba(10,30,30,.45)}
 .sbar{padding-left:30px!important;padding-right:26px!important}
 @media (max-width:520px){
-  .phone{height:100%;min-height:0;margin:0;width:100%}
+  .phone{height:100%;min-height:0;margin:0;width:100%;transform:none}
   .phone .device{width:100%;border-radius:0!important}
   .pframe,.phone::before{display:none}
   .sbar{padding-left:18px!important;padding-right:12px!important}
@@ -2025,5 +2026,25 @@ var tt=0;function say(m){toast.textContent=m;toast.classList.add('on');clearTime
 })();
 </script>
 
+<script>
+/* desktop: scale the whole phone to fit the window, keeping its real proportions */
+(function(){
+  var ph=document.querySelector('.phone');if(!ph)return;var s=1;
+  function fit(){
+    var mob=matchMedia('(max-width:520px)').matches;
+    s=mob?1:Math.min(1,(innerHeight-40-46)/(844+51+43),(innerWidth-32)/470);
+    s=Math.max(.5,Math.round(s*1000)/1000);ph.style.setProperty('--s',s);
+  }
+  fit();addEventListener('resize',fit);
+  /* animations measure positions with getBoundingClientRect and move things inside the phone,
+     so report rects in the phone's own (unscaled) space */
+  var gb=Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect=function(){
+    var r=gb.call(this);if(s===1||this===ph||!ph.contains(this))return r;
+    var o=gb.call(ph),x=o.left+(r.left-o.left)/s,y=o.top+(r.top-o.top)/s,w=r.width/s,h=r.height/s;
+    return new DOMRect(x,y,w,h);
+  };
+})();
+</script>
 </body>
 </html>
