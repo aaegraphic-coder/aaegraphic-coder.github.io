@@ -12,11 +12,12 @@
     codingzones:{img:'forest',y:26,s:60},
     edvora:{img:'ocean',y:58,s:64},
     talentvis:{img:'desert',y:30,s:48},
+    jalan:{img:'jalan',y:62,s:54},
     atelier:{img:'crystal',y:72,s:46},
     sevima:{img:'peach',y:38,s:58},
     wallet:{img:'lava',y:64,s:44}
   };
-  var JIT=[0,.18,-.12,.1,-.16,.14,-.08,.06];  /* small sideways jitter so spacing is uneven */
+  var JIT=[0,.18,-.12,.1,-.16,.14,-.08,.06,-.1];  /* small sideways jitter so spacing is uneven */
 
   var mq=matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
