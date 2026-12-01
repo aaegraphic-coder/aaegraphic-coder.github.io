@@ -227,7 +227,8 @@ function aimBone(bone,restDir,worldDir,parentWorldQ){inv.copy(parentWorldQ).inve
 const UP_LEN=R.E.distanceTo(R.S),FO_LEN=R.Wr.distanceTo(R.E);
 const clampS=v=>Math.max(.72,Math.min(1.15,v));
 let yawDeg=0;
-function pose(P){
+const dbg=[];function debugMarks(P){if(!window.__dbg)return;const ks=['ls','rs','le','re','lw','rw'];if(!dbg.length)ks.forEach(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(6,8,6),new THREE.MeshBasicMaterial({color:0x00aaff,depthTest:false}));m.renderOrder=9;scene.add(m);dbg.push(m)});ks.forEach((k,i)=>dbg[i].position.copy(P[k]))}
+function pose(P){debugMarks(P);
   if(!skinned)return;skinned.visible=true;
   const sm=P.ls.clone().add(P.rs).multiplyScalar(.5),hm=P.lh.clone().add(P.rh).multiplyScalar(.5);
   const X=P.rs.clone().sub(P.ls),width=X.length();X.normalize();
@@ -235,9 +236,17 @@ function pose(P){
   m4.makeBasis(X,Y,Z);const rq=new THREE.Quaternion().setFromRotationMatrix(m4);
   const k=width*SIZES[size].k*1.12/REST_SW;
   const [root,uL,fL,uR,fR]=bones;
-  root.quaternion.copy(rq);root.scale.setScalar(k);root.position.copy(sm).add(Y.clone().multiplyScalar(-width*.08));
-  const qUR=aimBone(uR,restUp,P.re.clone().sub(P.rs),rq);aimBone(fR,restFo,P.rw.clone().sub(P.re),qUR);
-  const qUL=aimBone(uL,restUpL,P.le.clone().sub(P.ls),rq);aimBone(fL,restFoL,P.lw.clone().sub(P.le),qUL);
+  if(mode==='live'&&skinned.userData.q){root.quaternion.copy(skinned.userData.q).slerp(rq,.55)}else root.quaternion.copy(rq);skinned.userData.q=root.quaternion.clone();root.scale.setScalar(k);root.position.copy(sm).add(Y.clone().multiplyScalar(-width*.08));
+  const rq2=root.quaternion.clone();
+  // root the sleeves at your real shoulder joints (a touch outward, where the seam sits), not the knit's own shoulders
+  root.updateMatrixWorld(true);const rootInv=root.matrixWorld.clone().invert();
+  const Xs=P.rs.clone().sub(P.ls).normalize();
+  uR.position.copy(P.rs.clone().add(Xs.clone().multiplyScalar(width*.05)).applyMatrix4(rootInv));
+  uL.position.copy(P.ls.clone().add(Xs.clone().multiplyScalar(-width*.05)).applyMatrix4(rootInv));
+  const qUR=aimBone(uR,restUp,P.re.clone().sub(P.rs),rq2);aimBone(fR,restFo,P.rw.clone().sub(P.re),qUR);
+  const qUL=aimBone(uL,restUpL,P.le.clone().sub(P.ls),rq2);aimBone(fL,restFoL,P.lw.clone().sub(P.le),qUL);
+  // ease the sleeves toward the new pose so small detector jitter doesn't shake the fabric
+  if(mode==='live')for(const b of [uR,fR,uL,fL]){const q=b.userData.q;if(q){const t=b.quaternion.clone();b.quaternion.copy(q).slerp(t,.5)}b.userData.q=b.quaternion.clone()}
   // match sleeve lengths to the person's arms so the elbow bends in the right place
   for(const [u,f,S,E,Wr] of [[uR,fR,P.rs,P.re,P.rw],[uL,fL,P.ls,P.le,P.lw]]){const su=clampS(S.distanceTo(E)/(UP_LEN*k)),sf=clampS(E.distanceTo(Wr)*1.1/(FO_LEN*k));u.scale.setScalar(su);f.scale.setScalar(sf/su)}
   yawDeg=Math.round(Math.atan2(Z.x,Z.z)*180/Math.PI);$('deg').textContent=yawDeg+'°';$('dial').style.left=(50+Math.max(-90,Math.min(90,yawDeg))/90*50)+'%';
@@ -301,20 +310,30 @@ async function startCamera(){
     st.textContent=(e&&e.name==='NotAllowedError')?'Camera access was blocked. Allow it in your browser, or watch the demo.':(e&&e.name==='NotFoundError')?'No camera found. Try the demo instead.':'The mirror could not start here. Try the demo, or open it in Chrome on a laptop.'}
 }
 const lumC=document.createElement('canvas');lumC.width=32;lumC.height=18;const lumX=lumC.getContext('2d',{willReadFrequently:true});
-let frame=0,last=-1,sm=null,lost=0,hold={n:null,t:0},cool=0;
+let frame=0,last=-1,sm=null,lost=0,hold={n:null,t:0},cool=0,ppm=0,backFacing=false;
 function toPx(l,wl,pxPerM){return new THREE.Vector3(cover.x+(1-l.x)*cover.w,-(cover.y+l.y*cover.h),-(wl.z)*pxPerM)}
 function liveFrame(){
   if(video.currentTime===last){renderer.render(scene,cam);return}last=video.currentTime;const now=performance.now();frame++;
   const r=poseLm.detectForVideo(video,now);let P=null;
   if(r.landmarks&&r.landmarks[0]&&r.worldLandmarks&&r.worldLandmarks[0]){const l=r.landmarks[0],w=r.worldLandmarks[0];
     if((l[11].visibility??1)>.5&&(l[12].visibility??1)>.5){
-      // pixels per metre from the 2D vs 3D distance between the shoulders
-      const d2=Math.hypot((l[11].x-l[12].x)*cover.w,(l[11].y-l[12].y)*cover.h),d3=Math.hypot(w[11].x-w[12].x,w[11].y-w[12].y)||.3;const ppm=d2/d3;
-      const J=i=>toPx(l[i],w[i],ppm);
-      P={ls:J(12),rs:J(11),le:J(14),re:J(13),lw:J(16),rw:J(15),lh:J(24),rh:J(23)};
-      if((l[23].visibility??1)<.4||(l[24].visibility??1)<.4){const wd=P.rs.clone().sub(P.ls).length();const m=P.ls.clone().add(P.rs).multiplyScalar(.5);P.lh=m.clone().add(new THREE.Vector3(-wd*.36,-wd*1.25,0));P.rh=m.clone().add(new THREE.Vector3(wd*.36,-wd*1.25,0))}
-      P.lhand=J(20).add(P.lw).multiplyScalar(.5);P.rhand=J(19).add(P.rw).multiplyScalar(.5);
-      if(sm){for(const k in P){const a=sm[k],b=P[k],t=Math.min(1,.35+a.distanceTo(b)/70);P[k]=a.clone().lerp(b,t)}}sm=P;lost=0}}
+      // facing away? the detector then tends to swap left and right, so swap them back
+      const face=Math.max(l[0].visibility??1,l[2].visibility??1,l[5].visibility??1);
+      backFacing=backFacing?face<.6:face<.3;
+      // mirrored view: facing the camera, landmark 11 (your left) is on the left of the screen
+      const A=backFacing?{ls:12,rs:11,le:14,re:13,lw:16,rw:15,lh:24,rh:23,li:20,ri:19}:{ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,li:19,ri:20};
+      // 3D in our frame (mirrored x, y up, z toward the viewer), from the metric world landmarks
+      const W3=i=>new THREE.Vector3(-w[i].x,-w[i].y,-w[i].z),S2=i=>new THREE.Vector3(cover.x+(1-l[i].x)*cover.w,-(cover.y+l[i].y*cover.h),0);
+      const wsm=W3(A.ls).add(W3(A.rs)).multiplyScalar(.5),shoulderM=W3(A.ls).distanceTo(W3(A.rs))||.35;
+      // scale: learn pixels-per-metre while you face the camera, then keep it while you turn
+      const d2=S2(11).distanceTo(S2(12)),yawNow=Math.abs(Math.atan2(W3(A.rs).z-W3(A.ls).z,W3(A.rs).x-W3(A.ls).x));
+      if(!ppm||(yawNow<.45&&!backFacing))ppm=ppm?ppm*.9+(d2/shoulderM)*.1:d2/shoulderM;
+      const anchor=S2(11).add(S2(12)).multiplyScalar(.5);
+      const J=i=>W3(i).sub(wsm).multiplyScalar(ppm).add(anchor);
+      P={ls:J(A.ls),rs:J(A.rs),le:J(A.le),re:J(A.re),lw:J(A.lw),rw:J(A.rw),lh:J(A.lh),rh:J(A.rh)};
+      // hands for occlusion come straight from the 2D picture
+      P.lhand=S2(A.li).add(S2(A.lw)).multiplyScalar(.5);P.rhand=S2(A.ri).add(S2(A.rw)).multiplyScalar(.5);
+      if(sm){for(const k in P){const a=sm[k],b=P[k],t=Math.min(1,.45+a.distanceTo(b)/60);P[k]=a.clone().lerp(b,t)}}sm=P;lost=0}}
   if(!P){if(!lost)lost=now;if(now-lost<500)P=sm;else{sm=null;if(skinned)skinned.visible=false;if(now-lost>1500)feedback('🧍 Step back so your shoulders are in view')}}
   if(P)pose(P);
   if(seg&&frame%2===0){try{const s=seg.segmentForVideo(video,now+.5);const cm=s.categoryMask;if(cm){uploadMask(cm.getAsUint8Array(),cm.width,cm.height);cm.close()}}catch(e){}}
