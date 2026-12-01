@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSSA Mirror 3D – Holiday Knit Try-On | Angga Ady Ermawan</title>
+<meta name="description" content="Concept: a 3D virtual try-on. A rigged knit sweater follows your body through the webcam, so it stays on when you turn. Portfolio prototype by Angga Ady Ermawan.">
+<meta name="author" content="Angga Ady Ermawan">
+<meta name="theme-color" content="#EDEAE4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDEAE4;--ink:#141414;--mute:#6E6A63;--line:rgba(20,20,20,.12);--card:#F7F5F1;--red:#8E1F24;--ok:#2F7D5B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:16px;padding:18px 28px}
+.brand{font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:.28em;text-decoration:none;color:var(--ink)}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag b{color:var(--red);font-weight:600}
+.sp{flex:1}
+.back{font-size:12.5px;color:var(--mute);text-decoration:none}
+.bag{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:rgba(247,245,241,.8);font-size:13px}
+.bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px}
+.bag.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.08)}}
+
+.stage{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.mirror{position:relative;margin:76px 0 24px 28px;border-radius:22px;overflow:hidden;background:#D9D5CD}
+.mirror canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.label{position:absolute;left:16px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(20,20,20,.55);color:#fff;font-size:11.5px;backdrop-filter:blur(6px)}
+.label i{width:7px;height:7px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.25)}
+.label.demo i{background:#9AA0A6;box-shadow:none}
+.turn{position:absolute;left:50%;top:14px;z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(247,245,241,.85);font-size:12px;color:var(--ink)}
+.turn .dial{position:relative;width:52px;height:6px;border-radius:999px;background:rgba(20,20,20,.12)}
+.turn .dial i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red);left:50%;transition:left .1s}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.flash.go{animation:fl .5s ease-out}@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.gfb{position:absolute;left:50%;bottom:22px;z-index:5;transform:translate(-50%,14px);opacity:0;padding:9px 16px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font-size:13.5px;transition:opacity .2s,transform .25s;white-space:nowrap}
+.gfb.show{opacity:1;transform:translate(-50%,0)}
+.ai-note{position:absolute;right:14px;bottom:12px;z-index:3;font-size:10.5px;color:rgba(20,20,20,.6);background:rgba(247,245,241,.75);padding:3px 8px;border-radius:999px}
+
+.panel{margin:76px 28px 24px 20px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600}
+.pname{margin:8px 0 2px;font:400 32px/1.05 "Instrument Serif",Georgia,serif}
+.pprice{color:var(--mute)}
+.pdesc{margin:12px 0 0;color:var(--mute);font-size:13px}
+.opt-h{display:flex;justify-content:space-between;margin:16px 0 8px;font-size:12px;color:var(--mute)}
+.opt-h b{color:var(--ink);font-weight:500}
+.sizes{display:flex;gap:8px}
+.sizes button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:500}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add{margin-top:16px;width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+.add.done{background:var(--ok)}
+.legend h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;font-size:13px}
+.legend li i{font-style:normal;font-size:18px;text-align:center}
+.legend kbd{font:500 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute);background:#fff}
+.switch{display:block;text-align:center;font-size:13px;color:var(--mute)}
+.switch a{color:var(--ink)}
+
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .5s}
+.intro.hide{opacity:0;pointer-events:none}
+.intro-in{max-width:580px;text-align:center}
+.intro .brand{font-size:52px;display:block;margin-bottom:10px}
+.intro .kicker{display:block;margin-bottom:14px}
+.intro h1{margin:0 0 12px;font:400 44px/1.05 "Instrument Serif",Georgia,serif}
+.intro h1 em{font-style:italic}
+.intro p{margin:0 auto 22px;max-width:460px;color:var(--mute);font-size:15px}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.privacy{margin-top:18px!important;font-size:12.5px!important}
+.status{min-height:20px;margin-top:12px;font-size:13px;color:#B4261E}
+.note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:11.5px;color:var(--mute);text-align:center;width:calc(100% - 32px)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;z-index:6;color:var(--mute);font-size:13px;background:#D9D5CD}
+.loading[hidden]{display:none}
+@media (max-width:900px){body{overflow:auto}.stage{position:static;display:block;padding-top:70px}.mirror{margin:0 16px;height:70vh}.panel{margin:14px 16px 40px}.top{position:absolute;padding:16px}.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">OSSA</a>
+  <span class="tag">Mirror 3D · <b>Holiday edit</b></span>
+  <span class="sp"></span>
+  <a class="back" href="/index.html#work">Angga&rsquo;s portfolio</a>
+  <span class="bag" id="bag" aria-live="polite">Bag <b id="bagn">0</b></span>
+</header>
+
+<main class="stage">
+  <section class="mirror" id="mirror" aria-label="3D mirror">
+    <span class="label" id="modeLabel"><i></i><span>Live</span></span>
+    <div class="turn" aria-hidden="true"><span>Turn</span><span class="dial"><i id="dial"></i></span><span id="deg">0°</span></div>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="gfb" id="gfb" role="status"></div>
+    <div class="flash" id="flash"></div>
+    <div class="loading" id="loading" hidden>Loading the 3D knit…</div>
+    <span class="ai-note">3D knit generated with AI (TRELLIS) · fictional brand</span>
+  </section>
+  <aside class="panel">
+    <div class="card">
+      <span class="kicker">Holiday edit · Women</span>
+      <h2 class="pname">Fair Isle Yoke Knit</h2>
+      <div class="pprice">Rp 899.000</div>
+      <p class="pdesc">A chunky red wool knit with a cream and navy Fair Isle yoke. Turn left and right to see it all the way round.</p>
+      <div class="opt-h"><span>Size</span><b id="sname">M</b></div>
+      <div class="sizes" id="sizes"></div>
+      <button class="add" id="add" type="button">Add to bag</button>
+    </div>
+    <div class="card legend"><h3>Try it</h3><ul>
+      <li><i aria-hidden="true">↔️</i><span>Turn your body<br><small style="color:var(--mute)">the knit turns with you</small></span><kbd>← →</kbd></li>
+      <li><i aria-hidden="true">💪</i><span>Raise or bend your arms<br><small style="color:var(--mute)">sleeves follow</small></span><kbd></kbd></li>
+      <li><i aria-hidden="true">👍</i><span>Thumbs up (hold)<br><small style="color:var(--mute)">add to bag</small></span><kbd>B</kbd></li>
+      <li><i aria-hidden="true">✌️</i><span>Peace sign (hold)<br><small style="color:var(--mute)">take a photo</small></span><kbd>P</kbd></li>
+    </ul></div>
+    <span class="switch">Prefer the shirt and blazer? <a href="./">Open OSSA Mirror 2D</a></span>
+  </aside>
+</main>
+
+<section class="intro" id="intro">
+  <div class="intro-in">
+    <span class="brand">OSSA</span>
+    <span class="kicker">Holiday edit · 3D</span>
+    <h1>A knit that <em>turns</em> with you</h1>
+    <p>The sweater is a real 3D model fitted to your body, so it stays on when you turn, raise your arms or lean in.</p>
+    <div class="btns"><button class="btn" id="startCam" type="button">Start the mirror</button><button class="btn ghost" id="startDemo" type="button">Watch a demo (no camera)</button></div>
+    <p class="privacy">Your camera stays on this device. Nothing is recorded or uploaded.</p>
+    <div class="status" id="status" role="alert"></div>
+  </div>
+  <p class="note">Concept prototype by Angga Ady Ermawan · fictional brand · garment image AI-generated, 3D model generated with TRELLIS · best in Chrome on a laptop, standing about 1.5 m back</p>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id);
+
+/* ---------- shop UI ---------- */
+const SIZES=[{n:'S',k:.94},{n:'M',k:1},{n:'L',k:1.07}];let size=1,bag=0,mode=null;
+function renderSizes(){$('sizes').innerHTML=SIZES.map((s,i)=>`<button type="button" aria-pressed="${i===size}" data-i="${i}">${s.n}</button>`).join('');$('sname').textContent=SIZES[size].n;$('sizes').querySelectorAll('button').forEach(b=>b.onclick=()=>{size=+b.dataset.i;renderSizes()})}
+renderSizes();
+function addToBag(){bag++;$('bagn').textContent=bag;const b=$('bag');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');const a=$('add');a.textContent='Added ✓';a.classList.add('done');clearTimeout(addToBag.t);addToBag.t=setTimeout(()=>{a.textContent='Add to bag';a.classList.remove('done')},1600)}
+$('add').onclick=addToBag;
+let gT=0;function feedback(t){const g=$('gfb');g.textContent=t;g.classList.add('show');clearTimeout(gT);gT=setTimeout(()=>g.classList.remove('show'),1200)}
+function takePhoto(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');feedback('✌️ Photo taken')}
+
+/* ---------- snow (holiday mood) ---------- */
+{const c=$('snow'),x=c.getContext('2d');let fl=[];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function sz(){c.width=c.clientWidth;c.height=c.clientHeight;fl=Array.from({length:Math.round(c.width/18)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.2,s:.3+Math.random()*.7}))}
+ addEventListener('resize',sz);sz();
+ (function f(){if(!reduce)requestAnimationFrame(f);x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.75)';for(const p of fl){p.y+=p.s;p.x+=Math.sin(p.y/40)*.3;if(p.y>c.height){p.y=-4;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}})()}
+
+/* ---------- three.js scene in pixel space ---------- */
+const mirror=$('mirror');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+mirror.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+let W=1,H=1;const cam=new THREE.OrthographicCamera(0,1,0,-1,-6000,6000);cam.position.z=3000;
+function resize(){const r=mirror.getBoundingClientRect();W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(W,H,false);cam.left=0;cam.right=W;cam.top=0;cam.bottom=-H;cam.updateProjectionMatrix();fitBg()}
+addEventListener('resize',resize);
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a7a6a,1.15);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xfff4ea,1.9);key.position.set(.4,.8,1);scene.add(key);
+const rim=new THREE.DirectionalLight(0xdfe8ff,.6);rim.position.set(-1,.3,-.6);scene.add(rim);
+
+/* background: mirrored camera, or a studio backdrop in the demo */
+let vw=1280,vh=720,cover={x:0,y:0,w:1,h:1};
+const bgMat=new THREE.MeshBasicMaterial({color:0xffffff,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bgMat);bg.renderOrder=-1;bg.position.z=-2900;scene.add(bg);
+function fitBg(){const s=Math.max(W/vw,H/vh);cover={w:vw*s,h:vh*s,x:(W-vw*s)/2,y:(H-vh*s)/2};bg.scale.set(-cover.w,cover.h,1);bg.position.set(cover.x+cover.w/2,-(cover.y+cover.h/2),-2900)}
+
+/* ---------- the garment: load + auto-rig ---------- */
+// rest-pose joints measured on the model (model units, +x = viewer's right, +y up, +z front)
+const R={C:new THREE.Vector3(0,.33,0),S:new THREE.Vector3(.22,.33,0),E:new THREE.Vector3(.335,-.08,.01),Wr:new THREE.Vector3(.44,-.45,.05)};
+const REST_SW=.44; // model shoulder-joint width
+let skinned,bones,garmentMat;
+const maskTex=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);maskTex.needsUpdate=true;
+const occ={uMask:{value:maskTex},uHasMask:{value:0},uCover:{value:new THREE.Vector4(0,0,1,1)},uRes:{value:new THREE.Vector2(1,1)},uNeckY:{value:-1e4},uHand0:{value:new THREE.Vector2(-1e4,-1e4)},uHand1:{value:new THREE.Vector2(-1e4,-1e4)},uHandR:{value:0},uPR:{value:1}};
+function ss(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+function skinWeights(geo){
+  const p=geo.attributes.position,n=p.count,si=new Uint16Array(n*4),sw=new Float32Array(n*4);
+  const SW=R.Wr.clone().sub(R.S),L2=SW.lengthSq(),te=R.E.clone().sub(R.S).dot(SW)/L2;const v=new THREE.Vector3();
+  for(let i=0;i<n;i++){v.fromBufferAttribute(p,i);const ax=Math.abs(v.x),y=v.y;let a;
+    if(y<=.05){const xb=.20+.125*((.05-y)/.5);a=ss(xb-.018,xb+.018,ax)}
+    else a=ss(.17,.27,ax)*(1-ss(.36,.44,y));
+    const q=new THREE.Vector3(ax,y,v.z);const t=q.sub(R.S).dot(SW)/L2;const fo=ss(te-.05,te+.05,t);
+    const up=a*(1-fo),fr=a*fo,tor=1-a;const side=v.x>=0?1:0; // 1: +x (viewer right)
+    si.set([0,side?3:1,side?4:2,0],i*4);sw.set([tor,up,fr,0],i*4)}
+  geo.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));
+}
+function makeBone(pos){const b=new THREE.Bone();b.position.copy(pos);return b}
+async function loadGarment(){
+  $('loading').hidden=false;
+  const g=await new GLTFLoader().loadAsync('assets/holiday-knit.glb');
+  let src;g.scene.traverse(o=>{if(o.isMesh&&!src)src=o});
+  const geo=src.geometry.clone();geo.applyMatrix4(src.matrixWorld);geo.computeVertexNormals();skinWeights(geo);
+  garmentMat=src.material.clone();garmentMat.side=THREE.DoubleSide;garmentMat.roughness=.95;garmentMat.metalness=0;
+  garmentMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,occ);
+    sh.fragmentShader=sh.fragmentShader.replace('void main() {',`uniform sampler2D uMask;uniform float uHasMask;uniform vec4 uCover;uniform vec2 uRes;uniform float uNeckY;uniform vec2 uHand0;uniform vec2 uHand1;uniform float uHandR;uniform float uPR;
+void main() {
+ if(uHasMask>0.5){vec2 px=vec2(gl_FragCoord.x,gl_FragCoord.y)/uPR;px.y=uRes.y-px.y;vec2 vuv=vec2(1.0-(px.x-uCover.x)/uCover.z,(px.y-uCover.y)/uCover.w);
+  if(vuv.x>0.0&&vuv.x<1.0&&vuv.y>0.0&&vuv.y<1.0){vec3 m=texture2D(uMask,vec2(vuv.x,vuv.y)).rgb;
+   float neck=m.g*step(px.y,uNeckY);float hand=m.g*step(min(distance(px,uHand0),distance(px,uHand1)),uHandR);
+   if(m.r>0.5||neck>0.5||hand>0.5)discard;}}`)};
+  const root=makeBone(R.C),uL=makeBone(new THREE.Vector3(-R.S.x,R.S.y,R.S.z).sub(R.C)),fL=makeBone(new THREE.Vector3(-(R.E.x-R.S.x),R.E.y-R.S.y,R.E.z-R.S.z)),uR=makeBone(R.S.clone().sub(R.C)),fR=makeBone(R.E.clone().sub(R.S));
+  root.add(uL,uR);uL.add(fL);uR.add(fR);bones=[root,uL,fL,uR,fR];
+  skinned=new THREE.SkinnedMesh(geo,garmentMat);skinned.frustumCulled=false;skinned.add(root);skinned.bind(new THREE.Skeleton(bones));skinned.visible=false;scene.add(skinned);
+  $('loading').hidden=true;
+}
+const restUp=R.E.clone().sub(R.S).normalize(),restFo=R.Wr.clone().sub(R.E).normalize();
+const restUpL=new THREE.Vector3(-restUp.x,restUp.y,restUp.z),restFoL=new THREE.Vector3(-restFo.x,restFo.y,restFo.z);
+
+/* pose: P = joints in pixel space with y up and z toward the viewer */
+const tmpQ=new THREE.Quaternion(),inv=new THREE.Quaternion(),m4=new THREE.Matrix4();
+function aimBone(bone,restDir,worldDir,parentWorldQ){inv.copy(parentWorldQ).invert();const d=worldDir.clone().applyQuaternion(inv).normalize();bone.quaternion.setFromUnitVectors(restDir,d);return parentWorldQ.clone().multiply(bone.quaternion)}
+const UP_LEN=R.E.distanceTo(R.S),FO_LEN=R.Wr.distanceTo(R.E);
+const clampS=v=>Math.max(.72,Math.min(1.15,v));
+let yawDeg=0;
+function pose(P){
+  if(!skinned)return;skinned.visible=true;
+  const sm=P.ls.clone().add(P.rs).multiplyScalar(.5),hm=P.lh.clone().add(P.rh).multiplyScalar(.5);
+  const X=P.rs.clone().sub(P.ls),width=X.length();X.normalize();
+  const up=sm.clone().sub(hm).normalize();const Z=new THREE.Vector3().crossVectors(X,up).normalize();const Y=new THREE.Vector3().crossVectors(Z,X).normalize();
+  m4.makeBasis(X,Y,Z);const rq=new THREE.Quaternion().setFromRotationMatrix(m4);
+  const k=width*SIZES[size].k*1.12/REST_SW;
+  const [root,uL,fL,uR,fR]=bones;
+  root.quaternion.copy(rq);root.scale.setScalar(k);root.position.copy(sm).add(Y.clone().multiplyScalar(-width*.02));
+  const qUR=aimBone(uR,restUp,P.re.clone().sub(P.rs),rq);aimBone(fR,restFo,P.rw.clone().sub(P.re),qUR);
+  const qUL=aimBone(uL,restUpL,P.le.clone().sub(P.ls),rq);aimBone(fL,restFoL,P.lw.clone().sub(P.le),qUL);
+  // match sleeve lengths to the person's arms so the elbow bends in the right place
+  for(const [u,f,S,E,Wr] of [[uR,fR,P.rs,P.re,P.rw],[uL,fL,P.ls,P.le,P.lw]]){const su=clampS(S.distanceTo(E)/(UP_LEN*k)),sf=clampS(E.distanceTo(Wr)*1.1/(FO_LEN*k));u.scale.setScalar(su);f.scale.setScalar(sf/su)}
+  yawDeg=Math.round(Math.atan2(Z.x,Z.z)*180/Math.PI);$('deg').textContent=yawDeg+'°';$('dial').style.left=(50+Math.max(-90,Math.min(90,yawDeg))/90*50)+'%';
+  // occlusion helpers (screen px, y down)
+  occ.uNeckY.value=-sm.y-width*.16;
+  occ.uHand0.value.set(P.lhand.x,-P.lhand.y);occ.uHand1.value.set(P.rhand.x,-P.rhand.y);occ.uHandR.value=width*.30;
+}
+
+/* ---------- demo: a mannequin that turns ---------- */
+const demoGroup=new THREE.Group();scene.add(demoGroup);demoGroup.visible=false;
+const skinMat=new THREE.MeshStandardMaterial({color:0xd8c8b6,roughness:.55});
+const trouserMat=new THREE.MeshStandardMaterial({color:0x2a2b2f,roughness:.8});
+function capsule(r,l,mat){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,8,16),mat);demoGroup.add(m);return m}
+const head=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),skinMat);demoGroup.add(head);
+const neck=capsule(1,1,skinMat),torso=capsule(1,1,skinMat),hips=capsule(1,1,trouserMat);
+const arms=[capsule(1,1,skinMat),capsule(1,1,skinMat),capsule(1,1,skinMat),capsule(1,1,skinMat)];const hands=[new THREE.Mesh(new THREE.SphereGeometry(1,16,12),skinMat),new THREE.Mesh(new THREE.SphereGeometry(1,16,12),skinMat)];hands.forEach(h=>demoGroup.add(h));
+function placeCap(m,a,b,r){const d=b.clone().sub(a),l=d.length();m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(r,1,r);m.geometry.dispose();m.geometry=new THREE.CapsuleGeometry(r,Math.max(1,l-0),6,12);m.scale.set(1,1,1);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+function demoJoints(t){
+  const cx=W/2,cy=-H*.40,sw=Math.min(W,H)*.30;const yaw=Math.sin(t*.55)*1.15;
+  const rot=v=>new THREE.Vector3(v.x*Math.cos(yaw)+v.z*Math.sin(yaw),v.y,-v.x*Math.sin(yaw)+v.z*Math.cos(yaw)).add(new THREE.Vector3(cx,cy,0));
+  const lift=Math.sin(t*.9)*.5+.5,bend=Math.sin(t*1.3+1)*.5+.5;
+  const ua=sw*.92,fa=sw*.86;
+  const S=[new THREE.Vector3(-sw/2,0,0),new THREE.Vector3(sw/2,0,0)];
+  const out=[];for(const s of [-1,1]){const a1=.22+(s<0?lift:(1-lift)*.4)*1.05,a2=a1+(s<0?bend*.9:.15);
+    const sh=S[s<0?0:1],el=sh.clone().add(new THREE.Vector3(s*Math.sin(a1)*ua,-Math.cos(a1)*ua,s<0?bend*sw*.25:0)),wr=el.clone().add(new THREE.Vector3(s*Math.sin(a2)*fa,-Math.cos(a2)*fa,s<0?bend*sw*.5:sw*.05));out.push([sh,el,wr])}
+  const lh=new THREE.Vector3(-sw*.36,-sw*1.25,0),rh=new THREE.Vector3(sw*.36,-sw*1.25,0);
+  const P={ls:rot(out[0][0]),le:rot(out[0][1]),lw:rot(out[0][2]),rs:rot(out[1][0]),re:rot(out[1][1]),rw:rot(out[1][2]),lh:rot(lh),rh:rot(rh),head:rot(new THREE.Vector3(0,sw*.62,0)),sw};
+  P.lhand=P.lw.clone().add(P.lw.clone().sub(P.le).setLength(sw*.12));P.rhand=P.rw.clone().add(P.rw.clone().sub(P.re).setLength(sw*.12));return P;
+}
+function drawMannequin(P){const sw=P.sw;head.position.copy(P.head);head.scale.set(sw*.21,sw*.26,sw*.22);
+  const nb=P.ls.clone().add(P.rs).multiplyScalar(.5);placeCap(neck,nb,nb.clone().add(new THREE.Vector3(0,sw*.4,0)),sw*.09);
+  const hm=P.lh.clone().add(P.rh).multiplyScalar(.5);placeCap(torso,nb.clone().add(new THREE.Vector3(0,-sw*.12,0)),hm,sw*.36);placeCap(hips,hm,hm.clone().add(new THREE.Vector3(0,-sw*1.2,0)),sw*.30);
+  placeCap(arms[0],P.ls,P.le,sw*.075);placeCap(arms[1],P.le,P.lw,sw*.065);placeCap(arms[2],P.rs,P.re,sw*.075);placeCap(arms[3],P.re,P.rw,sw*.065);
+  hands[0].position.copy(P.lhand);hands[1].position.copy(P.rhand);hands.forEach(h=>h.scale.setScalar(sw*.07))}
+function startDemo(){mode='demo';begin();vw=W;vh=H;fitBg();bgMat.map=null;bgMat.color.set(0xe3ded6);bgMat.needsUpdate=true;demoGroup.visible=true;occ.uHasMask.value=0;
+  const t0=performance.now();let manual=null;
+  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')manual=(manual??0)-.25;if(e.key==='ArrowRight')manual=(manual??0)+.25});
+  renderer.setAnimationLoop(()=>{const t=(performance.now()-t0)/1000;const P=demoJoints(t);drawMannequin(P);pose(P);renderer.render(scene,cam)});
+  let k=0;setInterval(()=>{if(document.hidden)return;[()=>feedback('↔️ Turn · the knit follows'),()=>{size=(size+1)%3;renderSizes();feedback('Size '+SIZES[size].n)},()=>{addToBag();feedback('👍 Added to bag')}][k++%3]()},3200);
+}
+
+/* ---------- camera mode ---------- */
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+let video,poseLm,seg,gest,vtex,segBuf=null;
+async function startCamera(){
+  const st=$('status');st.textContent='';const b=$('startCam');b.disabled=true;b.textContent='Starting…';
+  try{
+    video=document.createElement('video');video.playsInline=true;video.muted=true;
+    video.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:false});await video.play();
+    b.textContent='Loading the mirror…';
+    const {FilesetResolver,PoseLandmarker,ImageSegmenter,GestureRecognizer}=await import(MP+'/vision_bundle.mjs');
+    const fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
+    poseLm=await PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1});
+    try{seg=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite',delegate:'GPU'},runningMode:'VIDEO',outputCategoryMask:true,outputConfidenceMasks:false})}catch(e){seg=null}
+    try{gest=await GestureRecognizer.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}catch(e){gest=null}
+    mode='live';begin();vw=video.videoWidth;vh=video.videoHeight;fitBg();
+    vtex=new THREE.VideoTexture(video);vtex.colorSpace=THREE.SRGBColorSpace;bgMat.map=vtex;bgMat.color.set(0xffffff);bgMat.needsUpdate=true;
+    renderer.setAnimationLoop(liveFrame);
+  }catch(e){console.error(e);try{video&&video.srcObject&&video.srcObject.getTracks().forEach(t=>t.stop())}catch(_){}
+    b.disabled=false;b.textContent='Start the mirror';
+    st.textContent=(e&&e.name==='NotAllowedError')?'Camera access was blocked. Allow it in your browser, or watch the demo.':(e&&e.name==='NotFoundError')?'No camera found. Try the demo instead.':'The mirror could not start here. Try the demo, or open it in Chrome on a laptop.'}
+}
+const lumC=document.createElement('canvas');lumC.width=32;lumC.height=18;const lumX=lumC.getContext('2d',{willReadFrequently:true});
+let frame=0,last=-1,sm=null,lost=0,hold={n:null,t:0},cool=0;
+function toPx(l,wl,pxPerM){return new THREE.Vector3(cover.x+(1-l.x)*cover.w,-(cover.y+l.y*cover.h),-(wl.z)*pxPerM)}
+function liveFrame(){
+  if(video.currentTime===last){renderer.render(scene,cam);return}last=video.currentTime;const now=performance.now();frame++;
+  const r=poseLm.detectForVideo(video,now);let P=null;
+  if(r.landmarks&&r.landmarks[0]&&r.worldLandmarks&&r.worldLandmarks[0]){const l=r.landmarks[0],w=r.worldLandmarks[0];
+    if((l[11].visibility??1)>.5&&(l[12].visibility??1)>.5){
+      // pixels per metre from the 2D vs 3D distance between the shoulders
+      const d2=Math.hypot((l[11].x-l[12].x)*cover.w,(l[11].y-l[12].y)*cover.h),d3=Math.hypot(w[11].x-w[12].x,w[11].y-w[12].y)||.3;const ppm=d2/d3;
+      const J=i=>toPx(l[i],w[i],ppm);
+      P={ls:J(12),rs:J(11),le:J(14),re:J(13),lw:J(16),rw:J(15),lh:J(24),rh:J(23)};
+      if((l[23].visibility??1)<.4||(l[24].visibility??1)<.4){const wd=P.rs.clone().sub(P.ls).length();const m=P.ls.clone().add(P.rs).multiplyScalar(.5);P.lh=m.clone().add(new THREE.Vector3(-wd*.36,-wd*1.25,0));P.rh=m.clone().add(new THREE.Vector3(wd*.36,-wd*1.25,0))}
+      P.lhand=J(20).add(P.lw).multiplyScalar(.5);P.rhand=J(19).add(P.rw).multiplyScalar(.5);
+      if(sm){for(const k in P){const a=sm[k],b=P[k],t=Math.min(1,.35+a.distanceTo(b)/70);P[k]=a.clone().lerp(b,t)}}sm=P;lost=0}}
+  if(!P){if(!lost)lost=now;if(now-lost<500)P=sm;else{sm=null;if(skinned)skinned.visible=false;if(now-lost>1500)feedback('🧍 Step back so your shoulders are in view')}}
+  if(P)pose(P);
+  if(seg&&frame%2===0){try{const s=seg.segmentForVideo(video,now+.5);const cm=s.categoryMask;if(cm){uploadMask(cm.getAsUint8Array(),cm.width,cm.height);cm.close()}}catch(e){}}
+  if(frame%8===0){lumX.drawImage(video,0,0,32,18);const d=lumX.getImageData(0,0,32,18).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];const L=s/(d.length/4)/255;const k=THREE.MathUtils.clamp(.55+L*1.1,.6,1.5);hemi.intensity=1.15*k;key.intensity=1.9*k}
+  if(gest&&frame%3===1){try{handleGesture(gest.recognizeForVideo(video,now+.7),now)}catch(e){}}
+  occ.uCover.value.set(cover.x,cover.y,cover.w,cover.h);occ.uRes.value.set(W,H);occ.uPR.value=renderer.getPixelRatio();
+  renderer.render(scene,cam);
+}
+function uploadMask(cat,w,h){
+  if(!segBuf||segBuf.length!==w*h*4)segBuf=new Uint8Array(w*h*4);
+  for(let i=0,j=0;i<cat.length;i++,j+=4){const c=cat[i];segBuf[j]=(c===1||c===3)?255:0;segBuf[j+1]=c===2?255:0;segBuf[j+2]=c===0?0:255;segBuf[j+3]=255}
+  if(maskTex.image.width!==w||maskTex.image.height!==h){maskTex.image={data:segBuf,width:w,height:h}}else maskTex.image.data=segBuf;
+  maskTex.needsUpdate=true;occ.uHasMask.value=1;
+}
+function handleGesture(res,now){
+  const c=res&&res.gestures&&res.gestures[0]&&res.gestures[0][0];const n=c&&c.score>.6?c.categoryName:'None';
+  if(now<cool||(n!=='Thumb_Up'&&n!=='Victory')){hold.n=null;return}
+  if(hold.n!==n)hold={n,t:now};const need=n==='Thumb_Up'?600:700;
+  if(now-hold.t>need){if(n==='Thumb_Up'){addToBag();feedback('👍 Added to bag')}else takePhoto();cool=now+1200;hold.n=null}else feedback(n==='Thumb_Up'?'👍 Hold to add to bag':'✌️ Hold for a photo');
+}
+function begin(){$('intro').classList.add('hide');resize();const l=$('modeLabel');l.classList.toggle('demo',mode==='demo');l.lastElementChild.textContent=mode==='demo'?'Demo · ← → to turn':'Live · on-device'}
+document.addEventListener('keydown',e=>{if(!mode)return;const k=e.key.toLowerCase();if(k==='b'){addToBag();feedback('👍 Added to bag')}else if(k==='p')takePhoto();else if(k==='s'){size=(size+1)%3;renderSizes()}});
+$('startCam').onclick=startCamera;$('startDemo').onclick=startDemo;
+resize();loadGarment().catch(e=>{console.error(e);$('loading').textContent='The 3D knit could not load.'});
+</script>
+</body>
+</html>
