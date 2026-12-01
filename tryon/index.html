@@ -189,11 +189,11 @@ const ITEMS=[
   {id:'shirt',name:'Oversized Poplin Shirt',price:'Rp 599.000',src:'assets/shirt.webp',baseLuma:.82,
    colours:[{n:'White',hex:null},{n:'Sky',hex:'#AFC6E0'},{n:'Black',hex:'#26272A'}],
    a:{neck:[627,72],ls:[350,215],rs:[905,215],le:[195,640],re:[1060,640],lw:[105,995],rw:[1150,995],lh:[330,870],rh:[925,870],hem:[627,1212]},
-   torsoR:262,armR:92,fit:1.30},
+   split:{l:[[332,360],[238,1000]],r:[[922,360],[1016,1000]]},torsoR:262,armR:92,fit:1.30},
   {id:'blazer',name:'Tailored Wool Blazer',price:'Rp 1.299.000',src:'assets/blazer.webp',baseLuma:.125,
    colours:[{n:'Black',hex:null},{n:'Camel',hex:'#A9835C'},{n:'Stone',hex:'#8C8E90'}],
    a:{neck:[627,68],ls:[325,220],rs:[935,220],le:[205,660],re:[1050,660],lw:[115,1095],rw:[1145,1095],lh:[345,860],rh:[915,860],hem:[627,1205]},
-   torsoR:270,armR:88,fit:1.22}
+   split:{l:[[306,330],[232,1120]],r:[[948,330],[1022,1120]]},torsoR:270,armR:88,fit:1.22}
 ];
 const IMG=1254;
 const SIZES=[{n:'S',k:.95},{n:'M',k:1},{n:'L',k:1.06}];
@@ -243,21 +243,39 @@ function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.co
 function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}
 const VS=`attribute vec2 aPos;attribute vec2 aUv;uniform vec2 uRes;varying vec2 vUv;void main(){vUv=aUv;vec2 c=aPos/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0,1);}`;
 const pBg=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;void main(){gl_FragColor=vec4(texture2D(uTex,vUv).rgb,1.0);}`);
-const pG=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;uniform sampler2D uLight;uniform vec2 uRes;uniform float uMean;uniform float uShade;uniform vec3 uTint;uniform float uRe;uniform vec3 uCol;uniform float uBase;
+const pG=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;uniform sampler2D uLight;uniform sampler2D uVid;uniform sampler2D uMask;uniform vec2 uRes;uniform float uMean;uniform float uShade;uniform vec3 uTint;uniform float uRe;uniform vec3 uCol;uniform float uBase;
+uniform vec4 uCover;uniform float uHasMask;uniform float uNeckY;uniform vec2 uHand0;uniform vec2 uHand1;uniform float uHandR;uniform float uDetail;
+float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 void main(){vec4 t=texture2D(uTex,vUv);if(t.a<0.01)discard;vec3 c=t.rgb;
- float l=dot(c,vec3(.2126,.7152,.0722));
+ float l=lum(c);
  if(uRe>0.5){float r=clamp(1.0+(l-uBase)/max(uBase,0.38)*0.9,0.35,1.35);c=clamp(uCol*r+vec3(max(r-1.0,0.0))*0.18,0.0,1.0);}
- vec2 su=gl_FragCoord.xy/uRes;su.y=1.0-su.y;float L=dot(texture2D(uLight,su).rgb,vec3(.2126,.7152,.0722));
- float f=clamp(mix(1.0,L/max(uMean,0.05),uShade),0.62,1.28);
- c=c*f*uTint;gl_FragColor=vec4(c,t.a);}`);
+ vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);vec2 su=px/uRes;
+ float L=lum(texture2D(uLight,su).rgb);
+ float f=clamp(mix(1.0,L/max(uMean,0.05),uShade),0.6,1.3);
+ float a=t.a;
+ vec2 vuv=vec2(1.0-(px.x-uCover.x)/uCover.z,(px.y-uCover.y)/uCover.w);
+ if(uHasMask>0.5){vec3 m=texture2D(uMask,vuv).rgb;
+   float neck=m.g*(1.0-smoothstep(uNeckY-8.0,uNeckY+8.0,px.y));
+   float hand=m.g*(1.0-smoothstep(uHandR*0.75,uHandR,min(distance(px,uHand0),distance(px,uHand1))));
+   float occ=clamp(m.r+neck+hand,0.0,1.0);a*=1.0-occ;
+   float vl=lum(texture2D(uVid,vuv).rgb);float d=clamp(vl/max(L,0.04),0.72,1.28);f*=mix(1.0,d,uDetail*m.b);}
+ if(a<0.01)discard;
+ c=c*f*uTint;gl_FragColor=vec4(c,a);}`);
+const pS=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;uniform float uR;uniform sampler2D uMask;uniform vec2 uRes;uniform vec4 uCover;uniform float uHasMask;uniform float uNeckY;uniform vec2 uHand0;uniform vec2 uHand1;uniform float uHandR;
+void main(){float c0=texture2D(uTex,vUv).a;if(c0<0.02)discard;float a=0.0;for(int i=0;i<8;i++){float an=float(i)*0.785398;a+=texture2D(uTex,vUv+vec2(cos(an),sin(an))*uR).a;}a=min(c0,a/8.0)*0.30;
+ if(uHasMask>0.5){vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);vec2 vuv=vec2(1.0-(px.x-uCover.x)/uCover.z,(px.y-uCover.y)/uCover.w);vec3 m=texture2D(uMask,vuv).rgb;
+   float neck=m.g*(1.0-smoothstep(uNeckY-8.0,uNeckY+8.0,px.y));float hand=m.g*(1.0-smoothstep(uHandR*0.75,uHandR,min(distance(px,uHand0),distance(px,uHand1))));
+   a*=1.0-clamp(m.r+neck+hand,0.0,1.0);}
+ if(a<0.005)discard;gl_FragColor=vec4(0.08,0.06,0.05,a);}`);
 function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
-const tVid=tex(),tLight=tex();
+const tVid=tex(),tLight=tex(),tMask=tex();let hasMask=false;
+const bufS=gl.createBuffer();
 const bufP=gl.createBuffer(),bufU=gl.createBuffer(),bufI=gl.createBuffer();
-const lightC=document.createElement('canvas');lightC.width=64;lightC.height=48;const lctx=lightC.getContext('2d',{willReadFrequently:true});
+const LW=96,LH=72;const lightC=document.createElement('canvas');lightC.width=LW;lightC.height=LH;const lctx=lightC.getContext('2d',{willReadFrequently:true});
 let lightMean=.5,tint=[1,1,1];
 
 /* garment meshes */
-const GRID=34;
+const GRID=48;
 function buildMesh(it,img){
   const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(img,0,0,128,128);const A=x.getImageData(0,0,128,128).data;
   const alphaAt=(u,v)=>{const px=Math.min(127,Math.max(0,Math.round(u*127))),py=Math.min(127,Math.max(0,Math.round(v*127)));return A[(py*128+px)*4+3]};
@@ -268,16 +286,22 @@ function buildMesh(it,img){
   // skinning weights: torso, upper L, fore L, upper R, fore R
   const a=it.a,neck=a.neck,hem=a.hem;
   const segD=(p,s0,s1)=>{const dx=s1[0]-s0[0],dy=s1[1]-s0[1];const t=Math.max(0,Math.min(1,((p[0]-s0[0])*dx+(p[1]-s0[1])*dy)/(dx*dx+dy*dy)));const x=s0[0]+t*dx-p[0],y=s0[1]+t*dy-p[1];return Math.hypot(x,y)};
-  const SIG=46;
+  const SIG=42;
   const W=verts.map(p=>{
     const dT=Math.max(0,segD(p,[neck[0],neck[1]+60],hem)-it.torsoR);
     // shoulders blend into torso: arm distance measured from slightly outside the shoulder
     const dUL=Math.max(0,segD(p,a.ls,a.le)-it.armR),dFL=Math.max(0,segD(p,a.le,a.lw)-it.armR*.9);
     const dUR=Math.max(0,segD(p,a.rs,a.re)-it.armR),dFR=Math.max(0,segD(p,a.re,a.rw)-it.armR*.9);
     // inside the torso column the torso wins
-    const inT=Math.abs(p[0]-neck[0])<it.torsoR*.82&&p[1]>neck[1]-20;
-    let w=[Math.exp(-(((dT)/SIG)**2))*(inT?4:1.6),Math.exp(-(((dUL)/SIG)**2)),Math.exp(-(((dFL)/SIG)**2)),Math.exp(-(((dUR)/SIG)**2)),Math.exp(-(((dFR)/SIG)**2))];
+    const dx=Math.abs(p[0]-neck[0]);
+    // below the armpit a drawn split line decides sleeve vs body, softened over ~28px
+    const bx=(L,y)=>{const t=(y-L[0][1])/(L[1][1]-L[0][1]);return L[0][0]+(L[1][0]-L[0][0])*t};
+    const sp=it.split,yA=sp.l[0][1];let tor=1;
+    if(p[1]>yA){const sm=v=>Math.max(0,Math.min(1,(v+28)/56));tor=Math.min(sm(p[0]-bx(sp.l,p[1])),sm(bx(sp.r,p[1])-p[0]))}
+    const inT=dx<it.torsoR*.86&&p[1]>neck[1]-20&&tor>.99;
+    let w=[Math.exp(-(((dT)/SIG)**2))*(inT?6:1.4)*tor+(p[1]>yA?tor*2:0),Math.exp(-(((dUL)/SIG)**2)),Math.exp(-(((dFL)/SIG)**2)),Math.exp(-(((dUR)/SIG)**2)),Math.exp(-(((dFR)/SIG)**2))];
     // elbow split: favour the bone whose segment the point projects onto
+    if(p[1]>yA){for(let b=1;b<5;b++)w[b]*=(1-tor)+.0001}
     const s=w.reduce((x,y)=>x+y,0)||1;return w.map(v=>v/s)});
   return {verts,uvs:new Float32Array(uvs),idx:new Uint16Array(idx),W,pos:new Float32Array(verts.length*2)};
 }
@@ -296,6 +320,7 @@ function boneT(p0,p1,q0,q1,width){ // align, stretch along the bone, keep width 
   const along=Math.max(.45*width,Math.min(1.35*width,lw/lu));
   return v=>{const d=sub(v,p0);const s=(d[0]*ux[0]+d[1]*ux[1])*along,t=(d[0]*uy[0]+d[1]*uy[1])*width;return [q0[0]+wx[0]*s+wy[0]*t,q0[1]+wx[1]*s+wy[1]*t]}}
 
+let lag=null;
 function deform(gi,J){
   const it=ITEMS[gi],a=it.a,m=garments[gi].mesh;
   const k=SIZES[state.size].k*it.fit;
@@ -309,7 +334,13 @@ function deform(gi,J){
   const ul=boneT(a.ls,a.le,ls,J.le,scale),fl=boneT(a.le,a.lw,J.le,J.lw,scale);
   const ur=boneT(a.rs,a.re,rs,J.re,scale),fr=boneT(a.re,a.rw,J.re,J.rw,scale);
   const fns=[torso,ul,fl,ur,fr];
-  for(let i=0;i<m.verts.length;i++){const v=m.verts[i],w=m.W[i];let x=0,y=0;for(let b=0;b<5;b++){if(w[b]<1e-3)continue;const r=fns[b](v);x+=r[0]*w[b];y+=r[1]*w[b]}m.pos[i*2]=x;m.pos[i*2+1]=y}
+  // the hem trails the body a little, like real fabric
+  const ctr=mid(sc,hm);lag=lag?[lag[0]+(ctr[0]-lag[0])*.18,lag[1]+(ctr[1]-lag[1])*.18]:ctr;
+  let off=sub(lag,ctr);const ol=len(off),mx=sw*.18;if(ol>mx)off=mul(off,mx/ol);
+  const hy0=ih[1],hy1=a.hem[1];
+  for(let i=0;i<m.verts.length;i++){const v=m.verts[i],w=m.W[i];let x=0,y=0;for(let b=0;b<5;b++){if(w[b]<1e-3)continue;const r=fns[b](v);x+=r[0]*w[b];y+=r[1]*w[b]}
+    if(v[1]>hy0){const k2=Math.min(1,(v[1]-hy0)/(hy1-hy0))**1.6*w[0];x+=off[0]*k2;y+=off[1]*k2*.4}
+    m.pos[i*2]=x;m.pos[i*2+1]=y}
 }
 
 /* draw */
@@ -324,26 +355,37 @@ function drawFrame(source,J){
   gl.useProgram(pBg);const c=cover;
   quad(pBg,[c.x,c.y,c.x+c.w,c.y,c.x,c.y+c.h,c.x+c.w,c.y+c.h],[1,0,0,0,1,1,0,1]);
   // light map: same mirrored cover framing, tiny + blurred
-  {const sx=64/W,sy=48/H;lctx.save();lctx.filter='blur(2px)';lctx.fillStyle='#888';lctx.fillRect(0,0,64,48);lctx.translate(64,0);lctx.scale(-1,1);lctx.drawImage(source,64-(c.x+c.w)*sx,c.y*sy,c.w*sx,c.h*sy);lctx.restore();}
-  if((drawFrame.n=(drawFrame.n||0)+1)%6===0){const d=lctx.getImageData(0,0,64,48).data;let s=0,r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){s+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;lightMean=lightMean*.7+(s/n/255)*.3;const avg=(r+g+b)/3||1;tint=[1+.12*((r/avg)-1),1+.12*((g/avg)-1),1+.12*((b/avg)-1)]}
+  {const sx=LW/W,sy=LH/H;lctx.save();lctx.filter='blur(3px)';lctx.fillStyle='#888';lctx.fillRect(0,0,LW,LH);lctx.translate(LW,0);lctx.scale(-1,1);lctx.drawImage(source,LW-(c.x+c.w)*sx,c.y*sy,c.w*sx,c.h*sy);lctx.restore();}
+  if((drawFrame.n=(drawFrame.n||0)+1)%6===0){const d=lctx.getImageData(0,0,LW,LH).data;let s=0,r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){s+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;lightMean=lightMean*.7+(s/n/255)*.3;const avg=(r+g+b)/3||1;tint=[1+.12*((r/avg)-1),1+.12*((g/avg)-1),1+.12*((b/avg)-1)]}
   gl.bindTexture(gl.TEXTURE_2D,tLight);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,lightC);
   if(!J)return;
   const gi=state.item,g=garments[gi],it=ITEMS[gi],col=it.colours[state.colour];
   deform(gi,J);
-  gl.useProgram(pG);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const m=g.mesh;gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bufI);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.idx,gl.DYNAMIC_DRAW);
+  // soft contact shadow, a little down and to the side
+  {const sw=len(sub(J.rs,J.ls)),o=sw*.03;const sp=new Float32Array(m.pos.length);for(let i=0;i<sp.length;i+=2){sp[i]=m.pos[i]+o*.4;sp[i+1]=m.pos[i+1]+o}
+   gl.useProgram(pS);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.tex);gl.uniform1i(gl.getUniformLocation(pS,'uTex'),0);gl.uniform1f(gl.getUniformLocation(pS,'uR'),.006);gl.uniform2f(gl.getUniformLocation(pS,'uRes'),W,H);
+   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tMask);gl.uniform1i(gl.getUniformLocation(pS,'uMask'),3);gl.activeTexture(gl.TEXTURE0);setOcc(pS,J,c);
+   bind(pS,'aPos',bufS,sp,gl.DYNAMIC_DRAW);bind(pS,'aUv',bufU,m.uvs,gl.STATIC_DRAW);gl.drawElements(gl.TRIANGLES,m.idx.length,gl.UNSIGNED_SHORT,0)}
+  gl.useProgram(pG);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.tex);gl.uniform1i(gl.getUniformLocation(pG,'uTex'),0);
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tVid);gl.uniform1i(gl.getUniformLocation(pG,'uVid'),2);
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tMask);gl.uniform1i(gl.getUniformLocation(pG,'uMask'),3);
+  setOcc(pG,J,c);gl.uniform1f(gl.getUniformLocation(pG,'uDetail'),state.mode==='demo'?0:.55);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tLight);gl.uniform1i(gl.getUniformLocation(pG,'uLight'),1);gl.activeTexture(gl.TEXTURE0);
   gl.uniform2f(gl.getUniformLocation(pG,'uRes'),W,H);gl.uniform1f(gl.getUniformLocation(pG,'uMean'),lightMean);gl.uniform1f(gl.getUniformLocation(pG,'uShade'),state.mode==='demo'?.25:.45);
   gl.uniform3f(gl.getUniformLocation(pG,'uTint'),tint[0],tint[1],tint[2]);
   const hex=col.hex;gl.uniform1f(gl.getUniformLocation(pG,'uRe'),hex?1:0);
   if(hex){const n=parseInt(hex.slice(1),16);gl.uniform3f(gl.getUniformLocation(pG,'uCol'),(n>>16&255)/255,(n>>8&255)/255,(n&255)/255)}
   gl.uniform1f(gl.getUniformLocation(pG,'uBase'),it.baseLuma);
-  const m=g.mesh;
   bind(pG,'aPos',bufP,m.pos,gl.DYNAMIC_DRAW);bind(pG,'aUv',bufU,m.uvs,gl.STATIC_DRAW);
   gl.uniform2f(gl.getUniformLocation(pG,'uRes'),W,H);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bufI);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.idx,gl.DYNAMIC_DRAW);
-  gl.drawElements(gl.TRIANGLES,m.idx.length,gl.UNSIGNED_SHORT,0);gl.disable(gl.BLEND);
+  gl.drawElements(gl.TRIANGLES,m.idx.length,gl.UNSIGNED_SHORT,0);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);
 }
+function setOcc(p,J,c){const U=n=>gl.getUniformLocation(p,n);const sw=len(sub(J.rs,J.ls));
+  gl.uniform4f(U('uCover'),c.x,c.y,c.w,c.h);gl.uniform1f(U('uHasMask'),hasMask?1:0);gl.uniform1f(U('uNeckY'),Math.min(J.ls[1],J.rs[1])-sw*.16);
+  const h0=J.lhand||J.lw,h1=J.rhand||J.rw;gl.uniform2f(U('uHand0'),h0[0],h0[1]);gl.uniform2f(U('uHand1'),h1[0],h1[1]);gl.uniform1f(U('uHandR'),sw*.32)}
 function bind(p,name,buf,data,usage){const loc=gl.getAttribLocation(p,name);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,usage);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)}
 const qb1=gl.createBuffer(),qb2=gl.createBuffer();
 function quad(p,pos,uv){gl.uniform2f(gl.getUniformLocation(p,'uRes'),canvas.width,canvas.height);gl.uniform1i(gl.getUniformLocation(p,'uTex'),0);bind(p,'aPos',qb1,new Float32Array(pos),gl.DYNAMIC_DRAW);bind(p,'aUv',qb2,new Float32Array(uv),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
@@ -354,12 +396,19 @@ let sm=null;
 function jointsFromPose(lm){
   const c=cover,P=i=>[c.x+(1-lm[i].x)*c.w,c.y+lm[i].y*c.h],vis=i=>lm[i].visibility??1;
   const J={};for(const k in IDX)J[k]=P(IDX[k]);
+  {const lI=P(20),rI=P(19);J.lhand=mid(J.lw,lI);J.rhand=mid(J.rw,rI)}
   // hips are often below the frame on a laptop: estimate them from the shoulders
   if(vis(23)<.5||vis(24)<.5){const sw=sub(J.rs,J.ls),down=[-sw[1],sw[0]];const it=ITEMS[state.item].a;const ratio=(mid(it.lh,it.rh)[1]-mid(it.ls,it.rs)[1])/len(sub(it.rs,it.ls));const sc=mid(J.ls,J.rs);const d=mul(down,ratio*.92);J.lh=add(add(sc,d),mul(sw,-.42));J.rh=add(add(sc,d),mul(sw,.42))}
   return J;
 }
 function smooth(J){if(!sm){sm=J;return J}const o={};for(const k in J){const a=sm[k],b=J[k],d=len(sub(b,a));const t=Math.min(1,.35+d/60);o[k]=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}sm=o;return o}
 
+function uploadMask(cat,w,h){
+  // R: face + hair (always in front), G: bare skin (neck, hands), B: the person
+  if(!segBuf||segBuf.length!==w*h*4)segBuf=new Uint8Array(w*h*4);
+  for(let i=0,j=0;i<cat.length;i++,j+=4){const c=cat[i];segBuf[j]=(c===1||c===3)?255:0;segBuf[j+1]=c===2?255:0;segBuf[j+2]=c===0?0:255;segBuf[j+3]=255}
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tMask);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,segBuf);gl.activeTexture(gl.TEXTURE0);hasMask=true;
+}
 /* ================= demo mode (no camera) ================= */
 const demoC=document.createElement('canvas');demoC.width=960;demoC.height=720;const dctx=demoC.getContext('2d');
 function demoJoints(t){
@@ -374,6 +423,13 @@ function demoJoints(t){
   const lh=[cx-sw*.42,sy+300],rh=[cx+sw*.42,sy+300];
   return {ls,rs,le:Le,re:Re,lw:Lw,rw:Rw,lh,rh,head:[cx,sy-95]};
 }
+const maskC=document.createElement('canvas');maskC.width=960;maskC.height=720;const mctx=maskC.getContext('2d');
+function demoMask(J){const x=mctx;x.fillStyle='#000';x.fillRect(0,0,960,720);x.lineCap='round';
+  x.fillStyle='#0000ff';x.beginPath();x.moveTo(J.ls[0]-8,J.ls[1]);x.lineTo(J.rs[0]+8,J.rs[1]);x.lineTo(J.rh[0]+14,J.rh[1]+80);x.lineTo(J.lh[0]-14,J.lh[1]+80);x.fill();
+  x.strokeStyle='#00ffff';x.lineWidth=40;for(const [a,b,c] of [[J.ls,J.le,J.lw],[J.rs,J.re,J.rw]]){x.beginPath();x.moveTo(...a);x.lineTo(...b);x.lineTo(...c);x.stroke()}
+  x.fillStyle='#00ffff';for(const c of [J.lw,J.rw]){x.beginPath();x.ellipse(c[0],c[1]+14,17,22,0,0,7);x.fill()}
+  const hx=J.head[0],hy=J.head[1]-18;x.fillRect(hx-20,hy+50,40,70);x.fillStyle='#ff00ff';x.beginPath();x.ellipse(hx,hy,48,60,0,0,7);x.fill();
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tMask);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,maskC);gl.activeTexture(gl.TEXTURE0);hasMask=true}
 function drawMannequin(J){
   const x=dctx;const g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#E9E5DE');g.addColorStop(1,'#D6D1C8');x.fillStyle=g;x.fillRect(0,0,960,720);
   x.fillStyle='rgba(0,0,0,.07)';x.beginPath();x.ellipse(480,705,250,22,0,0,7);x.fill();
@@ -390,7 +446,7 @@ function drawMannequin(J){
   x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(hx-14,hy-18,14,22,-.3,0,7);x.fill();
 }
 /* ================= camera mode ================= */
-let video,pose,gest,running=false;
+let video,pose,gest,seg,running=false,segBuf=null;
 const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 async function startCamera(){
   const st=$('status');st.textContent='';$('startCam').disabled=true;$('startCam').textContent='Starting…';
@@ -399,10 +455,11 @@ async function startCamera(){
     const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:false});
     video.srcObject=stream;await video.play();vw=video.videoWidth;vh=video.videoHeight;
     $('startCam').textContent='Loading the mirror…';
-    const {FilesetResolver,PoseLandmarker,GestureRecognizer}=await import(MP+'/vision_bundle.mjs');
+    const {FilesetResolver,PoseLandmarker,GestureRecognizer,ImageSegmenter}=await import(MP+'/vision_bundle.mjs');
     const fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
     pose=await PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1});
     gest=await GestureRecognizer.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1});
+    try{seg=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite',delegate:'GPU'},runningMode:'VIDEO',outputCategoryMask:true,outputConfidenceMasks:false})}catch(e){console.warn('segmenter unavailable',e);seg=null}
     begin('live');loopLive();
   }catch(e){
     console.error(e);try{video&&video.srcObject&&video.srcObject.getTracks().forEach(t=>t.stop())}catch(_){}$('startCam').disabled=false;$('startCam').textContent='Start the mirror';
@@ -419,14 +476,17 @@ function loopLive(){
   if(r.landmarks&&r.landmarks[0]){const lm=r.landmarks[0];if((lm[11].visibility??1)>.5&&(lm[12].visibility??1)>.5){J=smooth(jointsFromPose(lm));lostSince=0}}
   if(!J){if(!lostSince)lostSince=now;if(now-lostSince>600)sm=null;else J=sm;if(now-lostSince>1500)feedback('🧍','Step back so your shoulders are in view',1)}
   drawFrame(video,J);
-  if(++frame%2===0)handleGesture(gest.recognizeForVideo(video,now),now);
+  frame++;
+  if(seg&&frame%2===0){try{const sr=seg.segmentForVideo(video,now+.5);const cm=sr.categoryMask;if(cm){uploadMask(cm.getAsUint8Array(),cm.width,cm.height);cm.close()}}catch(e){}}
+  if(frame%3===1)handleGesture(gest.recognizeForVideo(video,now+.7),now);
 }
 function startDemo(){vw=960;vh=720;begin('demo');const t0=performance.now();
-  const step=()=>{requestAnimationFrame(step);computeCover();const t=(performance.now()-t0)/1000;const D=demoJoints(t);drawMannequin(D);
+  const step=()=>{requestAnimationFrame(step);computeCover();const t=(performance.now()-t0)/1000;const D=demoJoints(t);drawMannequin(D);demoMask(D);
     const c=cover,s=c.w/960,J={};for(const k of ['ls','rs','le','re','lw','rw','lh','rh'])J[k]=[c.x+D[k][0]*s,c.y+D[k][1]*s];
     // demo canvas is not mirrored, so flip it back to match the mirrored draw
     for(const k in J)J[k][0]=c.x+c.w-(J[k][0]-c.x);
     const swap=(a,b)=>{const t=J[a];J[a]=J[b];J[b]=t};swap('ls','rs');swap('le','re');swap('lw','rw');swap('lh','rh');
+    J.lhand=[J.lw[0],J.lw[1]+14*s];J.rhand=[J.rw[0],J.rw[1]+14*s];
     drawFrame(demoC,J)};
   step();
   // auto tour so the demo shows the features on its own
