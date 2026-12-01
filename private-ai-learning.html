@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Learning Studio Case Study | Angga Ady Ermawan</title>
+<meta name="description" content="Case study: designing an AI co-pilot that turns plain-language prompts into gamified learning modules for enterprise teams.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Angga Ady Ermawan">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/upgrade.css">
+<link rel="stylesheet" href="assets/ps-anim.css">
+<style>
+  .cx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+  .cx-stats div{padding:16px;border-radius:16px;border:1px solid var(--line2);background:var(--card)}
+  .cx-stats b{display:block;font-size:28px;letter-spacing:-.02em}
+  .cx-stats small{display:block;margin-top:2px;color:var(--text2);font-size:12.5px;line-height:1.35;text-transform:uppercase;letter-spacing:.04em}
+  .cx-vid video,.cx-fig video,.cx-fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:#f4f5f7}
+  .cx-fig img{aspect-ratio:auto;object-fit:contain}
+  .cx-fig{margin:22px 0 0}
+  .cx-fig figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--text2)}
+  .grid2.cx-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .cx-two .cx-fig{margin-top:22px}
+  @media (max-width:900px){.grid2.cx-3{grid-template-columns:1fr}}
+  @media (max-width:760px){.cx-stats{grid-template-columns:1fr}.cx-two{grid-template-columns:1fr}.cx-stats b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="bg-aura" aria-hidden="true"></div>
+<a class="skip" href="#challenge">Skip to case study</a>
+<header class="nav cs-nav">
+  <div class="wrap">
+    <a class="logo cs-back" href="index.html#work" aria-label="Back to all projects" title="Back to all projects"><span class="mark mark-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m5-5-5 5 5 5"/></svg></span></a>
+    <nav class="links cs-links" aria-label="ClearXP case study"><a class="opt" href="#challenge">Challenge</a><a class="opt" href="#solution">Solution</a><a class="opt" href="#gamification">Gamification</a><a class="opt" href="#canvas">Behind the canvas</a><a class="opt" href="#impact">Impact</a><a class="opt" href="#closer">Closer look</a></nav>
+    <a class="btn sm cs-cta" href="index.html#contact">Let's talk</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><b class="mb-t"><i>Menu</i><i>Close</i></b><span class="mb-ic"><span></span><span></span></span></button>
+  </div>
+<div class="m-menu" id="m-menu" hidden><nav aria-label="ClearXP sections"><a href="#challenge" style="--i:0">Challenge</a><a href="#solution" style="--i:1">Solution</a><a href="#gamification" style="--i:2">Gamification</a><a href="#canvas" style="--i:3">Behind the canvas</a><a href="#impact" style="--i:4">Impact</a><a href="#closer" style="--i:5">Closer look</a></nav></div>
+</header>
+
+<main>
+<section class="case-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m5-5-5 5 5 5"/></svg>All projects</a>
+    <h1>ClearXP: turning complex L&amp;D into an AI game studio</h1>
+    <p class="lede">How I designed the AI authoring experience for ClearXP, an Australian learning platform, so anyone who can describe a workplace scenario can build a gamified learning module, and admins can finally see whether people actually learned.</p>
+    <div class="facts">
+      <div><small>Client</small><b>ClearXP, Australia · Education</b></div>
+      <div><small>Scope</small><b>UI/UX, design system, motion, interaction design</b></div>
+      <div><small>Timeline</small><b>2025 · 2 months</b></div>
+      <div><small>Tools</small><b>Figma, LottieLabs, Jitter, Illustrator, Claude</b></div>
+    </div>
+    <div class="cx-stats">
+      <div><b>2.4M+</b><small>Active learners (AU/APAC)</small></div>
+      <div><b>24x</b><small>Faster admin authoring (Coles)</small></div>
+      <div><b>400%</b><small>Frontline confidence lift (Adbri)</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <figure class="cover shot cx-vid"><video data-src="assets/private-ai/v01.mp4" poster="assets/private-ai/p01.webp" muted loop playsinline autoplay preload="metadata" aria-label="The ClearXP AI workspace: a single prompt box that turns ideas into a learning journey"></video></figure>
+</div>
+
+<div class="wrap case-body">
+  <nav class="toc" aria-label="On this page"><a href="#challenge" class="on">Challenge</a><a href="#solution">Solution</a><a href="#gamification">Gamification</a><a href="#canvas">Behind the canvas</a><a href="#impact">Impact</a><a href="#closer">Closer look</a></nav>
+
+  <div>
+    <section class="chapter" id="challenge">
+      <span class="eyebrow">Overview</span>
+      <h2>2.4 million learners, and building a module still felt like flat-pack furniture</h2>
+      <p>ClearXP already powered 2.4 million learners and 35 million course completions across Australia. Yet building a single module still felt like assembling flat-pack furniture blindfolded. Worse, admins had no idea whether staff actually learned anything or just had a very fast index finger.</p>
+      <figure class="cx-fig"><img loading="lazy" src="assets/private-ai/i02.webp" alt="The ClearXP dashboard before the redesign: quick start cards, overview numbers, charts and a list of learning content" width="1119" height="1536"><figcaption><b>Before the redesign.</b> A classic LMS dashboard: lots of numbers about who opened a page, nothing about who understood it.</figcaption></figure>
+      <span class="eyebrow" style="margin-top:28px">The challenge</span>
+      <h3>The tragedy of the &ldquo;Next&rdquo; button</h3>
+      <p>Legacy LMS authoring was pure administrative punishment. Store managers and HR staff were expected to be copyeditors, layout artists and instructional designers before lunch. The result was predictable: dry walls of text and zero comprehension tracking. Admins could see who opened a page, not whose brain stayed awake.</p>
+      <div class="callout"><small>The direction</small><b>Replace manual layout work with two engines: an AI co-pilot that removes the authoring bottleneck, and conversational gamification that measures real understanding.</b></div>
+    </section>
+
+    <section class="chapter" id="solution">
+      <span class="eyebrow">The solution</span>
+      <h2>One screen, two zones</h2>
+      <p>Putting a chat assistant, a course editor and a game engine into one screen usually creates cockpit vertigo. I split the viewport into two strict zones: a <b>Conversation Panel</b> on the left for plain-language prompts, and a live <b>Canvas Panel</b> on the right where the result appears straight away.</p>
+      <p>To stop the chat from turning into an endless scroll of text, interactive widgets live inside the conversation itself. Authors manage question banks, tweak the brand tone and move between game states without leaving the panel.</p>
+      <figure class="cx-fig"><video data-src="assets/private-ai/v03.mp4" poster="assets/private-ai/p03.webp" muted loop playsinline preload="none" aria-label="Building a module: objectives, words reveal and micro-challenges appear on the canvas as the author chats"></video><figcaption><b>Conversation on the left, canvas on the right.</b> Objectives, a words-reveal block and micro-challenges appear on the canvas as the author works.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="gamification">
+      <span class="eyebrow">Conversational gamification</span>
+      <h2>Not everyone can design. Everyone can type.</h2>
+      <p>Enterprise clients were blunt: their authors are warehouse leads and teachers, not UI designers. So the product became a <b>Conversational Gamification Builder</b>. If someone can describe a workplace scenario in plain English, the system builds the points, leaderboards, flashcard flips and branching role-plays.</p>
+      <p>Every interaction feeds a <b>Comprehension Tracking Layer</b>, turning game decisions into learning data instead of vanity page views.</p>
+      <figure class="cx-fig"><video data-src="assets/private-ai/v04.mp4" poster="assets/private-ai/p04.webp" muted loop playsinline preload="none" aria-label="A plain-language prompt turning into an interactive solar system lesson"></video><figcaption><b>Describe it, get it.</b> A plain-language prompt becomes an interactive solar-system lesson.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="canvas">
+      <span class="eyebrow">Behind the canvas</span>
+      <h2>Five specialist agents under one quiet hood</h2>
+      <p>Keeping the interface simple took heavy lifting underneath. The workspace coordinates five specialist AI agents (Design, Operations, Analytics, Intake and Learner) plus a secure MCP server for external integrations. Through a focused UX audit, I removed navigation clutter and rebuilt the question-bank controls so non-technical authors stay in control.</p>
+      <div class="cx-two">
+        <figure class="cx-fig"><video data-src="assets/private-ai/v05.mp4" poster="assets/private-ai/p05.webp" muted loop playsinline preload="none" aria-label="Smart Style: uploading a brand guideline and applying the brand to a module"></video><figcaption><b>Smart Style.</b> Upload a brand guideline and the module takes on the brand.</figcaption></figure>
+        <figure class="cx-fig"><video data-src="assets/private-ai/v06.mp4" poster="assets/private-ai/p06.webp" muted loop playsinline preload="none" aria-label="Adjust Tone: moving between professional, casual and educational writing"></video><figcaption><b>Adjust Tone.</b> Move a module between professional, casual and educational writing.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="impact">
+      <span class="eyebrow">Outcome &amp; impact</span>
+      <h2>Enterprise proof, not pitch-deck fiction</h2>
+      <p>Cutting authoring and reporting from days to under an hour unlocked a business shift: ClearXP launched a Forever-Free Starter Plan, opening an enterprise-only product to teams of 100 to 5,000+ users.</p>
+      <div class="grid2 cx-3">
+        <div class="box"><b>Coles Group</b><p>120,000 staff, 860+ sites. 24x less admin time (3&ndash;4 days down to under 1 hour), 7x uptake on non-mandatory courses, 200k weekly learning actions.</p></div>
+        <div class="box"><b>Adbri</b><p>1,000+ frontline workers, 200+ sites. 15x more completions, 400% lift in learner confidence, 25&ndash;40% completion jump across remote shift workers.</p></div>
+        <div class="box"><b>Australia Post POST+</b><p>17,000 staff. Gamified POS rollout that won the AITD Excellence Award for Best Blended Learning Solution.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="closer">
+      <span class="eyebrow">Take a closer look</span>
+      <h2>From authoring to the learner&rsquo;s hands</h2>
+      <div class="cx-two">
+        <figure class="cx-fig"><video data-src="assets/private-ai/v08.mp4" poster="assets/private-ai/p08.webp" muted loop playsinline preload="none" aria-label="A quiz module played on a tablet"></video><figcaption><b>Quizzes on any device.</b> The same module plays on a tablet in the learner&rsquo;s hands.</figcaption></figure>
+        <figure class="cx-fig"><video data-src="assets/private-ai/v09.mp4" poster="assets/private-ai/p09.webp" muted loop playsinline preload="none" aria-label="An interactive planet explorer on a phone"></video><figcaption><b>Interactive lessons.</b> Tap a planet to zoom in and read about it.</figcaption></figure>
+      </div>
+      <figure class="cx-fig"><img loading="lazy" src="assets/private-ai/i07.webp" alt="Video module editor with an auto transcript and AI actions to rewrite, fix spelling and fine-tune" width="1024" height="768"><figcaption><b>Video modules.</b> An auto transcript with AI actions to rewrite, fix spelling and fine-tune the tone.</figcaption></figure>
+      <figure class="cx-fig"><video data-src="assets/private-ai/v10.mp4" poster="assets/private-ai/p10.webp" muted loop playsinline preload="none" aria-label="Publish and export a module to Slack, SAP SuccessFactors, SCORM and more"></video><figcaption><b>Publish anywhere.</b> Send a module to Slack, SAP SuccessFactors, SCORM, PDF and more.</figcaption></figure>
+      <figure class="cx-fig"><img loading="lazy" src="assets/private-ai/i11.webp" alt="Design system foundations: brand colour ramp, size scale, spacing and corner radius tokens" width="1600" height="1200"><figcaption><b>Design system.</b> Colour ramp, sizes, spacing and corner radius, so every generated module stays consistent.</figcaption></figure>
+    </section>
+
+    <div class="next">
+      <div><span class="eyebrow">Want the full walkthrough?</span><h3>I&rsquo;m happy to take you through the ClearXP work live</h3></div>
+      <a class="btn primary" href="index.html#contact">Let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px"><span>© 2026 Angga · Yogyakarta, Indonesia</span><span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a></span></div>
+</footer>
+
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v){if(!v.src){v.src=v.dataset.src}}
+  if(reduce)vids.forEach(function(v){v.removeAttribute('autoplay');v.loop=false;v.controls=true;v.preload='none';load(v)});
+  else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{rootMargin:'300px 0px'});
+    vids.forEach(function(v){io.observe(v)});
+  }else vids.forEach(load);
+})();
+</script>
+<script src="assets/main.js"></script>
+</body>
+</html>

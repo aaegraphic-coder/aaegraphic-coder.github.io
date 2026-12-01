@@ -574,3 +574,7 @@
 @keyframes faCvr{0%,53%{opacity:0;transform:translateY(1.2cqw) scale(.94)}56%,94%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes faCvrBar{0%,55%{transform:scaleX(0)}60%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.fa .fa-set span,.fa .fa-cvr{opacity:1}.fa .fa-cvr span i{transform:none}}
+
+/* private project card: blurred client name and lock tag */
+.blurname{display:inline-block;filter:blur(6px);user-select:none;-webkit-user-select:none;pointer-events:none;margin-right:2px}
+.lock-tag{display:inline-flex;align-items:center;gap:5px}

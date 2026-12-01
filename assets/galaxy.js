@@ -12,12 +12,13 @@
     codingzones:{img:'forest',y:26,s:60},
     edvora:{img:'ocean',y:58,s:64},
     talentvis:{img:'desert',y:30,s:48},
+    pvai:{img:'violet',y:34,s:56},
     jalan:{img:'jalan',y:62,s:54},
     atelier:{img:'crystal',y:72,s:46},
     sevima:{img:'peach',y:38,s:58},
     wallet:{img:'lava',y:64,s:44}
   };
-  var JIT=[0,.18,-.12,.1,-.16,.14,-.08,.06,-.1];  /* small sideways jitter so spacing is uneven */
+  var JIT=[0,.18,-.12,.1,-.16,.14,-.08,.06,-.1,.12];  /* small sideways jitter so spacing is uneven */
 
   var mq=matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +37,7 @@
   var far=stage.querySelector('.gx-sky .far'),near=stage.querySelector('.gx-sky .near');
   var planets=cards.map(function(c,i){
     var key=c.getAttribute('data-p'),m=MAP[key]||{img:'moon',y:i%2?65:32,s:56};
-    var title=(c.querySelector('h3')||{}).textContent||key;
+    var title=c.getAttribute('data-title')||(c.querySelector('h3')||{}).textContent||key;
     var b=document.createElement('button');b.type='button';b.className='gx-planet';
     b.style.setProperty('--s',m.s+'px');b.style.setProperty('--d',(i*0.7)+'s');
     b.setAttribute('aria-label','Show project '+(i+1)+': '+title);
