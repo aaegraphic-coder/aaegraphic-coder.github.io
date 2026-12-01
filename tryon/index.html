@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSSA Mirror – Try On With Gestures | Angga Ady Ermawan</title>
+<meta name="description" content="Concept: a smart mirror for a fashion store. Clothes appear on you through your webcam, and you shop with hand gestures. Portfolio prototype by Angga Ady Ermawan.">
+<meta name="author" content="Angga Ady Ermawan">
+<meta name="theme-color" content="#EDEAE4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDEAE4;--ink:#141414;--mute:#6E6A63;--line:rgba(20,20,20,.12);--card:#F7F5F1;--acc:#141414;--ok:#2F7D5B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:16px;padding:18px 28px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:.28em;text-decoration:none;color:var(--ink)}
+.top .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.top .sp{flex:1}
+.bag{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:rgba(247,245,241,.8);backdrop-filter:blur(8px);font-size:13px}
+.bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px}
+.bag.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.08)}}
+.back{font-size:12.5px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+
+/* stage */
+.stage{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.mirror{position:relative;margin:76px 0 24px 28px;border-radius:22px;overflow:hidden;background:#D9D5CD}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mirror .label{position:absolute;left:16px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(20,20,20,.55);color:#fff;font-size:11.5px;letter-spacing:.04em;backdrop-filter:blur(6px)}
+.mirror .label i{width:7px;height:7px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.25)}
+.mirror .label.demo i{background:#9AA0A6;box-shadow:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.ai-note{position:absolute;right:14px;bottom:12px;z-index:3;font-size:10.5px;color:rgba(20,20,20,.55);background:rgba(247,245,241,.7);padding:3px 8px;border-radius:999px}
+
+/* gesture feedback */
+.gfb{position:absolute;left:50%;bottom:22px;z-index:5;transform:translate(-50%,14px);opacity:0;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font-size:13.5px;backdrop-filter:blur(8px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.gfb.show{opacity:1;transform:translate(-50%,0)}
+.gfb .ring{position:relative;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+.gfb .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.gfb .ring circle{fill:none;stroke-width:3}
+.gfb .ring .bg{stroke:rgba(255,255,255,.2)}
+.gfb .ring .pg{stroke:#fff;stroke-linecap:round;stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .08s linear}
+.hand-dot{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;background:rgba(20,20,20,.35);box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
+.hand-dot.on{opacity:1}
+.swipe-hint{position:absolute;top:50%;z-index:4;width:64px;height:64px;margin-top:-32px;display:grid;place-items:center;border-radius:50%;background:rgba(247,245,241,.85);opacity:0;pointer-events:none}
+.swipe-hint.l{left:18px}.swipe-hint.r{right:18px}
+.swipe-hint.go{animation:sh .6s ease-out}
+@keyframes sh{0%{opacity:0;transform:scale(.8)}30%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* panel */
+.panel{margin:76px 28px 24px 20px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pcount{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pnav{display:flex;gap:6px}
+.pnav button{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff}
+.pnav svg{width:14px;height:14px}
+.pname{margin:10px 0 2px;font:400 32px/1.05 "Instrument Serif",Georgia,serif}
+.pprice{font-size:14px;color:var(--mute)}
+.thumbs{display:flex;gap:8px;margin-top:14px}
+.thumbs button{flex:1;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;transition:border-color .2s}
+.thumbs button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.opt-h{display:flex;justify-content:space-between;margin:16px 0 8px;font-size:12px;color:var(--mute)}
+.opt-h b{color:var(--ink);font-weight:500}
+.swatches{display:flex;gap:10px}
+.swatches button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);padding:0;position:relative}
+.swatches button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
+.sizes{display:flex;gap:8px}
+.sizes button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:500}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add{margin-top:16px;width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;letter-spacing:.02em}
+.add.done{background:var(--ok)}
+.legend h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500;display:flex;justify-content:space-between}
+.legend h3 span{letter-spacing:0;text-transform:none}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;font-size:13px}
+.legend li i{font-style:normal;font-size:18px;text-align:center}
+.legend kbd{font:500 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute);background:#fff}
+.legend li.hit{animation:hit .7s}
+@keyframes hit{30%{background:rgba(20,20,20,.07);border-radius:8px}}
+.shots{display:flex;gap:8px;overflow:auto}
+.shots a{flex:none;width:70px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shots img{width:100%;height:100%;object-fit:cover}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .5s}
+.intro.hide{opacity:0;pointer-events:none}
+.intro-in{max-width:560px;text-align:center}
+.intro .brand{font-size:56px;display:block;margin-bottom:18px}
+.intro h1{margin:0 0 12px;font:400 44px/1.05 "Instrument Serif",Georgia,serif}
+.intro h1 em{font-style:italic}
+.intro p{margin:0 auto 22px;max-width:440px;color:var(--mute);font-size:15px}
+.intro .gest{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:0 0 26px;font-size:12.5px;color:var(--mute)}
+.intro .gest span{display:grid;justify-items:center;gap:4px}
+.intro .gest i{font-style:normal;font-size:24px}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.privacy{margin-top:18px!important;font-size:12.5px!important;display:inline-flex;align-items:center;gap:6px}
+.status{min-height:20px;margin-top:12px;font-size:13px;color:#B4261E}
+.note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:11.5px;color:var(--mute);text-align:center;width:calc(100% - 32px)}
+
+.help{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(20,20,20,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.help.show{opacity:1;pointer-events:auto}
+.help .card{max-width:360px}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .stage{position:static;display:block;padding-top:70px}
+  .mirror{margin:0 16px;height:70vh}
+  .panel{margin:14px 16px 40px}
+  .top{position:absolute;padding:16px}
+  .brand{font-size:24px}
+  .top .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="OSSA home">OSSA</a>
+  <span class="tag">Mirror · concept</span>
+  <span class="sp"></span>
+  <a class="back" href="/index.html#work">Angga&rsquo;s portfolio</a>
+  <span class="bag" id="bag" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag <b id="bagn">0</b></span>
+</header>
+
+<main class="stage">
+  <section class="mirror" aria-label="Mirror">
+    <canvas id="gl"></canvas>
+    <span class="label" id="modeLabel"><i></i><span>Live</span></span>
+    <div class="hand-dot" id="handDot"></div>
+    <div class="swipe-hint l" id="swL"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></div>
+    <div class="swipe-hint r" id="swR"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="gfb" id="gfb" role="status"><span class="ring"><svg viewBox="0 0 30 30"><circle class="bg" cx="15" cy="15" r="14"/><circle class="pg" id="gpg" cx="15" cy="15" r="14"/></svg><span id="gic">✋</span></span><span id="gtx"></span></div>
+    <div class="flash" id="flash"></div>
+    <div class="help" id="help"><div class="card legend"><h3>Gestures <span>hold palm to close</span></h3><ul id="helpList"></ul></div></div>
+    <span class="ai-note">Garments AI-generated · fictional brand</span>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <div class="pcount"><span id="pidx">01 / 02</span><span class="pnav"><button type="button" id="prev" aria-label="Previous item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+      <h2 class="pname" id="pname">Oversized Poplin Shirt</h2>
+      <div class="pprice" id="pprice">Rp 599.000</div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="opt-h"><span>Colour</span><b id="cname">White</b></div>
+      <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
+      <div class="opt-h"><span>Size</span><b id="sname">M</b></div>
+      <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
+      <button class="add" id="add" type="button">Add to bag</button>
+    </div>
+    <div class="card legend"><h3>Shop with your hands <span>or keys</span></h3><ul id="legend"></ul></div>
+    <div class="card legend" id="shotsCard" hidden><h3>Your looks</h3><div class="shots" id="shots"></div></div>
+  </aside>
+</main>
+
+<section class="intro" id="intro">
+  <div class="intro-in">
+    <span class="brand">OSSA</span>
+    <h1>Try it on <em>without</em> the fitting room</h1>
+    <p>Stand in front of your camera and the clothes appear on you. Swipe the air to change items, and shop with simple hand signs.</p>
+    <div class="gest" aria-hidden="true"><span><i>👋</i>Swipe</span><span><i>☝️</i>Colour</span><span><i>🤏</i>Size</span><span><i>👍</i>Add to bag</span><span><i>✌️</i>Photo</span></div>
+    <div class="btns"><button class="btn" id="startCam" type="button">Start the mirror</button><button class="btn ghost" id="startDemo" type="button">Watch a demo (no camera)</button></div>
+    <p class="privacy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"/></svg>Your camera stays on this device. Nothing is recorded or uploaded.</p>
+    <div class="status" id="status" role="alert"></div>
+  </div>
+  <p class="note">Concept prototype by Angga Ady Ermawan · fictional brand · garments AI-generated · best on a laptop with a webcam, standing about 1.5 m back</p>
+</section>
+
+<script type="module">
+/* ================= catalogue ================= */
+// anchors in the garment image (0..1). L/R are as seen in the mirror.
+const ITEMS=[
+  {id:'shirt',name:'Oversized Poplin Shirt',price:'Rp 599.000',src:'assets/shirt.webp',baseLuma:.82,
+   colours:[{n:'White',hex:null},{n:'Sky',hex:'#AFC6E0'},{n:'Black',hex:'#26272A'}],
+   a:{neck:[627,72],ls:[350,215],rs:[905,215],le:[195,640],re:[1060,640],lw:[105,995],rw:[1150,995],lh:[330,870],rh:[925,870],hem:[627,1212]},
+   torsoR:262,armR:92,fit:1.30},
+  {id:'blazer',name:'Tailored Wool Blazer',price:'Rp 1.299.000',src:'assets/blazer.webp',baseLuma:.125,
+   colours:[{n:'Black',hex:null},{n:'Camel',hex:'#A9835C'},{n:'Stone',hex:'#8C8E90'}],
+   a:{neck:[627,68],ls:[325,220],rs:[935,220],le:[205,660],re:[1050,660],lw:[115,1095],rw:[1145,1095],lh:[345,860],rh:[915,860],hem:[627,1205]},
+   torsoR:270,armR:88,fit:1.22}
+];
+const IMG=1254;
+const SIZES=[{n:'S',k:.95},{n:'M',k:1},{n:'L',k:1.06}];
+const state={item:0,colour:0,size:1,bag:0,mode:null};
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const LEG=[['👋','Swipe left or right','Change item','← →'],['☝️','Swipe up or down','Colour','↑ ↓'],['🤏','Pinch','Size','S'],['👍','Thumbs up (hold)','Add to bag','B'],['✌️','Peace sign (hold)','Take a photo','P'],['🖐️','Open palm (hold)','Show gestures','H']];
+function legendHTML(){return LEG.map((l,i)=>`<li data-i="${i}"><i aria-hidden="true">${l[0]}</i><span>${l[1]}<br><small style="color:var(--mute)">${l[2]}</small></span><kbd>${l[3]}</kbd></li>`).join('')}
+$('legend').innerHTML=legendHTML();$('helpList').innerHTML=legendHTML();
+function flashLegend(i){document.querySelectorAll(`.legend li[data-i="${i}"]`).forEach(li=>{li.classList.remove('hit');void li.offsetWidth;li.classList.add('hit')})}
+function renderPanel(){
+  const it=ITEMS[state.item],c=it.colours[state.colour];
+  $('pidx').textContent=String(state.item+1).padStart(2,'0')+' / '+String(ITEMS.length).padStart(2,'0');
+  $('pname').textContent=it.name;$('pprice').textContent=it.price;$('cname').textContent=c.n;$('sname').textContent=SIZES[state.size].n;
+  $('thumbs').innerHTML=ITEMS.map((x,i)=>`<button type="button" aria-pressed="${i===state.item}" aria-label="${x.name}" data-i="${i}"><img src="${x.src}" alt=""></button>`).join('');
+  $('swatches').innerHTML=it.colours.map((x,i)=>`<button type="button" aria-pressed="${i===state.colour}" aria-label="${x.n}" data-i="${i}" style="background:${x.hex||(it.id==='shirt'?'#F4F4F2':'#1B1B1D')}"></button>`).join('');
+  $('sizes').innerHTML=SIZES.map((x,i)=>`<button type="button" aria-pressed="${i===state.size}" data-i="${i}">${x.n}</button>`).join('');
+  $('thumbs').querySelectorAll('button').forEach(b=>b.onclick=()=>setItem(+b.dataset.i));
+  $('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.colour=+b.dataset.i;renderPanel()});
+  $('sizes').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.size=+b.dataset.i;renderPanel()});
+}
+function setItem(i,dir){state.item=(i+ITEMS.length)%ITEMS.length;state.colour=0;renderPanel();if(dir){const s=$(dir<0?'swL':'swR');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}}
+function nextColour(d){const n=ITEMS[state.item].colours.length;state.colour=(state.colour+d+n)%n;renderPanel()}
+function nextSize(){state.size=(state.size+1)%SIZES.length;renderPanel()}
+function addToBag(){state.bag++;$('bagn').textContent=state.bag;const b=$('bag');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');const a=$('add');a.textContent='Added ✓';a.classList.add('done');clearTimeout(addToBag.t);addToBag.t=setTimeout(()=>{a.textContent='Add to bag';a.classList.remove('done')},1600)}
+function takePhoto(){
+  const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  requestAnimationFrame(()=>{try{const url=gl.canvas.toDataURL('image/jpeg',.9);const a=document.createElement('a');a.href=url;a.download='ossa-look.jpg';a.innerHTML=`<img src="${url}" alt="Saved look">`;$('shots').prepend(a);$('shotsCard').hidden=false}catch(e){}});
+}
+let helpOpen=false;function toggleHelp(){helpOpen=!helpOpen;$('help').classList.toggle('show',helpOpen)}
+$('prev').onclick=()=>setItem(state.item-1,-1);$('next').onclick=()=>setItem(state.item+1,1);$('add').onclick=addToBag;
+document.addEventListener('keydown',e=>{if(!state.mode)return;const k=e.key.toLowerCase();
+  if(k==='arrowleft'){setItem(state.item-1,-1);flashLegend(0)}else if(k==='arrowright'){setItem(state.item+1,1);flashLegend(0)}
+  else if(k==='arrowup'){nextColour(1);flashLegend(1);e.preventDefault()}else if(k==='arrowdown'){nextColour(-1);flashLegend(1);e.preventDefault()}
+  else if(k==='s'){nextSize();flashLegend(2)}else if(k==='b'){addToBag();flashLegend(3)}else if(k==='p'){takePhoto();flashLegend(4)}else if(k==='h'){toggleHelp();flashLegend(5)}});
+renderPanel();
+
+/* gesture feedback pill */
+let gfbT=0;
+function feedback(icon,text,prog){const g=$('gfb');$('gic').textContent=icon;$('gtx').textContent=text;$('gpg').style.strokeDashoffset=String(88-88*Math.max(0,Math.min(1,prog??1)));g.classList.add('show');clearTimeout(gfbT);gfbT=setTimeout(()=>g.classList.remove('show'),prog!=null&&prog<1?400:1100)}
+
+/* ================= WebGL renderer ================= */
+const canvas=$('gl');
+const gl=canvas.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:false,alpha:false,antialias:true});
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}
+const VS=`attribute vec2 aPos;attribute vec2 aUv;uniform vec2 uRes;varying vec2 vUv;void main(){vUv=aUv;vec2 c=aPos/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0,1);}`;
+const pBg=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;void main(){gl_FragColor=vec4(texture2D(uTex,vUv).rgb,1.0);}`);
+const pG=prog(VS,`precision highp float;varying vec2 vUv;uniform sampler2D uTex;uniform sampler2D uLight;uniform vec2 uRes;uniform float uMean;uniform float uShade;uniform vec3 uTint;uniform float uRe;uniform vec3 uCol;uniform float uBase;
+void main(){vec4 t=texture2D(uTex,vUv);if(t.a<0.01)discard;vec3 c=t.rgb;
+ float l=dot(c,vec3(.2126,.7152,.0722));
+ if(uRe>0.5){float r=clamp(1.0+(l-uBase)/max(uBase,0.38)*0.9,0.35,1.35);c=clamp(uCol*r+vec3(max(r-1.0,0.0))*0.18,0.0,1.0);}
+ vec2 su=gl_FragCoord.xy/uRes;su.y=1.0-su.y;float L=dot(texture2D(uLight,su).rgb,vec3(.2126,.7152,.0722));
+ float f=clamp(mix(1.0,L/max(uMean,0.05),uShade),0.62,1.28);
+ c=c*f*uTint;gl_FragColor=vec4(c,t.a);}`);
+function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+const tVid=tex(),tLight=tex();
+const bufP=gl.createBuffer(),bufU=gl.createBuffer(),bufI=gl.createBuffer();
+const lightC=document.createElement('canvas');lightC.width=64;lightC.height=48;const lctx=lightC.getContext('2d',{willReadFrequently:true});
+let lightMean=.5,tint=[1,1,1];
+
+/* garment meshes */
+const GRID=34;
+function buildMesh(it,img){
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(img,0,0,128,128);const A=x.getImageData(0,0,128,128).data;
+  const alphaAt=(u,v)=>{const px=Math.min(127,Math.max(0,Math.round(u*127))),py=Math.min(127,Math.max(0,Math.round(v*127)));return A[(py*128+px)*4+3]};
+  const verts=[],uvs=[];for(let j=0;j<=GRID;j++)for(let i=0;i<=GRID;i++){const u=i/GRID,v=j/GRID;uvs.push(u,v);verts.push([u*IMG,v*IMG])}
+  const idx=[];const N=GRID+1;
+  for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++){let any=false;for(let s=0;s<=4&&!any;s++)for(let t=0;t<=4&&!any;t++){if(alphaAt((i+s/4)/GRID,(j+t/4)/GRID)>8)any=true}
+    if(any){const a=j*N+i,b=a+1,c2=a+N,d=c2+1;idx.push(a,b,c2,b,d,c2)}}
+  // skinning weights: torso, upper L, fore L, upper R, fore R
+  const a=it.a,neck=a.neck,hem=a.hem;
+  const segD=(p,s0,s1)=>{const dx=s1[0]-s0[0],dy=s1[1]-s0[1];const t=Math.max(0,Math.min(1,((p[0]-s0[0])*dx+(p[1]-s0[1])*dy)/(dx*dx+dy*dy)));const x=s0[0]+t*dx-p[0],y=s0[1]+t*dy-p[1];return Math.hypot(x,y)};
+  const SIG=46;
+  const W=verts.map(p=>{
+    const dT=Math.max(0,segD(p,[neck[0],neck[1]+60],hem)-it.torsoR);
+    // shoulders blend into torso: arm distance measured from slightly outside the shoulder
+    const dUL=Math.max(0,segD(p,a.ls,a.le)-it.armR),dFL=Math.max(0,segD(p,a.le,a.lw)-it.armR*.9);
+    const dUR=Math.max(0,segD(p,a.rs,a.re)-it.armR),dFR=Math.max(0,segD(p,a.re,a.rw)-it.armR*.9);
+    // inside the torso column the torso wins
+    const inT=Math.abs(p[0]-neck[0])<it.torsoR*.82&&p[1]>neck[1]-20;
+    let w=[Math.exp(-(((dT)/SIG)**2))*(inT?4:1.6),Math.exp(-(((dUL)/SIG)**2)),Math.exp(-(((dFL)/SIG)**2)),Math.exp(-(((dUR)/SIG)**2)),Math.exp(-(((dFR)/SIG)**2))];
+    // elbow split: favour the bone whose segment the point projects onto
+    const s=w.reduce((x,y)=>x+y,0)||1;return w.map(v=>v/s)});
+  return {verts,uvs:new Float32Array(uvs),idx:new Uint16Array(idx),W,pos:new Float32Array(verts.length*2)};
+}
+const garments=[];
+await Promise.all(ITEMS.map((it,i)=>new Promise(res=>{const img=new Image();img.onload=()=>{const t=tex();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);garments[i]={tex:t,mesh:buildMesh(it,img)};res()};img.src=it.src})));
+
+/* bone transforms */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],len=a=>Math.hypot(a[0],a[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function affine3(p,q){ // maps 3 image points p to 3 target points q -> function
+  const [p0,p1,p2]=p,[q0,q1,q2]=q;const a=sub(p1,p0),b=sub(p2,p0),det=a[0]*b[1]-a[1]*b[0]||1e-6;
+  const A=sub(q1,q0),B=sub(q2,q0);
+  return v=>{const d=sub(v,p0);const s=(d[0]*b[1]-d[1]*b[0])/det,t=(a[0]*d[1]-a[1]*d[0])/det;return [q0[0]+A[0]*s+B[0]*t,q0[1]+A[1]*s+B[1]*t]}}
+function boneT(p0,p1,q0,q1,width){ // align, stretch along the bone, keep width scaled by torso
+  const u=sub(p1,p0),lu=len(u)||1,ux=[u[0]/lu,u[1]/lu],uy=[-ux[1],ux[0]];
+  const w=sub(q1,q0),lw=len(w)||1,wx=[w[0]/lw,w[1]/lw],wy=[-wx[1],wx[0]];
+  const along=Math.max(.45*width,Math.min(1.35*width,lw/lu));
+  return v=>{const d=sub(v,p0);const s=(d[0]*ux[0]+d[1]*ux[1])*along,t=(d[0]*uy[0]+d[1]*uy[1])*width;return [q0[0]+wx[0]*s+wy[0]*t,q0[1]+wx[1]*s+wy[1]*t]}}
+
+function deform(gi,J){
+  const it=ITEMS[gi],a=it.a,m=garments[gi].mesh;
+  const k=SIZES[state.size].k*it.fit;
+  // garment shoulders sit a little outside the body joints
+  const sc=mid(J.ls,J.rs);const sw=len(sub(J.rs,J.ls));const iw=len(sub(a.rs,a.ls));
+  const scale=sw*k/iw;
+  const ex=(p)=>add(sc,mul(sub(p,sc),k));
+  const ls=ex(J.ls),rs=ex(J.rs);
+  const ih=mid(a.lh,a.rh);const hm=mid(J.lh,J.rh);
+  const torso=affine3([a.ls,a.rs,ih],[ls,rs,add(sc,mul(sub(hm,sc),1))]);
+  const ul=boneT(a.ls,a.le,ls,J.le,scale),fl=boneT(a.le,a.lw,J.le,J.lw,scale);
+  const ur=boneT(a.rs,a.re,rs,J.re,scale),fr=boneT(a.re,a.rw,J.re,J.rw,scale);
+  const fns=[torso,ul,fl,ur,fr];
+  for(let i=0;i<m.verts.length;i++){const v=m.verts[i],w=m.W[i];let x=0,y=0;for(let b=0;b<5;b++){if(w[b]<1e-3)continue;const r=fns[b](v);x+=r[0]*w[b];y+=r[1]*w[b]}m.pos[i*2]=x;m.pos[i*2+1]=y}
+}
+
+/* draw */
+let vw=1280,vh=720,cover={x:0,y:0,w:1,h:1};
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d)}
+addEventListener('resize',resize);
+function computeCover(){const W=canvas.width,H=canvas.height,s=Math.max(W/vw,H/vh);cover={w:vw*s,h:vh*s,x:(W-vw*s)/2,y:(H-vh*s)/2}}
+function drawFrame(source,J){
+  const W=canvas.width,H=canvas.height;gl.viewport(0,0,W,H);
+  gl.bindTexture(gl.TEXTURE_2D,tVid);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
+  // background (mirrored, cover)
+  gl.useProgram(pBg);const c=cover;
+  quad(pBg,[c.x,c.y,c.x+c.w,c.y,c.x,c.y+c.h,c.x+c.w,c.y+c.h],[1,0,0,0,1,1,0,1]);
+  // light map: same mirrored cover framing, tiny + blurred
+  {const sx=64/W,sy=48/H;lctx.save();lctx.filter='blur(2px)';lctx.fillStyle='#888';lctx.fillRect(0,0,64,48);lctx.translate(64,0);lctx.scale(-1,1);lctx.drawImage(source,64-(c.x+c.w)*sx,c.y*sy,c.w*sx,c.h*sy);lctx.restore();}
+  if((drawFrame.n=(drawFrame.n||0)+1)%6===0){const d=lctx.getImageData(0,0,64,48).data;let s=0,r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){s+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;lightMean=lightMean*.7+(s/n/255)*.3;const avg=(r+g+b)/3||1;tint=[1+.12*((r/avg)-1),1+.12*((g/avg)-1),1+.12*((b/avg)-1)]}
+  gl.bindTexture(gl.TEXTURE_2D,tLight);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,lightC);
+  if(!J)return;
+  const gi=state.item,g=garments[gi],it=ITEMS[gi],col=it.colours[state.colour];
+  deform(gi,J);
+  gl.useProgram(pG);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.tex);gl.uniform1i(gl.getUniformLocation(pG,'uTex'),0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tLight);gl.uniform1i(gl.getUniformLocation(pG,'uLight'),1);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform2f(gl.getUniformLocation(pG,'uRes'),W,H);gl.uniform1f(gl.getUniformLocation(pG,'uMean'),lightMean);gl.uniform1f(gl.getUniformLocation(pG,'uShade'),state.mode==='demo'?.25:.45);
+  gl.uniform3f(gl.getUniformLocation(pG,'uTint'),tint[0],tint[1],tint[2]);
+  const hex=col.hex;gl.uniform1f(gl.getUniformLocation(pG,'uRe'),hex?1:0);
+  if(hex){const n=parseInt(hex.slice(1),16);gl.uniform3f(gl.getUniformLocation(pG,'uCol'),(n>>16&255)/255,(n>>8&255)/255,(n&255)/255)}
+  gl.uniform1f(gl.getUniformLocation(pG,'uBase'),it.baseLuma);
+  const m=g.mesh;
+  bind(pG,'aPos',bufP,m.pos,gl.DYNAMIC_DRAW);bind(pG,'aUv',bufU,m.uvs,gl.STATIC_DRAW);
+  gl.uniform2f(gl.getUniformLocation(pG,'uRes'),W,H);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bufI);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.idx,gl.DYNAMIC_DRAW);
+  gl.drawElements(gl.TRIANGLES,m.idx.length,gl.UNSIGNED_SHORT,0);gl.disable(gl.BLEND);
+}
+function bind(p,name,buf,data,usage){const loc=gl.getAttribLocation(p,name);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,usage);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)}
+const qb1=gl.createBuffer(),qb2=gl.createBuffer();
+function quad(p,pos,uv){gl.uniform2f(gl.getUniformLocation(p,'uRes'),canvas.width,canvas.height);gl.uniform1i(gl.getUniformLocation(p,'uTex'),0);bind(p,'aPos',qb1,new Float32Array(pos),gl.DYNAMIC_DRAW);bind(p,'aUv',qb2,new Float32Array(uv),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+/* landmarks -> canvas px (mirrored), smoothed */
+const IDX={ls:12,rs:11,le:14,re:13,lw:16,rw:15,lh:24,rh:23};
+let sm=null;
+function jointsFromPose(lm){
+  const c=cover,P=i=>[c.x+(1-lm[i].x)*c.w,c.y+lm[i].y*c.h],vis=i=>lm[i].visibility??1;
+  const J={};for(const k in IDX)J[k]=P(IDX[k]);
+  // hips are often below the frame on a laptop: estimate them from the shoulders
+  if(vis(23)<.5||vis(24)<.5){const sw=sub(J.rs,J.ls),down=[-sw[1],sw[0]];const it=ITEMS[state.item].a;const ratio=(mid(it.lh,it.rh)[1]-mid(it.ls,it.rs)[1])/len(sub(it.rs,it.ls));const sc=mid(J.ls,J.rs);const d=mul(down,ratio*.92);J.lh=add(add(sc,d),mul(sw,-.42));J.rh=add(add(sc,d),mul(sw,.42))}
+  return J;
+}
+function smooth(J){if(!sm){sm=J;return J}const o={};for(const k in J){const a=sm[k],b=J[k],d=len(sub(b,a));const t=Math.min(1,.35+d/60);o[k]=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}sm=o;return o}
+
+/* ================= demo mode (no camera) ================= */
+const demoC=document.createElement('canvas');demoC.width=960;demoC.height=720;const dctx=demoC.getContext('2d');
+function demoJoints(t){
+  const W=960,H=720,cx=W/2+Math.sin(t*.6)*30,sy=250+Math.sin(t*1.2)*4,sw=200;
+  const lift=(Math.sin(t*.8)*.5+.5);const bend=(Math.sin(t*1.1+1)*.5+.5);
+  const ls=[cx-sw/2,sy],rs=[cx+sw/2,sy];
+  const ua=150,fa=140;
+  const a1=.15+lift*.65,a2=a1+bend*.9;
+  const Le=[ls[0]-Math.sin(a1)*ua,ls[1]+Math.cos(a1)*ua],Lw=[Le[0]-Math.sin(a2)*fa*.6+Math.sin(bend)*20,Le[1]+Math.cos(a2)*fa];
+  const b1=.15+(1-lift)*.35,b2=b1-.1;
+  const Re=[rs[0]+Math.sin(b1)*ua,rs[1]+Math.cos(b1)*ua],Rw=[Re[0]+Math.sin(b2)*fa,Re[1]+Math.cos(b2)*fa];
+  const lh=[cx-sw*.42,sy+300],rh=[cx+sw*.42,sy+300];
+  return {ls,rs,le:Le,re:Re,lw:Lw,rw:Rw,lh,rh,head:[cx,sy-95]};
+}
+function drawMannequin(J){
+  const x=dctx;const g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#E9E5DE');g.addColorStop(1,'#D6D1C8');x.fillStyle=g;x.fillRect(0,0,960,720);
+  x.fillStyle='rgba(0,0,0,.07)';x.beginPath();x.ellipse(480,705,250,22,0,0,7);x.fill();
+  const body='#CDBFAF',shade='#BDAE9D';x.lineCap='round';x.lineJoin='round';
+  // legs / trousers
+  x.fillStyle='#2A2B2F';x.beginPath();x.moveTo(J.lh[0]-10,J.lh[1]+60);x.lineTo(J.rh[0]+10,J.rh[1]+60);x.lineTo(J.rh[0]+4,720);x.lineTo(J.lh[0]-4,720);x.fill();
+  // torso
+  x.fillStyle=body;x.beginPath();x.moveTo(J.ls[0]-8,J.ls[1]+6);x.quadraticCurveTo((J.ls[0]+J.rs[0])/2,J.ls[1]-22,J.rs[0]+8,J.rs[1]+6);x.lineTo(J.rh[0]+14,J.rh[1]+80);x.lineTo(J.lh[0]-14,J.lh[1]+80);x.closePath();x.fill();
+  // arms
+  x.strokeStyle=body;x.lineWidth=40;for(const [a,b,c] of [[J.ls,J.le,J.lw],[J.rs,J.re,J.rw]]){x.beginPath();x.moveTo(...a);x.lineTo(...b);x.lineTo(...c);x.stroke();x.fillStyle=shade;x.beginPath();x.ellipse(c[0],c[1]+14,15,20,0,0,7);x.fill()}
+  // neck and head
+  const hx=J.head[0],hy=J.head[1]-18;x.fillStyle=shade;x.fillRect(hx-20,hy+50,40,70);
+  x.fillStyle=body;x.beginPath();x.ellipse(hx,hy,48,60,0,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(hx-14,hy-18,14,22,-.3,0,7);x.fill();
+}
+/* ================= camera mode ================= */
+let video,pose,gest,running=false;
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+async function startCamera(){
+  const st=$('status');st.textContent='';$('startCam').disabled=true;$('startCam').textContent='Starting…';
+  try{
+    video=document.createElement('video');video.playsInline=true;video.muted=true;
+    const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:false});
+    video.srcObject=stream;await video.play();vw=video.videoWidth;vh=video.videoHeight;
+    $('startCam').textContent='Loading the mirror…';
+    const {FilesetResolver,PoseLandmarker,GestureRecognizer}=await import(MP+'/vision_bundle.mjs');
+    const fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
+    pose=await PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1});
+    gest=await GestureRecognizer.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1});
+    begin('live');loopLive();
+  }catch(e){
+    console.error(e);try{video&&video.srcObject&&video.srcObject.getTracks().forEach(t=>t.stop())}catch(_){}$('startCam').disabled=false;$('startCam').textContent='Start the mirror';
+    st.textContent=(e&&e.name==='NotAllowedError')?'Camera access was blocked. Allow it in your browser, or watch the demo.':(e&&e.name==='NotFoundError')?'No camera found. Try the demo instead.':'The mirror could not start here. Try the demo, or open it in Chrome on a laptop.';
+  }
+}
+function begin(mode){state.mode=mode;$('intro').classList.add('hide');resize();computeCover();const l=$('modeLabel');l.classList.toggle('demo',mode==='demo');l.lastElementChild.textContent=mode==='demo'?'Demo · use the arrow keys or buttons':'Live · on-device'}
+let lastT=-1,frame=0,lostSince=0;
+function loopLive(){
+  requestAnimationFrame(loopLive);
+  if(video.currentTime===lastT)return;lastT=video.currentTime;const now=performance.now();
+  computeCover();
+  let J=null;const r=pose.detectForVideo(video,now);
+  if(r.landmarks&&r.landmarks[0]){const lm=r.landmarks[0];if((lm[11].visibility??1)>.5&&(lm[12].visibility??1)>.5){J=smooth(jointsFromPose(lm));lostSince=0}}
+  if(!J){if(!lostSince)lostSince=now;if(now-lostSince>600)sm=null;else J=sm;if(now-lostSince>1500)feedback('🧍','Step back so your shoulders are in view',1)}
+  drawFrame(video,J);
+  if(++frame%2===0)handleGesture(gest.recognizeForVideo(video,now),now);
+}
+function startDemo(){vw=960;vh=720;begin('demo');const t0=performance.now();
+  const step=()=>{requestAnimationFrame(step);computeCover();const t=(performance.now()-t0)/1000;const D=demoJoints(t);drawMannequin(D);
+    const c=cover,s=c.w/960,J={};for(const k of ['ls','rs','le','re','lw','rw','lh','rh'])J[k]=[c.x+D[k][0]*s,c.y+D[k][1]*s];
+    // demo canvas is not mirrored, so flip it back to match the mirrored draw
+    for(const k in J)J[k][0]=c.x+c.w-(J[k][0]-c.x);
+    const swap=(a,b)=>{const t=J[a];J[a]=J[b];J[b]=t};swap('ls','rs');swap('le','re');swap('lw','rw');swap('lh','rh');
+    drawFrame(demoC,J)};
+  step();
+  // auto tour so the demo shows the features on its own
+  let k=0;const acts=[()=>{nextColour(1);feedback('☝️','Swipe up · colour')},()=>{nextColour(1);feedback('☝️','Swipe up · colour')},()=>{setItem(state.item+1,1);feedback('👋','Swipe · next item')},()=>{nextSize();feedback('🤏','Pinch · size '+SIZES[state.size].n)},()=>{nextColour(1);feedback('☝️','Swipe up · colour')},()=>{addToBag();feedback('👍','Added to bag')},()=>{setItem(state.item+1,1);feedback('👋','Swipe · next item')}];
+  setInterval(()=>{if(document.hidden)return;acts[k++%acts.length]()},2600);
+}
+$('startCam').onclick=startCamera;$('startDemo').onclick=startDemo;
+
+/* ================= gestures ================= */
+const hist=[];let cool=0,hold={name:null,t:0},pinchOn=false,pinchT=0;
+const HOLD={Thumb_Up:[600,'👍','Hold to add to bag',()=>{addToBag();flashLegend(3);return '👍 Added to bag'}],Victory:[700,'✌️','Hold for a photo',()=>{takePhoto();flashLegend(4);return '✌️ Photo saved'}],Open_Palm:[1100,'🖐️','Hold to show gestures',()=>{toggleHelp();flashLegend(5);return helpOpen?'🖐️ Gestures':'🖐️ Closed'}]};
+function handleGesture(res,now){
+  const dot=$('handDot');
+  if(!res||!res.landmarks||!res.landmarks[0]){dot.classList.remove('on');hist.length=0;hold.name=null;return}
+  const lm=res.landmarks[0],cat=(res.gestures[0]&&res.gestures[0][0])||{categoryName:'None',score:0};
+  const c=cover,d=Math.min(2,devicePixelRatio||1);
+  const hx=c.x+(1-lm[9].x)*c.w,hy=c.y+lm[9].y*c.h;dot.style.left=(hx/d)+'px';dot.style.top=(hy/d)+'px';dot.classList.add('on');
+  // swipe: wrist travel within ~350 ms
+  const wx=1-lm[0].x,wy=lm[0].y;hist.push([now,wx,wy]);while(hist.length&&now-hist[0][0]>380)hist.shift();
+  if(now>cool&&hist.length>3){const dx=wx-hist[0][1],dy=wy-hist[0][2];
+    if(Math.abs(dx)>.2&&Math.abs(dy)<.12){setItem(state.item+(dx>0?1:-1),dx>0?1:-1);feedback('👋',dx>0?'Next item':'Previous item');flashLegend(0);cool=now+900;hist.length=0;hold.name=null;return}
+    if(Math.abs(dy)>.2&&Math.abs(dx)<.12){nextColour(dy<0?1:-1);feedback('☝️','Colour · '+ITEMS[state.item].colours[state.colour].n);flashLegend(1);cool=now+900;hist.length=0;hold.name=null;return}}
+  // pinch: thumb tip to index tip, relative to hand size
+  const hs=Math.hypot(lm[0].x-lm[9].x,lm[0].y-lm[9].y)||1,pd=Math.hypot(lm[4].x-lm[8].x,lm[4].y-lm[8].y)/hs;
+  if(pd<.28){if(!pinchOn){if(!pinchT)pinchT=now;if(now-pinchT>300&&now>cool){pinchOn=true;nextSize();feedback('🤏','Size '+SIZES[state.size].n);flashLegend(2);cool=now+500}}}else if(pd>.5){pinchOn=false;pinchT=0}
+  // hold gestures
+  const name=cat.score>.6?cat.categoryName:'None';const H=HOLD[name];
+  if(!H||now<cool){hold.name=null;return}
+  const moving=hist.length>1&&Math.hypot(wx-hist[0][1],wy-hist[0][2])>.06;
+  if(hold.name!==name||moving){hold={name,t:now};}
+  const p=(now-hold.t)/H[0];
+  if(p>=1){const msg=H[3]();feedback(msg.split(' ')[0],msg.slice(msg.indexOf(' ')+1),1);cool=now+1200;hold.name=null}else feedback(H[1],H[2],p);
+}
+</script>
+</body>
+</html>
