@@ -330,12 +330,14 @@
         <div class="ia-cols">
           <div class="ia-col me"><h3>Funnelish AI</h3><p>Generate a custom funnel</p>
             <ul>
+              <li class="me">What to build<small>one entry point</small><ul><li>Funnel</li><li>Blog</li><li>Customer portal</li><li>Shared component</li></ul></li>
               <li class="me">Brief<small>prompt + dropdowns</small><ul><li>Product type</li><li>Copy tone</li><li>Colour theme</li><li>Pages to build</li></ul></li>
-              <li class="me">Sources<small>optional</small><ul><li>Text</li><li>Image</li><li>Existing HTML</li></ul></li>
-              <li class="me">Page plan<small>shown before anything is built</small></li>
+              <li class="me">Sources<small>optional</small><ul><li>Text</li><li>Product photo or design screenshot</li><li>Store or product link</li><li>HTML exported from ChatGPT or Claude</li><li>Products from the catalog</li></ul></li>
+              <li class="me">Page and product plan<small>shown before anything is built</small></li>
               <li class="me">Build on canvas<small>real builder components</small></li>
               <li class="me">Compare options<small>estimated CVR per funnel</small></li>
-              <li class="me">Refine with AI<small>select and ask, quick actions</small></li>
+              <li class="me">AI draft<small>only the owner sees it until publish</small></li>
+              <li class="me">Refine with AI<small>select and ask, quick actions, undo</small></li>
             </ul></div>
           <div class="ia-col"><h3>Funnels &amp; builder</h3><p>Build and manage funnels</p>
             <ul>
@@ -389,15 +391,17 @@
           <li class="uf-zone">Funnelish AI</li>
           <li class="uf-row"><div class="uf-node ai">Set the brief<small>prompt, product type, tone, colours, pages</small></div><div class="uf-side"><b>No</b> from the step above leads here</div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Has existing material?</div><div class="uf-side yes"><b>Yes:</b> add text, an image or HTML as a source</div></li>
+          <li class="uf-row"><div class="uf-node dec">Has existing material?</div><div class="uf-side yes"><b>Yes:</b> add a product photo, a design screenshot, a product link or an exported HTML file</div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node ai">AI shows the page plan<small>e.g. landing, checkout, upsell</small></div></li>
+          <li class="uf-row"><div class="uf-node ai">AI shows the plan<small>pages (landing, checkout, upsell) and the products to sell</small></div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
           <li class="uf-row"><div class="uf-node dec">Does the plan look right?</div><div class="uf-side loop"><b>No:</b> go back and adjust the brief &#8635;</div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
           <li class="uf-row"><div class="uf-node ai">Pages build on the canvas<small>same components as the builder</small></div><div class="uf-side loop"><b>Behind the scenes:</b> Claude looks up the 100 template sections through MCP and picks the ones that fit</div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
           <li class="uf-row"><div class="uf-node ai">Compare options by estimated CVR<small>pick the strongest match</small></div></li>
+          <li class="uf-arrow" aria-hidden="true"></li>
+          <li class="uf-row"><div class="uf-node ai">AI draft is ready<small>only the owner can see it; nothing live is touched</small></div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
           <li class="uf-row"><div class="uf-node dec">Ready to publish?</div><div class="uf-side loop"><b>Not yet:</b> refine with AI, use quick actions or edit by hand &#8635;</div></li>
           <li class="uf-arrow" aria-hidden="true"></li>
@@ -419,12 +423,12 @@
       <h2>Set, plan, build, compare, publish, refine</h2>
       <figure class="ill rv"><div class="pl" style="--n:6" aria-hidden="true"><div class="pl-s" style="--i:0"><i>1</i><span><b>Set</b>product, tone, colours</span></div><div class="pl-s" style="--i:1"><i>2</i><span><b>Plan</b>3 pages shown first</span></div><div class="pl-s" style="--i:2"><i>3</i><span><b>Build</b>with real components</span></div><div class="pl-s" style="--i:3"><i>4</i><span><b>Compare</b>estimated CVR</span></div><div class="pl-s" style="--i:4"><i>5</i><span><b>Publish</b>live link</span></div><div class="pl-s" style="--i:5"><i>6</i><span><b>Refine</b>edit with AI</span></div></div><figcaption>The flow at a glance: each step lights up in order.</figcaption></figure>
       <ol class="fn-steps">
-        <li><b>Set the brief</b><p>While typing the prompt, the owner uses dropdowns to set the output they want: product type, the tone of the copy, a colour theme and which pages to build. They can also add text, an image or existing HTML as a source.</p></li>
-        <li><b>See the plan first</b><p>Before building, the AI shows which pages it will create, such as a landing page, checkout and upsell.</p></li>
-        <li><b>Pages build in place</b><p>Each page appears on the canvas step by step, using the same components as the regular builder.</p></li>
+        <li><b>Set the brief</b><p>While typing the prompt, the owner uses dropdowns to set the output they want: product type, the tone of the copy, a colour theme and which pages to build. They can also start from what they already have: a product photo, a screenshot of a design to match, a store or product link (the AI pulls images, copy and brand from it), or an HTML file exported from ChatGPT or Claude.</p></li>
+        <li><b>See the plan first</b><p>Before building, the AI shows which pages it will create, such as a landing page, checkout and upsell, and which products it will sell on them, such as bundles, an order bump and an upsell.</p></li>
+        <li><b>Pages build in place</b><p>The pages appear side by side on the canvas, each one ticked off as it finishes, using the same components as the regular builder. In the public product video, a three-page funnel is ready in 1 minute 49 seconds.</p></li>
         <li><b>Compare by expected CVR</b><p>Each generated funnel shows an estimated conversion rate, based on the funnels its blocks came from, so owners can pick the strongest option before they publish.</p></li>
-        <li><b>Publish</b><p>The funnel goes live with its own link, ready to take orders.</p></li>
-        <li><b>Refine with AI</b><p>Select any part and ask for a change, or use quick actions like "Punchier" and "Shorter".</p></li>
+        <li><b>Publish</b><p>Until then everything is an AI draft that only the owner can see, so nothing live is touched. One click publishes it as a real funnel with its own link, ready to take orders, and the owner can copy the link or open it in the builder.</p></li>
+        <li><b>Refine with AI</b><p>In the builder, the owner selects any element, opens Funnelish AI on it and asks for a change, like &ldquo;give this headline a yellow background&rdquo;, or uses quick actions: Punchier, Shorter, Longer and Fix grammar. Every change is logged, and Undo reverts it.</p></li>
       </ol>
     </section>
 
@@ -432,12 +436,13 @@
       <span class="eyebrow">Key decisions</span>
       <h2>Making AI output something people can trust and control</h2>
       <div class="grid2">
-        <div class="box"><b>1. Start from what owners already have</b><p>Text, images or HTML all work as input, so nobody has to write a perfect brief first.</p></div>
+        <div class="box"><b>1. Start from what owners already have</b><p>Text, a product photo, a store link or HTML exported from another AI tool all work as input, so nobody has to write a perfect brief first.</p></div>
         <div class="box"><b>2. Plan before build</b><p>Showing the page plan first makes the AI predictable and lets the owner see what is coming.</p></div>
         <div class="box"><b>3. Generate real components</b><p>The AI builds with the same components and design tokens as the builder, and the owner&rsquo;s colour theme maps onto those tokens, so every page stays editable, consistent and on-brand.</p></div>
-        <div class="box"><b>4. Edit in context</b><p>Changes happen on the page itself, with small quick actions for the most common edits, instead of starting over.</p></div>
+        <div class="box"><b>4. Edit in context</b><p>Changes happen on the selected element itself, with small quick actions for the most common edits and Undo for every AI change, instead of starting over.</p></div>
         <div class="box" style="grid-column:1/-1"><b>5. Ground the AI in what already works</b><p>Rather than asking the AI to work out good funnel design from scratch, it starts from a map of the blocks and combinations store owners use most and that work most efficiently. Output follows proven patterns and current trends from the first try, then adapts to the owner&rsquo;s product type, copy tone and colour theme.</p></div>
         <div class="box" style="grid-column:1/-1"><b>6. Show the expected conversion rate</b><p>Every generated funnel carries an estimated CVR drawn from the proven funnels behind its blocks. It turns &ldquo;does this look good?&rdquo; into &ldquo;which one will sell better?&rdquo;, and it explains why the AI chose what it chose.</p></div>
+        <div class="box" style="grid-column:1/-1"><b>7. Safe by default, honest about cost</b><p>AI output is a private draft until the owner publishes it, so experimenting never breaks a live funnel. Each AI action also shows how long it took and the tokens it used, so owners can see what the AI is doing instead of waiting on a black box.</p></div>
       </div>
     </section>
 
