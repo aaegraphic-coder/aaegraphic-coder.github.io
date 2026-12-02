@@ -28,6 +28,9 @@
 <link rel="stylesheet" href="assets/ps-anim.css">
 <style>
   .fn-cover{position:relative;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .fn-hero-vid{padding:0;overflow:hidden}
+  .fn-hero-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f4f5f7}
+  .fn-hero-vid figcaption{padding:0 18px 16px}
   .fn-cover .nda-tag{position:absolute;top:14px;right:14px;z-index:2}
   .fn-cover figcaption,.fn-fig figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--text2)}
   .fn-fig{margin:22px 0 0}
@@ -138,9 +141,10 @@
 </section>
 
 <div class="wrap">
-  <figure class="fn-cover rv"><span class="nda-tag">Recreated · NDA</span>
-    <div class="fa" aria-hidden="true"><div class="fa-win"><div class="fa-bar"><i></i><i></i><i></i><span class="fa-pill"><b>&#10022;</b> AI builder</span></div><div class="fa-body"><div class="fa-side"><div class="fa-plan"><small class="fa-ph">Planning 3 pages</small><div class="fa-step s1"><i></i><span>Landing page</span></div><div class="fa-step s2"><i></i><span>Checkout</span></div><div class="fa-step s3"><i></i><span>Upsell</span></div></div><div class="fa-src fa-set"><span class="d1">Skincare</span><span class="d2">Calm tone</span><span class="d3 sw"><i></i><i></i><i></i></span></div><div class="fa-prompt"><span class="fa-type">Funnel for my serum</span><b class="fa-send"></b></div></div><div class="fa-canvas"><div class="fa-page p1"><small>Landing</small><div class="fa-img"></div><div class="fa-h"></div><div class="fa-l"></div><div class="fa-l s"></div><div class="fa-btn"></div></div><div class="fa-page p2"><small>Checkout</small><div class="fa-l"></div><div class="fa-in"></div><div class="fa-in"></div><div class="fa-in"></div><div class="fa-btn"></div></div><div class="fa-page p3"><small>Upsell</small><div class="fa-img"></div><div class="fa-l"></div><div class="fa-l s"></div><div class="fa-btn"></div></div><div class="fa-cvr"><small>Est. CVR</small><b>4.8%</b><span><i></i></span></div><div class="fa-pub"><span class="fa-ok"></span><b>Published</b><span class="fa-url"></span></div><div class="fa-edit"><span class="fa-type2">Make the headline pop</span><div><i>Punchier</i><i>Shorter</i></div></div></div></div></div></div>
-    <figcaption>The core loop, recreated in low fidelity: set the product, tone and colours, the AI plans and builds the pages and shows an estimated CVR, publish, then refine with AI. Internal screens are under NDA; the public product video is in <a href="#flow">The flow</a>.</figcaption>
+  <figure class="fn-cover fn-hero-vid rv"><span class="nda-tag">Public video · not NDA</span>
+    <video id="fn-hero-v" autoplay muted loop playsinline controls preload="auto" poster="assets/fn-ai-demo-poster.webp" width="1280" height="720" aria-label="Product video: Funnelish AI builds a funnel from a prompt and an attached file, then the owner refines the headline with AI in the builder"><source src="assets/fn-ai-demo.mp4" type="video/mp4"></video>
+    <figcaption><b>Funnelish AI in action.</b> From a prompt and an attached file to a full funnel, then refining a headline with AI right in the builder. This is Funnelish&rsquo;s public product video, so it is not covered by the NDA; internal screens and diagrams below are recreated.</figcaption>
+    <script>(function(){var v=document.getElementById('fn-hero-v');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.loop=false;try{v.pause()}catch(e){}}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})();</script>
   </figure>
 </div>
 
@@ -414,7 +418,6 @@
       <span class="eyebrow">The flow</span>
       <h2>Set, plan, build, compare, publish, refine</h2>
       <figure class="ill rv"><div class="pl" style="--n:6" aria-hidden="true"><div class="pl-s" style="--i:0"><i>1</i><span><b>Set</b>product, tone, colours</span></div><div class="pl-s" style="--i:1"><i>2</i><span><b>Plan</b>3 pages shown first</span></div><div class="pl-s" style="--i:2"><i>3</i><span><b>Build</b>with real components</span></div><div class="pl-s" style="--i:3"><i>4</i><span><b>Compare</b>estimated CVR</span></div><div class="pl-s" style="--i:4"><i>5</i><span><b>Publish</b>live link</span></div><div class="pl-s" style="--i:5"><i>6</i><span><b>Refine</b>edit with AI</span></div></div><figcaption>The flow at a glance: each step lights up in order.</figcaption></figure>
-      <figure class="pm-video fn-fig" style="position:relative"><span class="nda-tag">Public video · not NDA</span><video controls playsinline preload="none" style="aspect-ratio:16/9" poster="assets/fn-ai-demo-poster.webp" width="1280" height="720" aria-label="Product video: Funnelish AI builds a funnel from a prompt and an attached file, then the owner refines the headline with AI in the builder"><source src="assets/fn-ai-demo.mp4" type="video/mp4"></video><figcaption><b>Funnelish AI in action.</b> From a prompt and an attached file to a full funnel, then refining a headline with AI right in the builder. This is Funnelish&rsquo;s public product video, so it is not covered by the NDA.</figcaption></figure>
       <ol class="fn-steps">
         <li><b>Set the brief</b><p>While typing the prompt, the owner uses dropdowns to set the output they want: product type, the tone of the copy, a colour theme and which pages to build. They can also add text, an image or existing HTML as a source.</p></li>
         <li><b>See the plan first</b><p>Before building, the AI shows which pages it will create, such as a landing page, checkout and upsell.</p></li>
@@ -473,7 +476,7 @@
       <span class="eyebrow">What I learned</span>
       <h2>AI is only as good as the system under it</h2>
       <p>The most important design work was not the prompt box. It was making the AI show its plan, build with real components and stay easy to edit. When AI output follows the same rules as everything else in the product, people treat it as a starting point they own, not a black box.</p>
-      <p class="fn-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Product screens are under NDA, so the visuals here are recreated in low fidelity. The Funnelish AI video and the routing animation are public material from Funnelish, so they are not covered by the NDA. I&rsquo;m happy to walk through the real process and screens in an interview.</span></p>
+      <p class="fn-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Product screens are under NDA, so the visuals here are recreated in low fidelity. The Funnelish AI video at the top and the routing animation are public material from Funnelish, so they are not covered by the NDA. I&rsquo;m happy to walk through the real process and screens in an interview.</span></p>
     </section>
 
     <div class="next rv">
