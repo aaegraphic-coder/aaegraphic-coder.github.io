@@ -68,7 +68,7 @@ html.ldr-reveal body>*:not(#ldr){animation:ldrReveal .9s cubic-bezier(.2,.8,.2,1
   .hero .reel figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted);max-width:70ch}
 </style>
 <style id="fw-css">
-/* Fun world: drawing-process videos */
+/* Creative work: drawing and motion videos */
 #fun .sh-head{margin-bottom:clamp(28px,4vw,44px)}
 .fw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:clamp(18px,2.4vw,32px);align-items:start}
 .fw-card{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -396,9 +396,9 @@ window.SHOTS=[
   <div class="wrap">
     <div class="sh-head rv">
       <div>
-        <span class="tk-eyebrow">Off the clock</span>
-        <h2 id="fun-title"><span class="vh">Illustration and drawing: </span>Fun <span class="tk-grad">world</span></h2>
-        <p>When I'm not designing products, I like to draw. Characters, caricatures and the odd bit of fan art. Tap any clip to watch it come together, with sound.</p>
+        <span class="tk-eyebrow">Illustration &amp; motion</span>
+        <h2 id="fun-title"><span class="vh">Illustration and motion: </span>Creative <span class="tk-grad">work</span></h2>
+        <p>Beyond product UI: character drawings, caricatures and small motion pieces. Tap any clip to watch it full size.</p>
       </div>
     </div>
     <div class="fw-grid" id="fw-grid">
@@ -434,11 +434,55 @@ window.SHOTS=[
         </div>
         <div class="fw-cap"><span class="chip">Caricature</span><h3>Portrait caricature II</h3><p>Another caricature, this time with glasses, a big smile and a patterned shirt.</p></div>
       </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/motion-flow.mp4" data-poster="assets/fun/motion-flow.webp" data-title="Build flow">
+          <video muted loop playsinline preload="none" poster="assets/fun/motion-flow.webp" data-src="assets/fun/motion-flow.mp4" aria-label="Looping motion graphic of a node flow connecting to a code panel"></video>
+          <a class="fw-open" href="assets/fun/motion-flow.mp4" aria-label="Play Build flow, 0:16"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:16</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Motion</span><h3>Build flow</h3><p>A node-based flow resolving into code, animated as a loop.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/motion-orbit.mp4" data-poster="assets/fun/motion-orbit.webp" data-title="Community orbit">
+          <video muted loop playsinline preload="none" poster="assets/fun/motion-orbit.webp" data-src="assets/fun/motion-orbit.mp4" aria-label="Looping motion graphic of avatars orbiting a central messaging icon"></video>
+          <a class="fw-open" href="assets/fun/motion-orbit.mp4" aria-label="Play Community orbit, 0:16"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:16</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Motion</span><h3>Community orbit</h3><p>Avatars circling a central messaging hub in two soft orbits.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/motion-layers.mp4" data-poster="assets/fun/motion-layers.webp" data-title="Layered stack">
+          <video muted loop playsinline preload="none" poster="assets/fun/motion-layers.webp" data-src="assets/fun/motion-layers.mp4" aria-label="Looping motion graphic of translucent layers stacking above a phone"></video>
+          <a class="fw-open" href="assets/fun/motion-layers.mp4" aria-label="Play Layered stack, 0:12"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:12</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Motion</span><h3>Layered stack</h3><p>Translucent layers floating above a phone, one by one.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:360 / 450" data-src="assets/fun/iso-sketch.mp4" data-poster="assets/fun/iso-sketch.webp" data-title="Isometric sketch">
+          <video muted loop playsinline preload="none" poster="assets/fun/iso-sketch.webp" data-src="assets/fun/iso-sketch.mp4" aria-label="Time-lapse of an isometric line drawing with a heart, hands and two trays on a tall column"></video>
+          <a class="fw-open" href="assets/fun/iso-sketch.mp4" aria-label="Play Isometric sketch, 0:30"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:30</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Illustration</span><h3>Isometric sketch</h3><p>Line work for an isometric scene, built up stroke by stroke.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:4 / 3"><img src="assets/fun/icon-set.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Four blue and navy outline icons on a construction grid: a speedometer reading 50, a triple-A battery pack, a game controller and a propeller" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+        <div class="fw-cap"><span class="chip">Icons</span><h3>Icon set</h3><p>Four filled-outline icons drawn on a shared grid, one blue accent.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:640 / 338" data-src="assets/fun/web-walkthrough.mp4" data-poster="assets/fun/web-walkthrough.webp" data-title="Website walkthrough">
+          <video muted loop playsinline preload="none" poster="assets/fun/web-walkthrough.webp" data-src="assets/fun/web-walkthrough.mp4" aria-label="Screen recording scrolling through a purple-toned blockchain landing page"></video>
+          <a class="fw-open" href="assets/fun/web-walkthrough.mp4" aria-label="Play Website walkthrough, 0:26, with sound"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:26</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Web</span><h3>Website walkthrough</h3><p>A scroll through a landing page with isometric illustrations.</p></div>
+      </article>
     </div>
-    <p class="fw-note rv">Personal drawing time-lapses. Iron Man is unofficial fan art and is not affiliated with Marvel.</p>
+    <p class="fw-note rv">Personal drawing time-lapses, icons and motion studies. Iron Man is unofficial fan art and is not affiliated with Marvel. Third-party logos belong to their owners.</p>
   </div>
 </section>
-<dialog class="fw-dlg" id="fw-dlg" aria-label="Drawing time-lapse">
+<dialog class="fw-dlg" id="fw-dlg" aria-label="Video preview">
   <div class="fw-box">
     <button type="button" class="pm-btn fw-x" id="fw-x" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <video id="fw-dv" controls playsinline preload="none"></video>
@@ -448,7 +492,7 @@ window.SHOTS=[
 <script>
 (function(){
   var grid=document.getElementById('fw-grid');if(!grid)return;
-  var meds=[].slice.call(grid.querySelectorAll('.fw-media'));
+  var meds=[].slice.call(grid.querySelectorAll('.fw-media')).filter(function(m){return m.querySelector('video')});
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sd=navigator.connection&&navigator.connection.saveData;
   var dlg=document.getElementById('fw-dlg'),dv=document.getElementById('fw-dv'),dt=document.getElementById('fw-dt');
