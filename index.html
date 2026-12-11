@@ -62,6 +62,37 @@ html.ldr-reveal body>*:not(#ldr){animation:ldrReveal .9s cubic-bezier(.2,.8,.2,1
 /* Skip the loader on repeat visits in the same session (back from a case study) */
 (function(){try{if(sessionStorage.getItem('aae-loaded')){document.documentElement.classList.add('ldr-skipped');return}}catch(e){}document.documentElement.classList.add('ldr-on')})();
 </script>
+<style>
+  .hero .reel{position:relative;margin:clamp(28px,4vh,44px) 0 0;max-width:980px}
+  .hero .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;border:1px solid var(--line2);background:#0B0B10;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  .hero .reel figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted);max-width:70ch}
+</style>
+<style id="fw-css">
+/* Fun world: drawing-process videos */
+#fun .sh-head{margin-bottom:clamp(28px,4vw,44px)}
+.fw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:clamp(18px,2.4vw,32px);align-items:start}
+.fw-card{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fw-media{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.45);aspect-ratio:var(--ar,1/1);transition:transform .35s var(--ease),border-color .25s}
+.fw-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.fw-open{position:absolute;inset:0;display:block;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fw-open:focus-visible{outline:2px solid var(--text);outline-offset:-4px}
+.fw-card:hover .fw-media{transform:translateY(-4px);border-color:var(--text2)}
+.fw-badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(8,8,10,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:500;color:#fff;pointer-events:none}
+.fw-badge svg{width:12px;height:12px}
+.fw-cap{padding:0 4px}
+.fw-cap .chip{background:transparent;border-color:var(--line2);color:var(--text2)}
+.fw-cap h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.03em;margin-top:12px}
+.fw-cap p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:38ch}
+.fw-note{margin-top:clamp(22px,3vw,34px);color:var(--muted);font-size:13.5px}
+.fw-dlg{border:0;padding:0;margin:auto;background:transparent;color:var(--text);width:min(92vw,720px);max-width:92vw;max-height:94vh;overflow:visible}
+.fw-dlg::backdrop{background:rgba(4,4,6,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fw-box{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.fw-box video{display:block;width:100%;max-height:78vh;background:#000}
+.fw-x{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,8,10,.66)}
+.fw-dt{margin:14px 6px 0;color:var(--text2);font-size:14.5px;text-align:center}
+@media (max-width:560px){.fw-grid{grid-template-columns:1fr 1fr;gap:14px}.fw-cap p{display:none}.fw-cap h3{font-size:17px}.fw-badge{left:8px;bottom:8px;padding:5px 9px 5px 7px}}
+@media (prefers-reduced-motion:reduce){.fw-media{transition:none}.fw-card:hover .fw-media{transform:none}}
+</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-live="polite" aria-label="Loading portfolio">
@@ -150,13 +181,18 @@ html.ldr-reveal body>*:not(#ldr){animation:ldrReveal .9s cubic-bezier(.2,.8,.2,1
   <div class="wrap">
     <span class="status" data-s><i></i>Open to remote roles &middot; GMT+7</span>
     <h1 id="hero-title" data-s>I help complex products feel simple <span class="dim">and grow.</span></h1>
-    <p class="lede" data-s>Senior Product Designer with 10+ years in SaaS, e-commerce and fintech. I take messy flows, AI features and checkouts from research to release, working closely with engineers. Most recently at Funnelish (UK), users grew from 845 to 3,000+ while I redesigned the funnel store and designed its AI builder.</p>
+    <p class="lede" data-s>Senior Product Designer with 10+ years in SaaS, e-commerce and fintech. I take messy flows, AI features and checkouts from research to release, working closely with engineers. Most recently at Funnelish (UK), users grew from 845 to 3,000+ while I redesigned the funnel store and designed its AI builder. I also prototype in code with AI, so ideas can be tested before engineering starts.</p>
     <div class="ctas" data-s>
       <a class="btn primary" href="#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
       <a class="btn" href="#work">View projects</a>
     </div>
     <div class="proof" data-s><span><b>3.5x</b> user growth at Funnelish</span><span><b>+40%</b> Gen Z sign-ups at Talentvis</span><span><b>7+ yrs</b> fully remote</span></div>
     <div class="trusted" data-s><span>Worked with</span><b>Funnelish</b><b>top.legal</b><b>SEVIMA</b><b>Talentvis</b><b>ruparupa</b></div>
+    <figure class="reel" data-s>
+      <video id="reel-v" muted loop playsinline autoplay preload="metadata" poster="assets/showreel/poster.webp" width="1280" height="720" data-src="assets/showreel/showreel.mp4" data-src-sm="assets/showreel/showreel-sm.mp4" aria-label="60-second showreel: Funnelish AI, ClearXP, OSSA Mirror 3D try-on, SEVIMA UI explorer, Jalan, HealTec and Smart Payment Routing"></video>
+      <figcaption><b>60-second showreel.</b> Funnelish AI, ClearXP, OSSA Mirror, SEVIMA UI, Jalan, HealTec and Smart Payment Routing. The 3D garment in OSSA Mirror was generated with AI.</figcaption>
+    </figure>
+    <script>(function(){var v=document.getElementById('reel-v');if(!v)return;var sm=window.matchMedia&&matchMedia('(max-width:760px)').matches;v.src=sm?v.dataset.srcSm:v.dataset.src;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.controls=true;v.loop=false}else{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}})();</script>
   </div>
 </section>
 
@@ -275,6 +311,11 @@ html.ldr-reveal body>*:not(#ldr){animation:ldrReveal .9s cubic-bezier(.2,.8,.2,1
           <div class="body"><div class="meta"><span class="chip peri">Concept · Travel app</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div><h3>Jalan</h3><p>A travel planner that asks six picture questions, then hands you a trip journal.</p><span class="out"><i aria-hidden="true"></i>Live demo</span></div>
         </a>
 
+        <a class="proj rv" href="medical-app.html" data-p="medic">
+          <div class="thumb cz-thumb" aria-hidden="true"><img src="assets/medical/thumb.webp" alt="" loading="lazy" width="960" height="720" style="object-position:center"></div>
+          <div class="body"><div class="meta"><span class="chip peri">Mobile · Health</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div><h3>HealTec medical app</h3><p>Find a doctor by how you feel, check who they are, then start a call.</p><span class="out"><i aria-hidden="true"></i>Full Figma process</span></div>
+        </a>
+
         <a class="proj rv" href="atelier.html" data-p="atelier">
           <div class="thumb cz-thumb" aria-hidden="true"><img src="assets/atelier/cover-sm.webp" alt="" loading="lazy" width="800" height="451" style="object-position:center 60%"></div>
           <div class="body"><div class="meta"><span class="chip peri">Concept · Video player</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div><h3>Atelier</h3><p>A simple glass video player: one clear bar when you need it, a small pill when you don&rsquo;t.</p><span class="out"><i aria-hidden="true"></i>Live demo</span></div>
@@ -350,6 +391,97 @@ window.SHOTS=[
   <button type="button" class="pm-btn lb-next" id="lb-next" aria-label="Next shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <span class="lb-count" id="lb-count"></span>
 </dialog>
+
+<section class="sec" id="fun" aria-labelledby="fun-title">
+  <div class="wrap">
+    <div class="sh-head rv">
+      <div>
+        <span class="tk-eyebrow">Off the clock</span>
+        <h2 id="fun-title"><span class="vh">Illustration and drawing: </span>Fun <span class="tk-grad">world</span></h2>
+        <p>When I'm not designing products, I like to draw. Characters, caricatures and the odd bit of fan art. Tap any clip to watch it come together, with sound.</p>
+      </div>
+    </div>
+    <div class="fw-grid" id="fw-grid">
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:720 / 876" data-src="assets/fun/iron-chibi.mp4" data-poster="assets/fun/iron-chibi.webp" data-title="Chibi Iron Man">
+          <video muted loop playsinline preload="none" poster="assets/fun/iron-chibi.webp" data-src="assets/fun/iron-chibi.mp4" aria-label="Time-lapse of a chibi Iron Man drawing, from rough pose to finished grayscale artwork"></video>
+          <a class="fw-open" href="assets/fun/iron-chibi.mp4" aria-label="Play Chibi Iron Man, 0:24, with sound"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:24</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Fan art</span><h3>Chibi Iron Man</h3><p>A chibi take on a favourite hero, from rough pose to final shading. Unofficial fan art.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/toto-cat.mp4" data-poster="assets/fun/toto-cat.webp" data-title="Toto the cat">
+          <video muted loop playsinline preload="none" poster="assets/fun/toto-cat.webp" data-src="assets/fun/toto-cat.mp4" aria-label="Time-lapse of a ginger cat illustration, from first sketch to finished painting"></video>
+          <a class="fw-open" href="assets/fun/toto-cat.mp4" aria-label="Play Toto the cat, 0:15, with sound"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:15</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Character</span><h3>Toto the cat</h3><p>A ginger cat with a golden tag, from the first loose sketch to painted fur.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/portrait-1.mp4" data-poster="assets/fun/portrait-1.webp" data-title="Portrait caricature">
+          <video muted loop playsinline preload="none" poster="assets/fun/portrait-1.webp" data-src="assets/fun/portrait-1.mp4" aria-label="Time-lapse of a caricature portrait on an orange background, from construction lines to finished colour"></video>
+          <a class="fw-open" href="assets/fun/portrait-1.mp4" aria-label="Play Portrait caricature, 0:51, with sound"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:51</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Caricature</span><h3>Portrait caricature</h3><p>A bold, warm caricature built up from simple face construction lines.</p></div>
+      </article>
+      <article class="fw-card rv">
+        <div class="fw-media" style="--ar:1 / 1" data-src="assets/fun/portrait-2.mp4" data-poster="assets/fun/portrait-2.webp" data-title="Portrait caricature II">
+          <video muted loop playsinline preload="none" poster="assets/fun/portrait-2.webp" data-src="assets/fun/portrait-2.mp4" aria-label="Time-lapse of a second caricature portrait with glasses, from sketch to finished colour"></video>
+          <a class="fw-open" href="assets/fun/portrait-2.mp4" aria-label="Play Portrait caricature II, 0:58, with sound"></a>
+          <span class="fw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>0:58</span>
+        </div>
+        <div class="fw-cap"><span class="chip">Caricature</span><h3>Portrait caricature II</h3><p>Another caricature, this time with glasses, a big smile and a patterned shirt.</p></div>
+      </article>
+    </div>
+    <p class="fw-note rv">Personal drawing time-lapses. Iron Man is unofficial fan art and is not affiliated with Marvel.</p>
+  </div>
+</section>
+<dialog class="fw-dlg" id="fw-dlg" aria-label="Drawing time-lapse">
+  <div class="fw-box">
+    <button type="button" class="pm-btn fw-x" id="fw-x" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <video id="fw-dv" controls playsinline preload="none"></video>
+  </div>
+  <p class="fw-dt" id="fw-dt"></p>
+</dialog>
+<script>
+(function(){
+  var grid=document.getElementById('fw-grid');if(!grid)return;
+  var meds=[].slice.call(grid.querySelectorAll('.fw-media'));
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sd=navigator.connection&&navigator.connection.saveData;
+  var dlg=document.getElementById('fw-dlg'),dv=document.getElementById('fw-dv'),dt=document.getElementById('fw-dt');
+  var canDlg=!!(dlg&&dlg.showModal),last=null;
+  function ok(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function inView(m){var r=m.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;return r.bottom>h*.15&&r.top<h*.85}
+  /* muted preview loops start only when a card is on screen, and never for reduced-motion or data-saver */
+  if('IntersectionObserver' in window&&!rm&&!sd){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target.querySelector('video');
+      if(e.isIntersecting&&e.intersectionRatio>=.5){if(!v.getAttribute('src'))v.src=v.dataset.src;ok(v)}else v.pause()
+    })},{threshold:[0,.5]});
+    meds.forEach(function(m){io.observe(m)});
+  }
+  if(!canDlg)return; /* without <dialog>, the link simply opens the video file */
+  meds.forEach(function(m){
+    m.querySelector('.fw-open').addEventListener('click',function(ev){
+      ev.preventDefault();last=m;
+      var pv=m.querySelector('video');pv.pause();
+      dv.poster=m.dataset.poster;dv.src=m.dataset.src;dt.textContent=m.dataset.title;
+      dlg.showModal();ok(dv);
+    });
+  });
+  function stop(){dv.pause();dv.removeAttribute('src');dv.load()}
+  document.getElementById('fw-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',function(){
+    stop();
+    if(last){last.querySelector('.fw-open').focus({preventScroll:true});
+      var pv=last.querySelector('video');if(!rm&&!sd&&pv.getAttribute('src')&&inView(last))ok(pv)}
+  });
+})();
+</script>
 
 <section class="tk-sec" id="tools" aria-labelledby="tools-title">
   <div class="tk-glow" aria-hidden="true"></div>
@@ -463,6 +595,14 @@ window.SHOTS=[
   <div class="pm-gal"><figure><img src="assets/private-ai-thumb.webp" alt="An interactive planet explorer lesson on a foldable phone" loading="lazy" width="960" height="720"><figcaption>A generated lesson in the learner&rsquo;s hands</figcaption></figure></div>
   <h3>What I did</h3><ul><li>One screen, two zones: a conversation panel and a live canvas</li><li>A conversational gamification builder for non-designers</li><li>Design system, motion and interaction design for the AI workspace</li></ul>
   <div class="pm-actions"><a class="btn primary" href="private-ai-learning.html">Read the full case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+</template>
+<template id="pt-medic">
+  <div class="pm-meta"><span class="chip peri">Personal project</span><span class="kind">Mobile app · Health</span></div>
+  <h2 class="pm-title">HealTec medical app</h2>
+  <p class="pm-lede">A mobile app for finding the right doctor by how you feel, checking who they are and starting a consultation. The whole Figma session is recorded, start to finish.</p>
+  <div class="pm-gal"><figure><img src="assets/medical/thumb.webp" alt="HealTec appointment screen with doctor profile, stats and a Start Voice Call button" loading="lazy" width="960" height="720"><figcaption>The appointment screen</figcaption></figure></div>
+  <h3>What I did</h3><ul><li>Onboarding, home and appointment screens, mobile first</li><li>Symptom chips, doctor cards and navigation as reusable components</li><li>Text and colour styles, auto layout throughout</li></ul>
+  <div class="pm-actions"><a class="btn primary" href="medical-app.html">See the full process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
 </template>
 <template id="pt-jalan">
   <div class="pm-meta"><span class="chip peri">Concept</span><span class="kind">Mobile app · Travel planning</span></div>
