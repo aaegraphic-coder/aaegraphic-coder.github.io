@@ -27,7 +27,8 @@ if(!calm&&path.animate){path.setAttribute('pathLength','1');path.style.strokeDas
  dot.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:1500});a.onfinish=()=>path.style.strokeDasharray='none'}
 
 /* videos play only while visible */
-const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){v.src||(v.src=v.dataset.src);v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+const lite=u=>matchMedia('(max-width:640px)').matches?u.replace(/(assets\/[tc]\/)(?=[^/]+$)/,'$1m/'):u;
+const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){v.src||(v.src=lite(v.dataset.src));v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 if(!calm&&!navigator.connection?.saveData)document.querySelectorAll('video').forEach(v=>vio.observe(v));
 
 /* side navigation: portfolio or case studies. #portfolio and #cases can be linked to */
