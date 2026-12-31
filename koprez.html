@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koprez checkout, a case study by Awan</title>
+<meta name="description" content="How Awan redesigned the Koprez checkout with a Jr. Product Designer at Funnelish so the full price is visible before payment.">
+<link rel="stylesheet" href="assets/n/site.css">
+<link rel="stylesheet" href="assets/n/case.css">
+<link rel="prefetch" href="toplegal.html">
+<link rel="preload" href="assets/n/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{let t=sessionStorage.nx,r=document.documentElement;if(t){delete sessionStorage.nx;r.className="arr";r.style.setProperty("--nt",JSON.stringify(t))}}catch(e){}</script>
+</head>
+<body class="case">
+<a class="skip" href="#problem">Skip to case study</a>
+<header class="top">
+  <a class="name" href="index.html">Awan</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <p class="clock">Yogyakarta <time id="clock"></time></p>
+</header>
+<main>
+<figure class="cover"><div class="hero-m"><img class="whole" src="assets/c/kp-cover.webp" alt="The redesigned Koprez checkout: three bundles on the left, an itemised order on the right" width="1800" height="1204"></div><figcaption>The redesigned checkout</figcaption></figure>
+<div class="ov"><h1>Koprez checkout</h1><p class="lead">A checkout that shows the offer first and the full price before you pay.</p></div>
+<dl class="facts"><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Company</dt><dd>Funnelish, for the merchant Koprez</dd></div><div><dt>When</dt><dd>June 2026</dd></div></dl>
+
+<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#offer">Offer</a><a href="#price">Price</a><a href="#form">Form</a><a href="#limits">Limits</a><a href="#outcome">Outcome</a></div></nav>
+<section class="part" id="problem" aria-label="Problem">
+<div class="say"><h2>The page sold well, but it hid the final price.</h2><div><p>Koprez sells compression foot sleeves to people whose heels hurt after a day of standing. Their checkout opened with a size table, so shoppers met the measurements before the product.</p><p>The summary said $79.99 with free shipping. Lower down, a paid delivery box was already ticked.</p></div></div>
+<div class="m trio"><figure><div class="f"><img src="assets/c/kp-b-offer.webp" alt="Original first screen with a shoe size table above the bundles" loading="lazy" width="662" height="1160"></div><figcaption>Before: a size table comes first</figcaption></figure><figure><div class="f"><img src="assets/c/kp-b-cost.webp" alt="Original extras below payment, with expedited shipping ticked" loading="lazy" width="662" height="725"></div><figcaption>Before: extras after payment, one already ticked</figcaption></figure><figure><div class="f"><img src="assets/c/kp-b-mobile.webp" alt="Original checkout on two phone screens" loading="lazy" width="1000" height="1067"></div><figcaption>Before: on a phone, the total is folded away</figcaption></figure></div>
+<div class="gap"><p><span>What the summary said</span><strong>$79.99</strong></p><p><span>What the ticked box added</span><strong>+$4.95</strong></p><p><span>What the shopper would pay, before tax</span><strong>$84.94</strong></p></div>
+</section>
+<section class="part" id="offer" aria-label="Offer">
+<div class="side"><div><h2>Bundles first, sizes second.</h2><p>The three bundles moved to the top, each with its price per pair, so the larger ones are easy to compare.</p><p>Sizes appear only inside the bundle you pick, with the guide one tap away.</p><p>Drag the line to compare.</p></div><div class="ba" style="--x:50%"><div class="fr"><img src="assets/c/kp-b-offer.webp" alt="Before: size table above the bundle list" loading="lazy"></div><div class="fr af"><img src="assets/c/kp-a-offer.webp" alt="After: three bundle cards with sizes inside the chosen one" loading="lazy"></div><span class="tg">Before</span><span class="tg r">After</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the offer before and after"></div></div>
+</section>
+<section class="part" id="price" aria-label="Price">
+<div class="side"><div><h2>Nothing joins the bill on its own.</h2><p>Savings, shipping and tax each get a line, and the button repeats the total.</p><p>The guarantee is now an unticked box next to the bundles, not a surprise after payment.</p></div><div class="ba" style="--x:50%"><div class="fr"><img src="assets/c/kp-b-cost.webp" alt="Before: extras below payment and a button without a price" loading="lazy"></div><div class="fr af"><img src="assets/c/kp-a-cost.webp" alt="After: itemised summary with the total on the button" loading="lazy"></div><span class="tg">Before</span><span class="tg r">After</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the order summary before and after"></div></div>
+</section>
+<section class="part" id="form" aria-label="Form">
+<div class="side"><div><h2>Delivery speed became a choice.</h2><p>Before, the only way to choose was that ticked box after payment. Now free and paid delivery sit side by side in the form, with free selected.</p><p>Related fields are grouped, so the form reads shorter.</p></div><div class="ba" style="--x:50%"><div class="fr"><img src="assets/c/kp-b-form.webp" alt="Before: numbered steps over plain fields" loading="lazy"></div><div class="fr af"><img src="assets/c/kp-a-form.webp" alt="After: grouped fields with two delivery options" loading="lazy"></div><span class="tg">Before</span><span class="tg r">After</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the form before and after"></div></div>
+</section>
+<section class="part" id="limits" aria-label="Limits">
+<div class="say"><h2>Same brand, same offer, same builder.</h2><div><p>The merchant wanted a premium look and more orders, fast. That set the rules.</p></div></div>
+<ul class="choose"><li><h3>Keep what customers know</h3><p>Logo, blue, photos, prices, guarantee and reviews all stayed.</p></li><li><h3>Use the builder’s own elements</h3><p>The team could ship it without a custom front end.</p></li><li><h3>Move the long reviews down</h3><p>One short review stays beside the summary. The rest sit below the checkout.</p></li></ul>
+<div class="m full"><figure><div class="f"><img src="assets/c/kp-page.webp" alt="The full redesigned desktop checkout, from bundles to payment" loading="lazy" width="1000" height="1319"></div><figcaption>The full page, from bundle to payment.</figcaption></figure></div>
+</section>
+<section class="part" id="outcome" aria-label="Outcome">
+<div class="say"><h2>A cleaner bill, with results still to be measured.</h2><div><p>We have no figures from after launch, so I won’t claim any. Conversion, bundle mix, extras per order and refunds would show whether it worked.</p><p>What I learned: a premium checkout is mostly an honest one.</p></div></div>
+</section>
+<p class="note">Designed at Funnelish for the merchant Koprez. Photos, reviews, prices and figures come from the original checkout. The laundry bag is a proposed extra.</p>
+</main>
+<a class="next" href="toplegal.html"><span>Next project</span><strong>top.legal</strong><i aria-hidden="true"></i><small aria-hidden="true">Keep scrolling</small></a>
+<footer class="end"><a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a><a href="https://www.linkedin.com/in/awanae/">LinkedIn</a><a href="assets/Angga-Ady-Ermawan-CV.pdf">CV</a></footer>
+<script src="assets/n/case.js"></script>
+</body>
+</html>

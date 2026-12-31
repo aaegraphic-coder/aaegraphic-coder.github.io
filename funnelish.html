@@ -1,508 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funnelish AI Case Study – AI Product Design for E-commerce Funnels | Angga Ady Ermawan</title>
-<meta name="description" content="Product design case study: how I designed Funnelish AI, so store owners can generate a custom, effective sales funnel themselves instead of the design team customising each one by hand.">
-<link rel="canonical" href="https://aaegraphic.com/funnelish.html">
-<meta name="author" content="Angga Ady Ermawan">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Angga Ady Ermawan">
-<meta property="og:title" content="Funnelish AI case study – Angga Ady Ermawan">
-<meta property="og:description" content="Custom sales funnels on demand, grounded in Funnelish&#39;s own data on what works.">
-<meta property="og:url" content="https://aaegraphic.com/funnelish.html">
-<meta property="og:image" content="https://aaegraphic.com/assets/fn-routing-poster.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Funnelish AI case study – Angga Ady Ermawan">
-<meta name="twitter:description" content="Custom sales funnels on demand, grounded in Funnelish&#39;s own data on what works.">
-<meta name="twitter:image" content="https://aaegraphic.com/assets/fn-routing-poster.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://aaegraphic.com/funnelish.html#article", "headline": "Funnelish AI: custom funnels on demand, built on what already works", "description": "Case study: how Angga Ady Ermawan designed Funnelish AI, an AI funnel builder for e-commerce store owners.", "url": "https://aaegraphic.com/funnelish.html", "inLanguage": "en", "dateModified": "2026-11-17T21:00:00+07:00", "author": {"@type": "Person", "@id": "https://aaegraphic.com/#person", "name": "Angga Ady Ermawan", "url": "https://aaegraphic.com/"}}</script>
-<meta name="theme-color" content="#08080A">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/upgrade.css">
-<link rel="stylesheet" href="assets/ps-anim.css">
-<style>
-  .fn-cover{position:relative;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .fn-hero-vid{padding:0;overflow:hidden}
-  .fn-hero-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f4f5f7}
-  .fn-hero-vid figcaption{padding:0 18px 16px}
-  .fn-cover .nda-tag{position:absolute;top:14px;right:14px;z-index:2}
-  .fn-cover figcaption,.fn-fig figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--text2)}
-  .fn-fig{margin:22px 0 0}
-  .fn-steps{counter-reset:s;display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
-  .fn-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .fn-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--body);background:rgba(185,166,255,.16);color:#d9cfff}
-  .fn-steps b{display:block;margin-bottom:2px;color:var(--text)}
-  .fn-steps p{margin:0;color:var(--text2)}
-  .fn-note{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line2);font-size:13.5px;line-height:1.55;color:var(--text2)}
-  .fn-note svg{flex:none;width:18px;height:18px;margin-top:1px}
-  /* information architecture map + detailed user flow */
-  .ia,.uf{position:relative;margin:22px 0 0;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .ia figcaption,.uf figcaption{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--text2)}
-  .ia-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 16px;padding-right:120px;font-size:12.5px;color:var(--text2)}
-  .ia-legend span{display:inline-flex;align-items:center;gap:6px}
-  .ia-legend i{width:10px;height:10px;border-radius:3px;border:1px solid var(--line2)}
-  .ia-legend i.me{background:rgba(185,166,255,.35);border-color:rgba(185,166,255,.7)}
-  .ia-root{display:table;margin:0 auto;padding:9px 16px;border-radius:12px;background:#1A1A1E;border:1px solid var(--line2);font-weight:600;font-size:14px;color:var(--text)}
-  .ia-root small{display:block;font-weight:400;font-size:12px;color:var(--text2);text-align:center}
-  .ia-trunk{width:1px;height:18px;margin:0 auto;background:var(--line2)}
-  .ia-cols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:18px}
-  .ia-cols::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:var(--line2)}
-  .ia-col{position:relative;border-radius:16px;border:1px solid var(--line);background:#131316;padding:14px 12px 12px}
-  .ia-col::before{content:"";position:absolute;top:-19px;left:50%;width:1px;height:18px;background:var(--line2)}
-  .ia-col.me{border-color:rgba(185,166,255,.45);background:linear-gradient(180deg,rgba(185,166,255,.09),rgba(185,166,255,.02))}
-  .ia-col h3{margin:0;font-size:14.5px;line-height:1.25;color:var(--text)}
-  .ia-col>p{margin:3px 0 10px;font-size:12.5px;line-height:1.4;color:var(--text2)}
-  .ia-col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .ia-col li{position:relative;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:12.5px;line-height:1.35;color:var(--text)}
-  .ia-col li.me{border-color:rgba(185,166,255,.45);background:rgba(185,166,255,.1)}
-  .ia-col li small{display:block;color:var(--text2);font-size:11.5px;margin-top:2px}
-  .ia-col li ul{margin:6px 0 0;padding-left:10px;border-left:1px solid var(--line2);gap:4px}
-  .ia-col li li{padding:4px 8px;background:transparent;border-color:transparent;font-size:12px;color:var(--text2)}
-  .ia-base{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .ia-layer{padding:12px 14px;border-radius:14px;border:1px dashed var(--line2);font-size:12.5px;line-height:1.45;color:var(--text2)}
-  .ia-layer.me{border-color:rgba(185,166,255,.55)}
-  .ia-layer b{display:block;color:var(--text);font-size:13.5px;margin-bottom:4px}
-  .ia-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-  .ia-chips span{padding:3px 8px;border-radius:999px;border:1px solid var(--line2);font-size:11.5px;color:var(--text)}
-  .ia-up{display:flex;justify-content:center;gap:6px;margin-top:10px;font-size:12px;color:var(--text2)}
-  .uf-list{list-style:none;margin:0 auto;padding:0;max-width:640px}
-  .uf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:12px;align-items:center}
-  .uf-node{position:relative;padding:10px 14px;border-radius:12px;background:#131316;border:1px solid var(--line2);font-size:13.5px;line-height:1.4;color:var(--text)}
-  .uf-node small{display:block;color:var(--text2);font-size:12px;margin-top:2px}
-  .uf-node.start,.uf-node.end{border-radius:999px;text-align:center;background:#1A1A1E}
-  .uf-node.ai{border-color:rgba(185,166,255,.5);background:rgba(185,166,255,.08)}
-  .uf-node.dec{border-style:dashed;border-color:rgba(255,214,120,.55);background:rgba(255,214,120,.05)}
-  .uf-node.dec::before{content:"?";position:absolute;left:-9px;top:50%;transform:translateY(-50%) rotate(45deg);width:16px;height:16px;border-radius:3px;background:#2a2516;border:1px solid rgba(255,214,120,.6);font-size:0}
-  .uf-side{font-size:12.5px;line-height:1.4;color:var(--text2);padding:8px 10px;border-left:2px solid var(--line2);border-radius:0 8px 8px 0}
-  .uf-side b{color:var(--text);font-weight:600}
-  .uf-side.no{border-left-color:rgba(255,140,120,.6)}
-  .uf-side.yes{border-left-color:rgba(120,220,170,.6)}
-  .uf-side.loop{border-left-color:rgba(185,166,255,.7)}
-  .uf-arrow{width:calc((100% - 12px) / 1.8);height:18px;position:relative}
-  .uf-arrow::before{content:"";position:absolute;left:50%;top:2px;bottom:5px;width:1px;background:var(--line2)}
-  .uf-arrow::after{content:"";position:absolute;left:calc(50% - 4px);bottom:2px;border:4px solid transparent;border-top:5px solid rgba(255,255,255,.3);border-bottom:0}
-  .uf-zone{margin:6px 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  @media (max-width:900px){.ia-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-cols::before{display:none}.ia-col::before{display:none}.ia-trunk{display:none}.ia-root{margin-bottom:4px}}
-  @media (max-width:560px){.ia,.uf{padding:16px}.ia-cols,.ia-base{grid-template-columns:1fr}.uf-row{grid-template-columns:1fr;gap:6px}.uf-arrow{width:100%}.uf-side{margin-left:10px}}
-  .pipe{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-  .pipe li{position:relative;padding:12px 14px;border-radius:14px;background:#131316;border:1px solid var(--line2);font-size:12.5px;line-height:1.45;color:var(--text2)}
-  .pipe li.ai{border-color:rgba(185,166,255,.55);background:rgba(185,166,255,.08)}
-  .pipe li:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
-  .pipe i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-bottom:8px;font:600 11.5px var(--body);font-style:normal;background:rgba(185,166,255,.16);color:#d9cfff}
-  .pipe b{display:block;color:var(--text);font-size:13.5px;margin-bottom:3px}
-  @media (max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe li:nth-child(2)::after{display:none}}
-  @media (max-width:560px){.pipe{grid-template-columns:1fr;gap:18px}.pipe li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%)}.pipe li:nth-child(2)::after{display:block}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funnelish AI, a case study by Awan</title>
+<meta name="description" content="How Awan designed Funnelish AI, a builder that turns a prompt into a full sales funnel made from proven blocks.">
+<link rel="stylesheet" href="assets/n/site.css">
+<link rel="stylesheet" href="assets/n/case.css">
+<link rel="prefetch" href="koprez.html">
+<link rel="preload" href="assets/n/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{let t=sessionStorage.nx,r=document.documentElement;if(t){delete sessionStorage.nx;r.className="arr";r.style.setProperty("--nt",JSON.stringify(t))}}catch(e){}</script>
 </head>
-<body>
-<div class="bg-aura" aria-hidden="true"></div>
-<a class="skip" href="#challenge">Skip to case study</a>
-<header class="nav cs-nav">
-  <div class="wrap">
-    <a class="logo cs-back" href="index.html#work" aria-label="Back to all projects" title="Back to all projects"><span class="mark mark-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><span class="cs-name">Funnelish AI</span></a>
-    <nav class="links cs-links" aria-label="Funnelish AI case study">
-      <a class="opt" href="#role">My role</a>
-      <a class="opt" href="#challenge">Challenge</a>
-      <a class="opt" href="#research">Research</a>
-      <a class="opt" href="#ia">Structure</a>
-      <a class="opt" href="#flow">The flow</a>
-      <a class="opt" href="#decisions">Key decisions</a>
-      <a class="opt" href="#system">Foundations</a>
-      <a class="opt" href="#checkout">Checkout</a>
-      <a class="opt" href="#outcome">Outcome</a>
-      <a class="opt" href="#learned">What I learned</a>
-    </nav>
-    <a class="btn sm cs-cta" href="index.html#contact">Let's talk</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><b class="mb-t"><i>Menu</i><i>Close</i></b><span class="mb-ic"><span></span><span></span></span></button>
-  </div>
-<div class="m-menu" id="m-menu" hidden><nav aria-label="Funnelish AI sections"><a href="#role" style="--i:0">My role</a><a href="#challenge" style="--i:1">Challenge</a><a href="#research" style="--i:2">Research</a><a href="#ia" style="--i:3">Structure</a><a href="#flow" style="--i:4">The flow</a><a href="#decisions" style="--i:5">Key decisions</a><a href="#system" style="--i:6">Foundations</a><a href="#checkout" style="--i:7">Checkout</a><a href="#outcome" style="--i:8">Outcome</a><a href="#learned" style="--i:9">What I learned</a><a href="index.html#work" style="--i:10">&larr; All projects</a></nav><a class="btn primary m-cta-btn" href="index.html#contact">Let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><p class="m-mail">aaegraphic@gmail.com</p></div>
+<body class="case">
+<a class="skip" href="#problem">Skip to case study</a>
+<header class="top">
+  <a class="name" href="index.html">Awan</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <p class="clock">Yogyakarta <time id="clock"></time></p>
 </header>
-
 <main>
-<section class="case-hero">
-  <div class="wrap">
-    <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m5-5-5 5 5 5"/></svg>All projects</a>
-    <h1>Funnelish AI: custom funnels on demand, built on what already works</h1>
-    <p class="lede">Funnelish is a UK-based funnel and checkout platform for e-commerce store owners. Store owners wanted funnels customised to their store that still worked well, so the design team customised them one by one and sometimes built new elements from scratch. Even after we made 100 templates in six months, custom requests kept coming. I designed Funnelish AI and led the research behind it: an AI builder grounded in Funnelish&rsquo;s own data, so owners can generate the custom funnel they want themselves.</p>
-    <div class="facts">
-      <div><small>My role</small><b>Senior Product Designer</b></div>
-      <div><small>Company</small><b>Funnelish, London (remote)</b></div>
-      <div><small>Scope</small><b>AI builder, template store, tokens, checkout</b></div>
-      <div><small>Period</small><b>Jun 2024 – Oct 2026</b></div>
-    </div>
-    <div class="cs-result"><small>The result</small><p><b>Owners generate the custom funnel they want, without the design team building each one by hand.</b> The AI starts from Funnelish&rsquo;s own data on what works, and users grew from 845 to 3,000+ while I redesigned the store and templates.</p><div class="cs-jump"><a href="#flow">Jump to the solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a><a href="#outcome">See the outcome <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a></div></div>
-  </div>
+<figure class="cover"><div class="hero-m"><video controls playsinline preload="none" poster="assets/c/fn-ai-demo-poster.webp" width="1280" height="720" src="assets/c/fn-ai-demo.mp4" aria-label="Funnelish AI product video"></video></div><figcaption>The public product video</figcaption></figure>
+<div class="ov"><h1>Funnelish AI</h1><p class="lead">Store owners describe a product and get a full sales funnel, built from pages that already sell.</p></div>
+<dl class="facts"><div><dt>Role</dt><dd>Senior Product Designer</dd></div><div><dt>Company</dt><dd>Funnelish, UK, remote</dd></div><div><dt>When</dt><dd>June 2024 to October 2026</dd></div><div><dt>I owned</dt><dd>Funnelish AI, from research to release</dd></div></dl>
+<div class="nums"><p><strong>845 to 3,000+</strong><span>users in the period I redesigned the store and templates. The whole team earned that growth.</span></p><p><strong>1 min 49 s</strong><span>to build a three-page funnel in the public product video</span></p></div>
+<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#library">Library</a><a href="#flow">Flow</a><a href="#decisions">Decisions</a><a href="#checkout">Checkout</a><a href="#outcome">Outcome</a></div></nav>
+<section class="part" id="problem" aria-label="Problem">
+<div class="say"><h2>We made 100 templates. Owners still asked for custom.</h2><div><p>Funnelish is a funnel and checkout platform for online stores. Every owner wanted a funnel that fit their own store and still converted.</p><p>Our design team customised them one by one, sometimes drawing new elements from scratch. More templates did not slow the requests down. So I led research into a different question: what if owners could make the custom version themselves?</p></div></div>
 </section>
-
-<div class="wrap">
-  <figure class="fn-cover fn-hero-vid rv"><span class="nda-tag">Public video · not NDA</span>
-    <video id="fn-hero-v" autoplay muted loop playsinline controls preload="auto" poster="assets/fn-ai-demo-poster.webp" width="1280" height="720" aria-label="Product video: Funnelish AI builds a funnel from a prompt and an attached file, then the owner refines the headline with AI in the builder"><source src="assets/fn-ai-demo.mp4" type="video/mp4"></video>
-    <figcaption><b>Funnelish AI in action.</b> From a prompt and an attached file to a full funnel, then refining a headline with AI right in the builder. This is Funnelish&rsquo;s public product video, so it is not covered by the NDA; internal screens and diagrams below are recreated.</figcaption>
-    <script>(function(){var v=document.getElementById('fn-hero-v');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.loop=false;try{v.pause()}catch(e){}}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})();</script>
-  </figure>
-</div>
-
-<div class="wrap case-body">
-  <nav class="toc" aria-label="On this page">
-    <a href="#role" class="on">My role</a>
-    <a href="#challenge">Challenge</a>
-    <a href="#research">Research</a>
-    <a href="#ia">Structure</a>
-    <a href="#flow">The flow</a>
-    <a href="#decisions">Key decisions</a>
-    <a href="#system">Foundations</a>
-    <a href="#checkout">Checkout</a>
-    <a href="#outcome">Outcome</a>
-    <a href="#learned">What I learned</a>
-  </nav>
-
-  <div>
-    <section class="chapter" id="role">
-      <span class="eyebrow">My role</span>
-      <h2>What I owned as Senior Product Designer</h2>
-      <p>I was the Senior Product Designer on a remote, UK-based team. I owned the design of Funnelish AI from research to release, set up the design foundations it builds on, and mentored junior designers so the whole product stayed consistent while it grew.</p>
-      <figure class="ill rv"><div class="own" style="--n:5"><div class="own-c" style="--i:0"><h4>Discover</h4><ul><li>Led research into AI-assisted funnel building</li><li>Asked why custom requests kept coming after 100 templates</li></ul><span class="lead">Led</span></div><div class="own-c" style="--i:1"><h4>Define</h4><ul><li>Reframed the goal: funnels on demand, not more templates</li><li>Set what AI output must keep consistent</li><li>Curated and classified the most effective funnels as the AI&rsquo;s reference</li></ul><span class="lead">Owned</span></div><div class="own-c" style="--i:2"><h4>Design</h4><ul><li>Funnelish AI, end to end</li><li>Template store and template system</li><li>Builder flows: stages, image upload, archive and restore</li><li>Smart Payment Routing rules</li></ul><span class="lead">Owned</span></div><div class="own-c" style="--i:3"><h4>System</h4><ul><li>Initiated Figma design tokens</li><li>Standard patterns: buttons, states, tables, badges</li><li>Mentored junior designers to apply them</li></ul><span class="lead">Initiated</span></div><div class="own-c" style="--i:4"><h4>Ship</h4><ul><li>Worked closely with engineers through build</li><li>Conversion-focused funnels and templates</li><li>Contributed to SEO and GEO readiness</li></ul></div></div><figcaption>Where I led and what I owned, from research to release. Each stage lights up in turn.</figcaption></figure>
-      <figure class="ill rv"><div class="col" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line class="col-ln" x1="50" y1="50" x2="16" y2="20" vector-effect="non-scaling-stroke" style="stroke-dasharray:4 5;animation:colDash 1.6s linear infinite"/><line class="col-ln" x1="50" y1="50" x2="84" y2="20" vector-effect="non-scaling-stroke" style="stroke-dasharray:4 5;animation:colDash 1.6s linear infinite"/><line class="col-ln" x1="50" y1="50" x2="16" y2="80" vector-effect="non-scaling-stroke" style="stroke-dasharray:4 5;animation:colDash 1.6s linear infinite"/><line class="col-ln" x1="50" y1="50" x2="84" y2="80" vector-effect="non-scaling-stroke" style="stroke-dasharray:4 5;animation:colDash 1.6s linear infinite"/></svg><div class="col-n" style="left:16%;top:20%">Engineering<small>build and release</small></div><div class="col-n" style="left:84%;top:20%">Junior designers<small>mentoring and patterns</small></div><div class="col-n" style="left:16%;top:80%">Store owners<small>who I design for</small></div><div class="col-n" style="left:84%;top:80%">UK product team<small>remote, async</small></div><div class="col-n me" style="left:50%;top:50%">Me<small style="color:#cfc4ff">Senior Product Designer</small></div></div><figcaption>Who I worked with day to day, as the senior designer at the centre of the work.</figcaption></figure>
-    </section>
-
-    <section class="chapter" id="challenge">
-      <span class="eyebrow">The challenge</span>
-      <h2>100 templates, and owners still wanted custom</h2>
-      <p>Store owners on Funnelish build sales funnels: a landing page, a checkout and an upsell. Most started from a template, but every store wanted its funnel to look and work its own way, while still converting. In six months we made 100 templates, and custom requests still kept coming.</p>
-      <div class="grid2">
-        <div class="box"><b>The store owner</b><p>Wants a funnel that fits their store and still works well. A template that is close is not enough, so they ask for changes.</p></div>
-        <div class="box"><b>The team</b><p>Each request was customised one by one, sometimes with new elements built from scratch, which pulled designers away from the rest of the roadmap.</p></div>
-      </div>
-      <figure class="ps rv" aria-label="Animation: problem and solution">
-        <div class="ps-win" aria-hidden="true">
-          <div class="ps-tabs"><span class="ps-tab p">1 · The problem</span><span class="ps-tab s">2 · My solution</span></div>
-          <div class="ps-sc a"><div class="fz-a">
-            <div class="ps-card"><span class="ps-k">Template store</span>
-              <div class="fz-search"><i></i><span class="fz-q">serum skincare</span></div>
-              <div class="fz-grid"><div></div><div></div><div></div></div>
-              <div class="fz-none"><span class="ps-pill ps-bad">Close, but not what I want</span></div>
-            </div>
-            <div class="ps-card fz-back"><span class="ps-k">Custom requests</span><b>1 by 1</b><span>customised by the design team</span>
-              <div class="fz-bar"><i></i></div>
-              <div class="fz-wait"><span>New element needed</span><span class="fz-dots"><i></i><i></i><i></i></span></div>
-            </div>
-          </div></div>
-          <div class="ps-sc b"><div class="fz-b">
-            <div><span class="ps-k">Funnelish AI</span>
-              <div class="fz-prompt"><span class="fz-q2">Funnel for my serum</span></div><div class="fz-set"><span>Skincare</span><span>Calm tone</span><span class="sw"><i></i><i></i><i></i></span></div>
-              <div class="fz-plan"><span class="ps-k" style="margin-top:1.6cqw">Plan: 3 pages</span><span class="ps-ln" style="width:80%"></span><span class="ps-ln" style="width:60%"></span></div>
-            </div>
-            <div>
-              <div class="fz-pages">
-                <div class="ps-card fz-pg p1"><span class="ps-k">Landing</span><div class="fz-img"></div><span class="ps-ln"></span><span class="ps-ln" style="width:70%"></span><div class="fz-btn"></div></div>
-                <div class="ps-card fz-pg p2"><span class="ps-k">Checkout</span><span class="ps-ln"></span><span class="ps-ln"></span><span class="ps-ln"></span><span class="ps-ln" style="width:60%"></span><div class="fz-btn"></div></div>
-                <div class="ps-card fz-pg p3"><span class="ps-k">Upsell</span><div class="fz-img"></div><span class="ps-ln" style="width:80%"></span><div class="fz-btn"></div></div>
-              </div>
-              <div class="fz-live"><span class="ps-pill fz-cvr">Est. CVR 4.8%</span><span class="ps-pill ps-good">&#10003; Live in minutes, fully editable</span></div>
-            </div>
-          </div></div>
-          <div class="ps-cap"><span class="c1">Problem: 100 templates later, owners still want custom funnels, and designers build each one by hand.</span><span class="c2">Solution: set the product, tone and colours, and the AI builds a custom funnel from proven blocks, with an estimated CVR before you publish.</span></div>
-        </div>
-        <figcaption>Problem and solution in one loop (simplified, NDA-safe).</figcaption>
-      </figure>
-      <figure class="flow fn-fig" tabindex="0"><svg viewBox="-6 0 670 230" role="img" aria-label="Before and after, drawn as stars: scattered before, connected into one constellation after"><text class="fl-k" x="0" y="12">Before</text><text class="fl-k after" x="0" y="122">After</text><circle class="fl-dust" cx="157" cy="125" r="0.7"/><circle class="fl-dust" cx="399" cy="144" r="0.5"/><circle class="fl-dust" cx="9" cy="193" r="0.7"/><circle class="fl-dust" cx="155" cy="229" r="0.8"/><circle class="fl-dust" cx="552" cy="110" r="0.9"/><circle class="fl-dust" cx="99" cy="146" r="1.0"/><circle class="fl-dust" cx="345" cy="170" r="0.9"/><circle class="fl-dust" cx="42" cy="174" r="0.9"/><circle class="fl-dust" cx="199" cy="7" r="1.0"/><circle class="fl-dust" cx="312" cy="165" r="1.0"/><circle class="fl-dust" cx="471" cy="212" r="0.7"/><circle class="fl-dust" cx="529" cy="102" r="1.1"/><circle class="fl-dust" cx="580" cy="22" r="0.6"/><circle class="fl-dust" cx="143" cy="222" r="0.8"/><circle class="fl-dust" cx="414" cy="69" r="0.8"/><circle class="fl-dust" cx="255" cy="81" r="0.9"/><circle class="fl-dust" cx="386" cy="208" r="0.9"/><circle class="fl-dust" cx="613" cy="197" r="1.1"/><circle class="fl-dust" cx="443" cy="38" r="1.0"/><circle class="fl-dust" cx="637" cy="208" r="0.8"/><circle class="fl-dust" cx="471" cy="49" r="1.0"/><circle class="fl-dust" cx="379" cy="66" r="0.5"/><circle class="fl-dust" cx="564" cy="228" r="0.6"/><circle class="fl-dust" cx="528" cy="94" r="0.6"/><circle class="fl-dust" cx="194" cy="177" r="1.0"/><circle class="fl-dust" cx="29" cy="141" r="0.5"/><polyline class="fl-line before" points="80,34 255,27 430,37 605,39"/><circle class="fl-dot before" style="--d:0.00s" cx="80" cy="34" r="2.6"/><text class="fl-t before" style="--d:0.00s" x="80" y="58" text-anchor="middle"><tspan x="80" dy="0">Pick a template</tspan></text><circle class="fl-dot before" style="--d:0.18s" cx="255" cy="27" r="2.6"/><text class="fl-t before" style="--d:0.18s" x="255" y="51" text-anchor="middle"><tspan x="255" dy="0">Close, but not</tspan><tspan x="255" dy="13">quite right</tspan></text><circle class="fl-dot before" style="--d:0.36s" cx="430" cy="37" r="2.6"/><text class="fl-t before" style="--d:0.36s" x="430" y="61" text-anchor="middle"><tspan x="430" dy="0">Designers customise</tspan><tspan x="430" dy="13">one by one</tspan></text><circle class="fl-dot before" style="--d:0.54s" cx="605" cy="39" r="2.6"/><text class="fl-t before" style="--d:0.54s" x="605" y="63" text-anchor="middle"><tspan x="605" dy="0">New elements</tspan><tspan x="605" dy="13">built by hand</tspan></text><polyline class="fl-line after" points="80,152 255,140 430,158 605,146"/><circle class="fl-halo" style="--d:0.90s" cx="80" cy="152" r="11"/><path class="fl-spark" style="--d:0.90s" d="M80 143 Q80 152 89 152 Q80 152 80 161 Q80 152 71 152 Q80 152 80 143Z"/><circle class="fl-dot after" style="--d:0.90s" cx="80" cy="152" r="2.4"/><text class="fl-t after" style="--d:0.90s" x="80" y="178" text-anchor="middle"><tspan x="80" dy="0">Set product,</tspan><tspan x="80" dy="13">tone, colours</tspan></text><circle class="fl-halo" style="--d:1.08s" cx="255" cy="140" r="11"/><path class="fl-spark" style="--d:1.08s" d="M255 131 Q255 140 264 140 Q255 140 255 149 Q255 140 246 140 Q255 140 255 131Z"/><circle class="fl-dot after" style="--d:1.08s" cx="255" cy="140" r="2.4"/><text class="fl-t after" style="--d:1.08s" x="255" y="166" text-anchor="middle"><tspan x="255" dy="0">AI builds from</tspan><tspan x="255" dy="13">proven blocks</tspan></text><circle class="fl-halo" style="--d:1.26s" cx="430" cy="158" r="11"/><path class="fl-spark" style="--d:1.26s" d="M430 149 Q430 158 439 158 Q430 158 430 167 Q430 158 421 158 Q430 158 430 149Z"/><circle class="fl-dot after" style="--d:1.26s" cx="430" cy="158" r="2.4"/><text class="fl-t after" style="--d:1.26s" x="430" y="184" text-anchor="middle"><tspan x="430" dy="0">Edit with same</tspan><tspan x="430" dy="13">components</tspan></text><circle class="fl-halo" style="--d:1.44s" cx="605" cy="146" r="11"/><path class="fl-spark" style="--d:1.44s" d="M605 137 Q605 146 614 146 Q605 146 605 155 Q605 146 596 146 Q605 146 605 137Z"/><circle class="fl-dot after" style="--d:1.44s" cx="605" cy="146" r="2.4"/><text class="fl-t after" style="--d:1.44s" x="605" y="172" text-anchor="middle"><tspan x="605" dy="0">Publish and refine</tspan></text></svg><figcaption>Broken steps before, one connected flow after (simplified, NDA-safe).</figcaption></figure>
-      <div class="callout"><small>The question I started with</small><b>How might every store owner get a custom funnel that still works well, without the design team building it by hand?</b></div>
-    </section>
-
-    <section class="chapter" id="research">
-      <span class="eyebrow">Research</span>
-      <h2>Finding where AI could take over custom work</h2>
-      <p>I led research into AI-assisted funnel building. Instead of asking how to make more templates, I asked what owners actually needed: a funnel that fits their store, built from what they already have and from what we know works. The research had to answer three questions:</p>
-      <ol class="fn-steps">
-        <li><b>What do owners bring?</b><p>Product descriptions, images and sometimes existing HTML. Any of these should be enough to start.</p></li>
-        <li><b>Where does trust break?</b><p>AI output that looks finished but can't be edited, or that appears without explanation, is hard to trust and hard to fix.</p></li>
-        <li><b>What has to stay consistent?</b><p>Generated pages must look and behave like pages built by hand, with the same components, styles and checkout.</p></li>
-      </ol>
-      <h3 class="fn-sub">Giving the AI what already works</h3>
-      <p>Instead of letting the AI work out good funnel design on its own, I gave it a curated library to work from. I broke the funnels in our database down into blocks, such as the checkout card, and grouped them: hero, product, trust, checkout and upsell. Then I tied each block to the shopper need or friction it solves at that step, like doubt about the price or a checkout form that feels too long.</p>
-      <p>Using Funnelish&rsquo;s internal data, I filtered for the funnels and blocks that worked best and classified them by product type, tone and the friction they solve. That library, 100 template sections from our database converted to Markdown, is connected to Claude through MCP, so the AI looks it up every time it builds. So when an owner sets their product type, copy tone and colour theme, the AI picks proven blocks that fit, instead of producing generic AI output. My job shifted from building funnels one by one to curating what works and handing it to the AI as reference.</p>
-      <figure class="ill rv fx" aria-label="Animation in six steps: how Funnelish AI learns from curated funnels instead of guessing">
-        <ol class="fx-tabs" role="tablist">
-          <li><button type="button" role="tab" data-i="0"><i>1</i><span>Collect</span></button></li>
-          <li><button type="button" role="tab" data-i="1"><i>2</i><span>Break down</span></button></li>
-          <li><button type="button" role="tab" data-i="2"><i>3</i><span>Needs &amp; friction</span></button></li>
-          <li><button type="button" role="tab" data-i="3"><i>4</i><span>Curate</span></button></li>
-          <li><button type="button" role="tab" data-i="4"><i>5</i><span>Set the brief</span></button></li>
-          <li><button type="button" role="tab" data-i="5"><i>6</i><span>Results + CVR</span></button></li>
-        </ol>
-        <div class="fx-stage">
-          <span class="nda-tag">Recreated · NDA</span>
-          <section class="fx-s s1" role="tabpanel">
-            <h4>Real funnels from our database</h4>
-            <div class="fx-lib">
-              <div class="fx-f" style="--i:0"><i class="pg"><b></b><b></b><b class="ck"></b></i><i class="pg"><b></b><b class="ck"></b></i><i class="pg"><b></b><b></b></i></div>
-              <div class="fx-f" style="--i:1"><i class="pg"><b></b><b class="ck"></b></i><i class="pg"><b></b><b></b><b></b></i><i class="pg"><b class="ck"></b></i></div>
-              <div class="fx-f" style="--i:2"><i class="pg"><b></b><b></b></i><i class="pg"><b class="ck"></b><b></b></i><i class="pg"><b></b><b></b><b></b></i></div>
-              <div class="fx-f" style="--i:3"><i class="pg"><b></b><b class="ck"></b><b></b></i><i class="pg"><b></b></i><i class="pg"><b></b><b class="ck"></b></i></div>
-              <div class="fx-f" style="--i:4"><i class="pg"><b></b><b></b><b></b></i><i class="pg"><b class="ck"></b></i><i class="pg"><b></b><b></b></i></div>
-              <div class="fx-f" style="--i:5"><i class="pg"><b class="ck"></b><b></b></i><i class="pg"><b></b><b></b></i><i class="pg"><b></b><b class="ck"></b></i></div>
-            </div>
-            <p>Every funnel is several pages: landing, checkout, upsell. Instead of designing more templates, I started from the funnels store owners had already built and run.</p>
-          </section>
-          <section class="fx-s s2" role="tabpanel">
-            <h4>Pages broken into blocks, then grouped</h4>
-            <div class="fx-groups">
-              <div class="fx-g" style="--i:0"><small>Hero</small><span>Headline</span><span>Product image</span></div>
-              <div class="fx-g" style="--i:1"><small>Product</small><span>Benefits</span><span>How to use</span></div>
-              <div class="fx-g" style="--i:2"><small>Trust</small><span>Reviews</span><span>Guarantee</span></div>
-              <div class="fx-g" style="--i:3"><small>Checkout</small><span class="hot">Checkout card</span><span>Order bump</span></div>
-              <div class="fx-g" style="--i:4"><small>Upsell</small><span>One-click offer</span><span>Bundle</span></div>
-            </div>
-            <p>Once a page is just a stack of blocks, blocks can be compared across many funnels, not page by page.</p>
-          </section>
-          <section class="fx-s s3" role="tabpanel">
-            <h4>Where shoppers need help, and where they hesitate</h4>
-            <div class="fx-path">
-              <div class="fx-st" style="--i:0"><b>Land</b><em>&ldquo;What is this?&rdquo;</em><span>Clear headline</span></div>
-              <div class="fx-st" style="--i:1"><b>Consider</b><em>&ldquo;Is it legit?&rdquo;</em><span>Reviews</span></div>
-              <div class="fx-st" style="--i:2"><b>Decide</b><em>&ldquo;Worth the price?&rdquo;</em><span>Guarantee</span></div>
-              <div class="fx-st" style="--i:3"><b>Pay</b><em>&ldquo;Form too long&rdquo;</em><span>1-step checkout</span></div>
-              <div class="fx-st" style="--i:4"><b>Upsell</b><em>&ldquo;Not now&rdquo;</em><span>One-click offer</span></div>
-            </div>
-            <p>Each block is tied to the need or friction it solves at that step of the journey.</p>
-          </section>
-          <section class="fx-s s4" role="tabpanel">
-            <h4>I filter what works and label it for the AI <span class="me">My role</span></h4>
-            <div class="fx-cur">
-              <div class="fx-r keep" style="--i:0;--w:92%"><span>Checkout card A</span><b><i></i></b><em>Skincare · Calm · Fixes long form</em></div>
-              <div class="fx-r drop" style="--i:1;--w:34%"><span>Checkout card B</span><b><i></i></b><em>Filtered out</em></div>
-              <div class="fx-r keep" style="--i:2;--w:84%"><span>Reviews grid</span><b><i></i></b><em>Any product · Builds trust</em></div>
-              <div class="fx-r drop" style="--i:3;--w:28%"><span>Countdown banner</span><b><i></i></b><em>Filtered out</em></div>
-              <div class="fx-r keep" style="--i:4;--w:76%"><span>Guarantee badge</span><b><i></i></b><em>Beauty · Fixes price doubt</em></div>
-            </div>
-            <p>The most effective funnels and blocks stay; weak ones are filtered out. Each kept block is classified by product type, tone and the friction it solves, so the AI works from proven sections, not from guesses.</p>
-          </section>
-          <section class="fx-s s5" role="tabpanel">
-            <h4>The owner types a prompt and sets the output</h4>
-            <div class="fx-comp">
-              <div class="fx-in"><span class="fx-typ">Funnel for my vitamin C serum</span><i class="fx-caret"></i></div>
-              <div class="fx-dds">
-                <div class="fx-dd" style="--i:0"><small>Product type</small><b>Skincare</b></div>
-                <div class="fx-dd" style="--i:1"><small>Copy tone</small><b>Calm, expert</b></div>
-                <div class="fx-dd" style="--i:2"><small>Colour theme</small><b class="sw"><i style="background:#e8d9c8"></i><i style="background:#7a5c4a"></i><i style="background:#2f3a2f"></i></b></div>
-                <div class="fx-dd open" style="--i:3"><small>Output</small><b class="fx-val"><span class="v0">Choose&hellip;</span><span class="v1">Landing + checkout + upsell</span></b>
-                  <ul class="fx-menu"><li>Single landing page</li><li class="pick">Landing + checkout + upsell</li><li>Checkout only</li></ul>
-                </div>
-              </div>
-              <div class="fx-go"><span>Generate</span></div>
-            </div>
-            <p>Before anything is generated, the owner sets what they want back: product type, the tone of the copy, a colour theme and which pages to build.</p>
-          </section>
-          <section class="fx-s s6" role="tabpanel">
-            <h4>Each funnel shows its expected conversion rate</h4>
-            <div class="fx-vars">
-              <div class="fx-v best" style="--i:0;--c:.82">
-                <div class="fx-pv"><i class="h"></i><i class="im"></i><i class="rv2"><em>Reviews</em></i><i class="gu"><em>Guarantee</em></i><i class="ck"><em>Checkout card A</em></i></div>
-                <div class="fx-cvr"><small>Est. CVR</small><b data-to="4.8">0.0%</b><span><i></i></span><em>Best match</em></div>
-              </div>
-              <div class="fx-v" style="--i:1;--c:.6">
-                <div class="fx-pv alt"><i class="h"></i><i class="im"></i><i class="ck"><em>Checkout card A</em></i></div>
-                <div class="fx-cvr"><small>Est. CVR</small><b data-to="3.5">0.0%</b><span><i></i></span></div>
-              </div>
-            </div>
-            <p>Because every block comes from funnels that already work, each generated funnel carries an estimated CVR based on those source funnels. Owners can compare options before publishing, instead of guessing.</p>
-          </section>
-        </div>
-        <div class="fx-prog" aria-hidden="true"><i></i></div>
-        <figcaption>How Funnelish AI avoids generic output: real funnels are broken into blocks, matched to shopper needs and friction, curated and classified, then used by the AI with the owner&rsquo;s settings, and each result shows an estimated CVR. Simplified and NDA-safe; names and values are illustrative. Click a step to pause on it.</figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter" id="ia">
-      <span class="eyebrow">Information architecture</span>
-      <h2>Where Funnelish AI sits in the product</h2>
-      <p>Funnelish AI isn&rsquo;t a separate tool. It sits next to the builder, the template store and checkout, and it builds on the same design system. This map shows the main areas a store owner works in, what lives inside each one, and the two shared layers underneath.</p>
-      <figure class="ia rv"><span class="nda-tag">Recreated · NDA</span>
-        <div class="ia-legend" aria-hidden="true"><span><i class="me"></i>Designed or led by me</span><span><i></i>Product context</span></div>
-        <div class="ia-root">Store owner dashboard<small>funnels, AI, templates, payments</small></div>
-        <div class="ia-trunk" aria-hidden="true"></div>
-        <div class="ia-cols">
-          <div class="ia-col me"><h3>Funnelish AI</h3><p>Generate a custom funnel</p>
-            <ul>
-              <li class="me">What to build<small>one entry point</small><ul><li>Funnel</li><li>Blog</li><li>Customer portal</li><li>Shared component</li></ul></li>
-              <li class="me">Brief<small>prompt + dropdowns</small><ul><li>Product type</li><li>Copy tone</li><li>Colour theme</li><li>Pages to build</li></ul></li>
-              <li class="me">Sources<small>optional</small><ul><li>Text</li><li>Product photo or design screenshot</li><li>Store or product link</li><li>HTML exported from ChatGPT or Claude</li><li>Products from the catalog</li></ul></li>
-              <li class="me">Page and product plan<small>shown before anything is built</small></li>
-              <li class="me">Build on canvas<small>real builder components</small></li>
-              <li class="me">Compare options<small>estimated CVR per funnel</small></li>
-              <li class="me">AI draft<small>only the owner sees it until publish</small></li>
-              <li class="me">Refine with AI<small>select and ask, quick actions, undo</small></li>
-            </ul></div>
-          <div class="ia-col"><h3>Funnels &amp; builder</h3><p>Build and manage funnels</p>
-            <ul>
-              <li class="me">Stages &amp; steps<ul><li>Landing page</li><li>Checkout</li><li>Upsell</li></ul></li>
-              <li>Canvas editor<small>shared components</small></li>
-              <li class="me">Images<small>upload, optimise, live preview</small></li>
-              <li class="me">Archive &amp; restore</li>
-              <li>Publish<small>live link, ready for orders</small></li>
-            </ul></div>
-          <div class="ia-col"><h3>Template store</h3><p>Start from a proven design</p>
-            <ul>
-              <li class="me">Browse templates<small>100 made in six months</small></li>
-              <li class="me">Template variations<small>created from one base</small></li>
-              <li>Use a template<small>opens in the builder</small></li>
-            </ul></div>
-          <div class="ia-col"><h3>Checkout &amp; payments</h3><p>Take the order</p>
-            <ul>
-              <li>Checkout page<small>step inside every funnel</small></li>
-              <li class="me">Smart Payment Routing<ul><li>Connected gateways</li><li>Priority order</li><li>Rules per region</li><li>Auto-retry on decline or timeout</li></ul></li>
-            </ul></div>
-        </div>
-        <div class="ia-up" aria-hidden="true">&uarr; every area above builds on these two layers &uarr;</div>
-        <div class="ia-base">
-          <div class="ia-layer me"><b>Design system</b>Figma design tokens and standard patterns. The owner&rsquo;s colour theme sets the brand token, so AI pages, templates and the builder look the same.<div class="ia-chips"><span>Tokens</span><span>Buttons</span><span>States</span><span>Tables</span><span>Badges</span></div></div>
-          <div class="ia-layer me"><b>AI reference library</b>100 template sections from the Funnelish database, converted to Markdown and connected to Claude through MCP. Each section is classified, so the AI picks what already works.<div class="ia-chips"><span>Hero</span><span>Product</span><span>Trust</span><span>Checkout</span><span>Upsell</span><span>Product type</span><span>Tone</span><span>Friction solved</span></div></div>
-        </div>
-        <figcaption>Information architecture, simplified. Four areas share one design system, and the AI also draws on a reference library of 100 template sections. Labels are illustrative; the real navigation is under NDA.</figcaption>
-      </figure>
-
-      <h3 style="margin-top:34px">How the AI gets its references</h3>
-      <p>The AI doesn&rsquo;t guess what a good funnel looks like. It reads from the same sections our best funnels are made of.</p>
-      <figure class="uf rv"><span class="nda-tag">Recreated · NDA</span>
-        <ol class="pipe">
-          <li><i>1</i><b>Funnelish database</b><span>100 template sections from funnels that already work</span></li>
-          <li><i>2</i><b>Converted to Markdown</b><span>each section written out as a readable reference the AI can look up</span></li>
-          <li><i>3</i><b>MCP</b><span>connects the Markdown library to Claude</span></li>
-          <li class="ai"><i>4</i><b>Funnelish AI</b><span>Claude picks the sections that fit the brief and builds the funnel</span></li>
-        </ol>
-        <figcaption>Reference pipeline, simplified. Because the AI works from real template sections, its output matches the builder and carries an estimated CVR from the funnels behind it.</figcaption>
-      </figure>
-
-      <h3 style="margin-top:34px">The detailed user flow</h3>
-      <p>From &ldquo;I need a funnel&rdquo; to a paid order, including the points where the owner decides and where the flow loops back.</p>
-      <figure class="uf rv"><span class="nda-tag">Recreated · NDA</span>
-        <ol class="uf-list">
-          <li class="uf-zone">Start</li>
-          <li class="uf-row"><div class="uf-node start">Owner needs a funnel for a product</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Is a template close enough?</div><div class="uf-side yes"><b>Yes:</b> use the template, edit it in the builder, then publish</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-zone">Funnelish AI</li>
-          <li class="uf-row"><div class="uf-node ai">Set the brief<small>prompt, product type, tone, colours, pages</small></div><div class="uf-side"><b>No</b> from the step above leads here</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Has existing material?</div><div class="uf-side yes"><b>Yes:</b> add a product photo, a design screenshot, a product link or an exported HTML file</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node ai">AI shows the plan<small>pages (landing, checkout, upsell) and the products to sell</small></div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Does the plan look right?</div><div class="uf-side loop"><b>No:</b> go back and adjust the brief &#8635;</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node ai">Pages build on the canvas<small>same components as the builder</small></div><div class="uf-side loop"><b>Behind the scenes:</b> Claude looks up the 100 template sections through MCP and picks the ones that fit</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node ai">Compare options by estimated CVR<small>pick the strongest match</small></div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node ai">AI draft is ready<small>only the owner can see it; nothing live is touched</small></div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Ready to publish?</div><div class="uf-side loop"><b>Not yet:</b> refine with AI, use quick actions or edit by hand &#8635;</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node">Publish<small>funnel goes live with its own link</small></div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-zone">Checkout</li>
-          <li class="uf-row"><div class="uf-node">Shopper pays at checkout</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node dec">Gateway declines or times out?</div><div class="uf-side no"><b>Yes:</b> Smart Payment Routing retries on the next gateway by priority and region</div></li>
-          <li class="uf-arrow" aria-hidden="true"></li>
-          <li class="uf-row"><div class="uf-node end">Order placed</div></li>
-        </ol>
-        <figcaption>Detailed user flow, simplified. Purple steps are the Funnelish AI flow I designed; dashed yellow boxes are decision points. Real screens and exact steps are under NDA.</figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter" id="flow">
-      <span class="eyebrow">The flow</span>
-      <h2>Set, plan, build, compare, publish, refine</h2>
-      <figure class="ill rv"><div class="pl" style="--n:6" aria-hidden="true"><div class="pl-s" style="--i:0"><i>1</i><span><b>Set</b>product, tone, colours</span></div><div class="pl-s" style="--i:1"><i>2</i><span><b>Plan</b>3 pages shown first</span></div><div class="pl-s" style="--i:2"><i>3</i><span><b>Build</b>with real components</span></div><div class="pl-s" style="--i:3"><i>4</i><span><b>Compare</b>estimated CVR</span></div><div class="pl-s" style="--i:4"><i>5</i><span><b>Publish</b>live link</span></div><div class="pl-s" style="--i:5"><i>6</i><span><b>Refine</b>edit with AI</span></div></div><figcaption>The flow at a glance: each step lights up in order.</figcaption></figure>
-      <ol class="fn-steps">
-        <li><b>Set the brief</b><p>While typing the prompt, the owner uses dropdowns to set the output they want: product type, the tone of the copy, a colour theme and which pages to build. They can also start from what they already have: a product photo, a screenshot of a design to match, a store or product link (the AI pulls images, copy and brand from it), or an HTML file exported from ChatGPT or Claude.</p></li>
-        <li><b>See the plan first</b><p>Before building, the AI shows which pages it will create, such as a landing page, checkout and upsell, and which products it will sell on them, such as bundles, an order bump and an upsell.</p></li>
-        <li><b>Pages build in place</b><p>The pages appear side by side on the canvas, each one ticked off as it finishes, using the same components as the regular builder. In the public product video, a three-page funnel is ready in 1 minute 49 seconds.</p></li>
-        <li><b>Compare by expected CVR</b><p>Each generated funnel shows an estimated conversion rate, based on the funnels its blocks came from, so owners can pick the strongest option before they publish.</p></li>
-        <li><b>Publish</b><p>Until then everything is an AI draft that only the owner can see, so nothing live is touched. One click publishes it as a real funnel with its own link, ready to take orders, and the owner can copy the link or open it in the builder.</p></li>
-        <li><b>Refine with AI</b><p>In the builder, the owner selects any element, opens Funnelish AI on it and asks for a change, like &ldquo;give this headline a yellow background&rdquo;, or uses quick actions: Punchier, Shorter, Longer and Fix grammar. Every change is logged, and Undo reverts it.</p></li>
-      </ol>
-    </section>
-
-    <section class="chapter" id="decisions">
-      <span class="eyebrow">Key decisions</span>
-      <h2>Making AI output something people can trust and control</h2>
-      <div class="grid2">
-        <div class="box"><b>1. Start from what owners already have</b><p>Text, a product photo, a store link or HTML exported from another AI tool all work as input, so nobody has to write a perfect brief first.</p></div>
-        <div class="box"><b>2. Plan before build</b><p>Showing the page plan first makes the AI predictable and lets the owner see what is coming.</p></div>
-        <div class="box"><b>3. Generate real components</b><p>The AI builds with the same components and design tokens as the builder, and the owner&rsquo;s colour theme maps onto those tokens, so every page stays editable, consistent and on-brand.</p></div>
-        <div class="box"><b>4. Edit in context</b><p>Changes happen on the selected element itself, with small quick actions for the most common edits and Undo for every AI change, instead of starting over.</p></div>
-        <div class="box" style="grid-column:1/-1"><b>5. Ground the AI in what already works</b><p>Rather than asking the AI to work out good funnel design from scratch, it starts from a map of the blocks and combinations store owners use most and that work most efficiently. Output follows proven patterns and current trends from the first try, then adapts to the owner&rsquo;s product type, copy tone and colour theme.</p></div>
-        <div class="box" style="grid-column:1/-1"><b>6. Show the expected conversion rate</b><p>Every generated funnel carries an estimated CVR drawn from the proven funnels behind its blocks. It turns &ldquo;does this look good?&rdquo; into &ldquo;which one will sell better?&rdquo;, and it explains why the AI chose what it chose.</p></div>
-        <div class="box" style="grid-column:1/-1"><b>7. Safe by default, honest about cost</b><p>AI output is a private draft until the owner publishes it, so experimenting never breaks a live funnel. Each AI action also shows how long it took and the tokens it used, so owners can see what the AI is doing instead of waiting on a black box.</p></div>
-      </div>
-    </section>
-
-    <section class="chapter" id="system">
-      <span class="eyebrow">Foundations</span>
-      <h2>The system that makes AI output feel native</h2>
-      <p>AI only feels trustworthy if what it makes looks like the rest of the product. Alongside the AI work, I strengthened the foundations it builds on:</p>
-      <div class="grid3">
-        <div class="box"><b>Design tokens</b><p>I initiated Figma design tokens and standard patterns: button hierarchy, component states, tables and badges. The owner&rsquo;s colour theme maps onto these tokens, so generated funnels stay on-brand.</p></div>
-        <div class="box"><b>Template store</b><p>I redesigned the funnel store and template system so users could create template variations far more easily.</p></div>
-        <div class="box"><b>Builder workflows</b><p>Funnel stages and steps, image upload and optimisation with live preview, and archive and restore actions.</p></div>
-      </div>
-      <figure class="ill rv"><div class="tkn" aria-hidden="true"><div class="tkn-tok"><span></span><code>color/brand</code><br>set by the owner&rsquo;s colour theme</div><div class="tkn-ui"><div class="tkn-c"><small>Button</small><div class="tkn-btn"></div></div><div class="tkn-c"><small>Badge</small><span class="tkn-badge">New</span></div><div class="tkn-c"><small>AI page</small><div class="tkn-ln b"></div><div class="tkn-ln"></div><div class="tkn-ln" style="width:70%"></div></div></div></div><figcaption>The colour theme an owner picks sets the brand token, and every component follows, including pages the AI builds. That is what keeps AI output consistent and on-brand.</figcaption></figure>
-      <p>I also mentored junior designers to apply the tokens and patterns, keeping the dashboard, storefront and templates consistent.</p>
-    </section>
-
-    <section class="chapter" id="checkout">
-      <span class="eyebrow">Checkout</span>
-      <h2>Smart Payment Routing: fewer lost sales at the last step</h2>
-      <p>A funnel only works if the payment goes through. One declined card or a gateway outage can cost a sale. With Smart Payment Routing, store owners connect several gateways, set a priority order and rules per region, and when one gateway declines or times out, the payment retries on the next one automatically. I worked on making these rules clear to set up and easy to trust.</p>
-      <figure class="pm-video fn-fig"><video autoplay muted loop playsinline preload="metadata" poster="assets/fn-routing-poster.webp" width="1280" height="860" aria-label="Animation: a card payment in the USA tries Stripe, is declined, and succeeds on Chase automatically"><source src="assets/fn-routing.webm" type="video/webm"><source src="assets/fn-routing.mp4" type="video/mp4"></video><figcaption>A declined payment on one gateway is routed to the next until it succeeds. From the public product page: <a href="https://funnelish.com/smart-payment-routing" target="_blank" rel="noopener">see the live feature</a>.</figcaption></figure>
-    </section>
-
-    <section class="chapter" id="outcome">
-      <span class="eyebrow">Outcome</span>
-      <h2>From one-by-one custom work to funnels on demand</h2>
-      <div class="grid3">
-        <div class="box"><span class="big">Self-serve</span><b>Custom funnels</b><p>Owners generate the custom funnel they want themselves, instead of requesting it from the design team.</p></div>
-        <div class="box"><span class="big" data-count="3.5" data-suf="x">3.5x</span><b>User growth</b><p>The user base grew from 845 to 3,000+ during the period I redesigned the store and templates.</p></div>
-        <div class="box"><span class="big">1</span><b>Shared system</b><p>AI pages, templates and the builder share the same tokens and components.</p></div>
-      </div>
-      <p>Growth came from the whole team&rsquo;s work. My part was making it much faster for a store owner to get from an idea to a live funnel.</p>
-    </section>
-
-    <section class="chapter" id="learned">
-      <span class="eyebrow">What I learned</span>
-      <h2>AI is only as good as the system under it</h2>
-      <p>The most important design work was not the prompt box. It was making the AI show its plan, build with real components and stay easy to edit. When AI output follows the same rules as everything else in the product, people treat it as a starting point they own, not a black box.</p>
-      <p class="fn-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Product screens are under NDA, so the visuals here are recreated in low fidelity. The Funnelish AI video at the top and the routing animation are public material from Funnelish, so they are not covered by the NDA. I&rsquo;m happy to walk through the real process and screens in an interview.</span></p>
-    </section>
-
-    <div class="next rv">
-      <div><span class="eyebrow">Want the full story?</span><h3>Ask for a live walkthrough</h3></div>
-      <a class="btn primary" href="index.html#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
-    </div>
-  </div>
-</div>
+<section class="part" id="library" aria-label="Library">
+<div class="say"><h2>The AI starts from what already sells.</h2><div><p>Left alone, AI produces generic pages. I broke the funnels in our database into blocks, kept the ones that performed best, and labelled each by product type, tone and the doubt it answers.</p><p>That became a library of 100 sections. Claude reads it through MCP every time it builds. My job moved from drawing funnels to choosing what the AI learns from.</p></div></div>
+<div class="lib">
+<div><div class="blk"><i>Hero</i><i>Reviews</i><i>Checkout card</i><i>Order bump</i></div><h3>Break pages into blocks</h3><p>Blocks can be compared across many funnels. Whole pages can’t.</p></div>
+<div><div class="blk"><i>Checkout card</i><i>Reviews grid</i><i class="off">Countdown banner</i><i>Guarantee badge</i></div><h3>Keep what performs</h3><p>Weak blocks leave the library.</p></div>
+<div><div class="blk"><i class="on">Checkout card</i><i>Skincare</i><i>Calm tone</i><i>Fixes a long form</i></div><h3>Label it for the AI</h3><p>So it can match a block to the owner’s brief.</p></div>
+</div><p class="note" style="padding-inline:0">Recreated · NDA. Block names are illustrative.</p>
+</section>
+<section class="part" id="flow" aria-label="Flow">
+<div class="say"><h2>Plan first, then build where you can watch.</h2><div><p>Before anything is drawn, the AI lists the pages it will make and the products it will sell. The owner can correct it early.</p><p>Then the pages fill in side by side on the canvas, made from the same components as the regular builder.</p></div></div>
+<div class="m"><figure><div class="f"><video muted loop playsinline preload="none" poster="assets/c/fn-build.webp" data-src="assets/c/fn-build.mp4" width="1280" height="720" aria-label="A prompt turns into three pages on the canvas"></video></div><figcaption>A prompt becomes a landing page, a checkout and an upsell.</figcaption></figure></div>
+<div class="m m2"><figure><div class="f"><img src="assets/c/fn-input.webp" alt="Prompt field asking to build a funnel from an attached HTML file" loading="lazy" width="1280" height="720"></div><figcaption>Owners can start from text, a photo, a store link or HTML from another AI tool.</figcaption></figure><figure><div class="f"><img src="assets/c/fn-publish.webp" alt="Publish dialog listing the three pages that will be created" loading="lazy" width="1280" height="720"></div><figcaption>Everything stays a private draft until the owner publishes.</figcaption></figure></div>
+<div class="m"><figure><div class="f"><video muted loop playsinline preload="none" poster="assets/c/fn-edit.webp" data-src="assets/c/fn-edit.mp4" width="1280" height="720" aria-label="A headline is rewritten and gets a yellow background through AI"></video></div><figcaption>Edits happen on the selected element. Every change is logged and can be undone.</figcaption></figure></div>
+</section>
+<section class="part" id="decisions" aria-label="Decisions">
+<div class="say"><h2>Four choices that made it trustworthy</h2><div><p>AI output that looks finished but can’t be edited is hard to trust and harder to fix. These choices came from that.</p></div></div>
+<ul class="choose"><li><h3>Real components, not a flat page</h3><p>Slower to design for, but every generated page stays editable and follows the store’s own colours.</p></li><li><h3>A plan before the result</h3><p>One extra step. It lets the owner see what is coming and fix the brief, not the output.</p></li><li><h3>An estimated conversion rate on each funnel</h3><p>It turns “does this look good?” into “which one will sell better?”</p></li><li><h3>Time and tokens shown on each action</h3><p>Owners see what the AI is doing and what it costs.</p></li></ul>
+</section>
+<section class="part" id="checkout" aria-label="Checkout">
+<div class="say"><h2>One declined card should not cost a sale.</h2><div><p>I also worked on Smart Payment Routing. Owners connect several payment providers and set the order and the rules per region.</p><p>When one declines or times out, the next one tries. My part was making those rules clear to set up and easy to trust.</p></div></div>
+<div class="m"><figure><div class="f"><video muted loop playsinline preload="none" poster="assets/n/fn-routing-poster.webp" data-src="assets/n/fn-routing.mp4" width="1280" height="860" aria-label="A payment is declined and retried on the next provider"></video></div><figcaption>From the public product page. <a class="lnk" href="https://funnelish.com/smart-payment-routing">See the live feature</a></figcaption></figure></div>
+</section>
+<section class="part" id="outcome" aria-label="Outcome">
+<div class="say"><h2>Owners now make the custom funnel themselves.</h2><div><p>They no longer wait for a designer. AI pages, templates and the builder share one set of tokens, which I started, so the output looks like the rest of the product.</p><p>What I learned: the prompt box was the easy part. The work was in the library behind it and in making the result easy to change.</p></div></div>
+</section>
+<p class="note">The product video and the payment animation are public Funnelish material. Internal screens are under NDA. I can walk through the real process in an interview.</p>
 </main>
-
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px"><span>© 2026 Angga · Yogyakarta, Indonesia</span><span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a></span></div>
-</footer>
-<script src="assets/main.js"></script>
-<script src="assets/fx-pipeline.js" defer></script>
-<script>
-(function(){var els=document.querySelectorAll('[data-count]');if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null;
-function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-k,3));el.textContent=pre+v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.6});
-els.forEach(function(el){io.observe(el)})})();
-</script>
-
+<a class="next" href="koprez.html"><span>Next project</span><strong>Koprez</strong><i aria-hidden="true"></i><small aria-hidden="true">Keep scrolling</small></a>
+<footer class="end"><a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a><a href="https://www.linkedin.com/in/awanae/">LinkedIn</a><a href="assets/Angga-Ady-Ermawan-CV.pdf">CV</a></footer>
+<script src="assets/n/case.js"></script>
 </body>
 </html>

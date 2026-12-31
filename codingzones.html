@@ -1,216 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodingZones Case Study – Kids Learning App Product Design | Angga Ady Ermawan</title>
-<meta name="description" content="Product design case study: how I designed and shipped CodingZones, a mobile-first learning web app with 20 short logic and early-coding games for children in Indonesia.">
-<link rel="canonical" href="https://aaegraphic.com/codingzones.html">
-<meta name="author" content="Angga Ady Ermawan">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Angga Ady Ermawan">
-<meta property="og:title" content="CodingZones case study – Angga Ady Ermawan">
-<meta property="og:description" content="Turning screen time into thinking time: designing 20 learning games for kids on low-end phones.">
-<meta property="og:url" content="https://aaegraphic.com/codingzones.html">
-<meta property="og:image" content="https://aaegraphic.com/assets/og-codingzones.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CodingZones case study – Angga Ady Ermawan">
-<meta name="twitter:description" content="How I designed and shipped a learning web app for kids on low-end phones.">
-<meta name="twitter:image" content="https://aaegraphic.com/assets/og-codingzones.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://aaegraphic.com/codingzones.html#article", "headline": "CodingZones: turning screen time into thinking time", "description": "Case study: how Angga Ady Ermawan designed and shipped CodingZones, a mobile-first learning web app with 20 short games for children in Indonesia.", "url": "https://aaegraphic.com/codingzones.html", "image": "https://aaegraphic.com/assets/og-codingzones.jpg", "inLanguage": "en", "dateModified": "2026-11-17T23:30:00+07:00", "author": {"@type": "Person", "@id": "https://aaegraphic.com/#person", "name": "Angga Ady Ermawan", "url": "https://aaegraphic.com/"}}</script>
-<meta name="theme-color" content="#08080A">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/upgrade.css">
-<link rel="stylesheet" href="assets/ps-anim.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodingZones, a case study by Awan</title>
+<meta name="description" content="How Awan designed and shipped CodingZones, twenty short logic and coding games for children in Indonesia.">
+<link rel="stylesheet" href="assets/n/site.css">
+<link rel="stylesheet" href="assets/n/case.css">
+<link rel="prefetch" href="jalan.html">
+<link rel="preload" href="assets/n/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{let t=sessionStorage.nx,r=document.documentElement;if(t){delete sessionStorage.nx;r.className="arr";r.style.setProperty("--nt",JSON.stringify(t))}}catch(e){}</script>
 </head>
-<body>
-<div class="bg-aura" aria-hidden="true"></div>
-<a class="skip" href="#challenge">Skip to case study</a>
-<header class="nav cs-nav">
-  <div class="wrap">
-    <a class="logo cs-back" href="index.html#work" aria-label="Back to all projects" title="Back to all projects"><span class="mark mark-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><span class="cs-name">CodingZones</span></a>
-    <nav class="links cs-links" aria-label="CodingZones case study">
-      <a class="opt" href="#challenge">Challenge</a>
-      <a class="opt" href="#decisions">Key decisions</a>
-      <a class="opt" href="#system">One system</a>
-      <a class="opt" href="#games">The games</a>
-      <a class="opt" href="#growth">Growth check</a>
-      <a class="opt" href="#brand">Brand & motion</a>
-      <a class="opt" href="#build">Building it</a>
-      <a class="opt" href="#outcome">Outcome</a>
-      <a class="opt" href="#learned">What I learned</a>
-    </nav>
-    <a class="btn sm cs-cta" href="index.html#contact">Let's talk</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><b class="mb-t"><i>Menu</i><i>Close</i></b><span class="mb-ic"><span></span><span></span></span></button>
-  </div>
-<div class="m-menu" id="m-menu" hidden><nav aria-label="CodingZones sections"><a href="#challenge" style="--i:0">Challenge</a><a href="#decisions" style="--i:1">Key decisions</a><a href="#system" style="--i:2">One system</a><a href="#games" style="--i:3">The games</a><a href="#growth" style="--i:4">Growth check</a><a href="#brand" style="--i:5">Brand & motion</a><a href="#build" style="--i:6">Building it</a><a href="#outcome" style="--i:7">Outcome</a><a href="#learned" style="--i:8">What I learned</a><a href="index.html#work" style="--i:9">&larr; All projects</a></nav><a class="btn primary m-cta-btn" href="index.html#contact">Let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><p class="m-mail">aaegraphic@gmail.com</p></div>
+<body class="case">
+<a class="skip" href="#problem">Skip to case study</a>
+<header class="top">
+  <a class="name" href="index.html">Awan</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <p class="clock">Yogyakarta <time id="clock"></time></p>
 </header>
-
 <main>
-<section class="case-hero">
-  <div class="wrap">
-    <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m5-5-5 5 5 5"/></svg>All projects</a>
-    <h1>CodingZones: turning screen time into thinking time</h1>
-    <p class="lede">A mobile-first learning web app for children in Indonesia. Twenty short games train logic, patterns, early coding and AI thinking. Five games are free, and the rest unlock with an affordable monthly code. I designed and shipped it end to end.</p>
-    <div class="facts">
-      <div><small>My role</small><b>Product designer, end to end</b></div>
-      <div><small>Team</small><b>Me, with an AI coding assistant</b></div>
-      <div><small>Platform</small><b>Mobile-first web app (PWA)</b></div>
-      <div><small>Status</small><b>Live at codingzones.com</b></div>
-    </div>
-    <div class="cs-result"><small>The result</small><p><b>Live at codingzones.com with 20 games.</b> Five are free and the rest unlock with an affordable monthly code. I designed and shipped it end to end.</p><div class="cs-jump"><a href="#decisions">Jump to the solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a><a href="#outcome">See the outcome <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a></div></div>
-  </div>
+<figure class="cover"><div class="hero-m"><img src="assets/n/cz.webp" alt="Three CodingZones screens: an animal game, the home screen and a robot path game" loading="lazy" width="1600" height="900"></div><figcaption>The game library</figcaption></figure>
+<div class="ov"><h1>CodingZones</h1><p class="lead">Twenty short games that teach logic to kids aged 3 to 10, on whatever phone the family has.</p></div>
+<dl class="facts"><div><dt>Role</dt><dd>Designer and product owner</dd></div><div><dt>Team</dt><dd>Me, with an AI coding assistant</dd></div><div><dt>Platform</dt><dd>Mobile web app, in Indonesian</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+<div class="nums"><p><strong>20</strong><span>games shipped</span></p><p><strong>230+</strong><span>small releases, each checked on phone and desktop</span></p><p><strong>7 MB</strong><span>for the whole app, and it works offline</span></p></div>
+<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#play">Playing</a><a href="#system">System</a><a href="#parents">Parents</a><a href="#decisions">Decisions</a><a href="#outcome">Outcome</a></div></nav>
+<section class="part" id="problem" aria-label="Problem">
+<div class="say"><h2>Two users share one cheap phone.</h2><div><p>Parents want screen time that is worth something, with no ads or surprise payments. Children want fun they can manage alone, often before they can read.</p><p>In most homes I design for, both use the same low-end Android with limited data.</p></div></div>
 </section>
-
-<div class="wrap">
-  <figure class="cover shot rv"><img src="assets/cz/cover.webp" alt="Three CodingZones screens: an animal guessing game, the personalised home screen and a robot coding puzzle" width="1600" height="900"></figure>
-</div>
-
-<div class="wrap case-body">
-  <nav class="toc" aria-label="On this page">
-    <a href="#challenge" class="on">Challenge</a>
-    <a href="#decisions">Key decisions</a>
-    <a href="#system">One system</a>
-    <a href="#games">The games</a>
-    <a href="#growth">Growth check</a>
-    <a href="#brand">Brand & motion</a>
-    <a href="#build">Building it</a>
-    <a href="#outcome">Outcome</a>
-    <a href="#learned">What I learned</a>
-  </nav>
-
-  <div>
-    <section class="chapter" id="challenge">
-      <span class="eyebrow">The challenge</span>
-      <h2>Two users, one cheap phone</h2>
-      <p>Parents want screen time that is actually useful, not another hour of scrolling short videos. Children want something fun that they can play without help, often before they can read. And in most Indonesian homes, both of them share one low-end Android phone with limited data.</p>
-      <div class="grid2">
-        <div class="box"><b>The parent</b><p>Wants to trust the app before paying, worries about ads, top-ups and data use, and needs a way to stop the session.</p></div>
-        <div class="box"><b>The child</b><p>Can't type or read well, taps fast, loses interest quickly and needs clear, instant feedback.</p></div>
-      </div>
-      <figure class="ps rv" aria-label="Animation: problem and solution">
-        <div class="ps-win" aria-hidden="true">
-          <div class="ps-tabs"><span class="ps-tab p">1 · The problem</span><span class="ps-tab s">2 · My solution</span></div>
-          <div class="ps-sc a"><div class="cz-a"><div class="cz-ph"><div class="cz-feed"><i></i><i></i><i></i><i></i><i></i></div></div><div class="ps-card"><span class="ps-k">One shared phone</span><div class="ps-row"><span>Screen time</span><b>keeps going</b></div><div class="ps-bar cz-time"><i></i></div><div class="ps-row"><span>Learned</span><b>nothing new</b></div><div class="ps-bar cz-learn"><i></i></div><span class="ps-pill ps-bad i18">Endless scrolling</span></div></div></div>
-          <div class="ps-sc b"><div class="cz-b"><div class="cz-ph"><div class="cz-game"><div class="cz-top"><span>Robot path</span><span class="cz-spk">&#9835;</span></div><div class="cz-grid"><b class="path"></b><b class="path"></b><b class="path"></b><b></b><b></b><b></b><b class="path"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><span class="cz-goal i56">&#9733;</span><span class="cz-bot"></span></div><div class="cz-cmds"><span class="i56">&rarr;</span><span class="i62">&rarr;</span><span class="i62">&darr;</span></div><span class="cz-star i80">&#9733; +1 star</span></div></div><div class="ps-card"><span class="ps-k">A few minutes a day</span><div class="ps-row"><span>Session</span><b>time limit</b></div><div class="ps-bar cz-sess"><i></i></div><p>No sign-up, no ads, prompts read aloud.</p><span class="cz-lock i80">&#128274; Parent lock</span></div></div></div>
-          <div class="ps-cap"><span class="c1">Problem: one shared phone, endless short videos, and nothing a child learns from them.</span><span class="c2">Solution: short games a child can play alone, with voice prompts, instant feedback and a parental time limit.</span></div>
-        </div>
-        <figcaption>Problem and solution in one loop (simplified).</figcaption>
-      </figure>
-      <div class="callout"><small>The question I started with</small><b>How might a child learn real logic in a few minutes a day, on a cheap phone, without needing an adult to help or a reason for the parent to worry?</b></div>
-    </section>
-
-    <section class="chapter" id="decisions">
-      <span class="eyebrow">Key decisions</span>
-      <h2>Six decisions that shaped the product</h2>
-      <div class="grid2">
-        <div class="box"><b>1. No sign-up</b><p>Open the app and play in seconds. There is no account, email or password standing between a child and the first game.</p></div>
-        <div class="box"><b>2. Play before pay</b><p>Five games are free forever, and premium games have a trial mode, so parents see the value before any purchase. No ads, no top-ups.</p></div>
-        <div class="box"><b>3. Voice-first UI</b><p>Every prompt can be read aloud, and controls are big touch targets, so children who can't read yet can still play alone.</p></div>
-        <div class="box"><b>4. One system, twenty games</b><p>A shared engine, level picker and feedback pattern. Learn one game and you know how to play them all.</p></div>
-        <div class="box"><b>5. A parental brake</b><p>A per-session time limit with a lock screen, and a simple math gate that only an adult can pass.</p></div>
-        <div class="box"><b>6. Built for low-end phones</b><p>No frameworks, 6–25 KB per game and about 7 MB for the whole app, with offline support as a PWA.</p></div>
-      </div>
-      <div class="cz-row">
-        <figure class="cz-ph"><img src="assets/cz/landing.webp" alt="Landing page: headline, Try free now button, a button for schools and tutoring centres, and the promises: 5 free games, no ads and no top-ups, light on data" width="540" height="1129"><figcaption>The promise up front: free to try, no ads, light on data, plus a separate path for schools.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/home.webp" alt="Personalised home screen with age group, stars, play count, last played game and games suited to the age" loading="lazy" width="540" height="1129"><figcaption>Home adapts to the child: age group, stars earned and one tap back into the last game.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="chapter" id="system">
-      <span class="eyebrow">One system</span>
-      <h2>Designing a system, not twenty one-off games</h2>
-      <p>With one designer and twenty games, consistency had to come from the system. Every game shares the same frame: a top bar with the game name, stars, help, settings and close; a progress bar for rounds or levels; the play area; and a voice prompt with a speaker button. Trial games carry a clear "COBA" (trial) badge in the same place.</p>
-      <p>The library works the same way. Parents can filter by type (coding, AI, online safety, design, websites, little ones, logic), by free or premium access and by age, and switch between a grid and a list. Each card shows the difficulty, the play time and the age range, so a parent can choose in seconds.</p>
-      <div class="cz-row">
-        <figure class="cz-ph"><img src="assets/cz/filter.webp" alt="Game library with the type filter open: All, Coding, AI, Safety, Design, Website, Little ones, Logic" loading="lazy" width="540" height="1129"><figcaption>Filters by type, access and age. Questions and maps are shuffled, so each play is different.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/list.webp" alt="List view of games with category, title, one-line description, difficulty, minutes and age range" loading="lazy" width="540" height="1129"><figcaption>List view: difficulty, minutes and age on every card, and a clear Free label.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/level.webp" alt="Level picker with the robot guide, a short note for parents and two levels: easy and medium" loading="lazy" width="540" height="1129"><figcaption>Every game starts the same way: Zozo, a note for parents and a simple level choice.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="chapter" id="games">
-      <span class="eyebrow">The games</span>
-      <h2>Small games, real thinking skills</h2>
-      <p>Each game targets one skill and fits into a few minutes. The interaction is always the simplest one a small hand can do: tap a big answer, drag a shape, or press an arrow.</p>
-      <div class="cz-row cz-row-4">
-        <figure class="cz-ph"><img src="assets/cz/cilukba.webp" alt="Animal guessing game: a voxel monkey celebrates a correct answer with confetti and the voice line This is a monkey" loading="lazy" width="540" height="1129"><figcaption>Cilukba: match animals to their shadows, with a voice line and a small celebration.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/mudik.webp" alt="Coding puzzle: the player queues arrow commands to move a robot to its house, then presses Run" loading="lazy" width="540" height="1129"><figcaption>Mudik: plan a sequence of steps, then press Run. The first idea of coding.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/kereta.webp" alt="Pattern game: blue and yellow train carriages and a question mark, with three carriage colours to choose from" loading="lazy" width="540" height="1129"><figcaption>Kereta: spot the colour pattern and pick the next carriage.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/panen.webp" alt="Counting game: pick three pears from a voxel tree into a basket" loading="lazy" width="540" height="1129"><figcaption>Panen: count while picking fruit. Trial games show a COBA badge.</figcaption></figure>
-      </div>
-      <div class="cz-row">
-        <figure class="cz-ph"><img src="assets/cz/siluet.webp" alt="Shape matching game: move and resize a sailboat over its silhouette, with a match meter" loading="lazy" width="540" height="1129"><figcaption>Siluet: move and resize a shape until it fits its silhouette.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/kubik.webp" alt="Block puzzle: fit coloured block pieces into the empty spaces of a grid" loading="lazy" width="540" height="1129"><figcaption>Kubik: spatial reasoning with block pieces.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="chapter" id="growth">
-      <span class="eyebrow">New feature</span>
-      <h2>Cek Tumbuh Kembang: a gentle check for parents</h2>
-      <p>CodingZones grew beyond games with a short development check for parents. One simple question at a time, parents tell what their child can already do across areas like social and emotion, language and speech, and thinking. The result is not a score to worry about. It turns into small play ideas parents can try at home, and links back to the games.</p>
-      <div class="cz-row cz-row-4">
-        <figure class="cz-ph"><img src="assets/cz/tk-question.webp" alt="Question 1 of 9 in Social and Emotion: does the child play near other children and sometimes join in, with an illustration, an example and three big answers" loading="lazy" width="392" height="844"><figcaption>One question per screen, with a picture, a real-life example and three big answers.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/tk-flag.webp" alt="An important question marked in dark: has the child lost a skill they used to have, with answers No, Not sure and Yes" loading="lazy" width="392" height="844"><figcaption>An important question stands out on its own, and the safe answer stays green.</figcaption></figure>
-        <figure class="cz-ph"><img src="assets/cz/tk-ideas.webp" alt="Play ideas to try: each idea opens into steps, when to do it and how to know it worked" loading="lazy" width="392" height="844"><figcaption>Results become play ideas with steps, timing and a clear &ldquo;it worked if&rdquo;.</figcaption></figure>
-      </div>
-      <div class="grid2">
-        <div class="box"><b>Honest answers, not guesses</b><p>&ldquo;Sudah bisa&rdquo;, &ldquo;Belum yakin&rdquo; and &ldquo;Belum&rdquo; give parents a calm middle option, so they never have to guess.</p></div>
-        <div class="box"><b>Examples parents recognise</b><p>Every question comes with an everyday example, like playing with blocks next to a cousin, so it is easy to answer.</p></div>
-        <div class="box"><b>Important questions stand out</b><p>A question about losing a skill gets its own look, and its answers are ordered so green still means &ldquo;all good&rdquo;.</p></div>
-        <div class="box"><b>From result to action</b><p>Results lead to play ideas with simple steps and a clear sign of success, with Hasil, Ide main and Game one tap apart.</p></div>
-      </div>
-      <figure class="rv" style="margin:22px 0 0"><img style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line2)" src="assets/cz/tk-illustrations.webp" alt="A sheet of more than ninety illustrations with the same child, mother and father characters, showing everyday moments from baby to preschool age" loading="lazy" width="1100" height="1100"><figcaption style="margin-top:10px;font-size:13.5px;color:var(--text2)">90+ illustrations with the same characters, so every question feels like part of one family story, from baby to preschool age.</figcaption></figure>
-    </section>
-
-    <section class="chapter" id="brand">
-      <span class="eyebrow">Brand & motion</span>
-      <h2>A cheerful voxel world</h2>
-      <p>I built a world children already find familiar and fun: blocky voxel landscapes, two child characters and Zozo, the robot guide who introduces every game. Animals and fruit are animated, correct answers get a short celebration, and the copy is 100% Bahasa Indonesia.</p>
-      <p>Sound is part of the interface, not decoration. Every voice line was scripted, recorded and levelled so that prompts are clear on a cheap phone speaker. Short launch videos for parents are labelled wherever AI footage is used.</p>
-    </section>
-
-    <section class="chapter" id="build">
-      <span class="eyebrow">Building it</span>
-      <h2>Designer as product owner, AI as engineering partner</h2>
-      <p>I directed an AI coding assistant as my engineering partner: I set the structure, the shared components and the performance budget, reviewed every change and owned QA. Each release was tested at phone and desktop widths before it went live.</p>
-      <div class="grid3">
-        <div class="box"><span class="big">20</span><b>Games shipped</b><p>Across logic, patterns, early coding, AI thinking and online safety.</p></div>
-        <div class="box"><span class="big">230+</span><b>Versions released</b><p>Small, frequent releases, each one tested on phone and desktop widths.</p></div>
-        <div class="box"><span class="big">~7 MB</span><b>Whole app</b><p>6–25 KB per game, no frameworks, and it works offline.</p></div>
-      </div>
-    </section>
-
-    <section class="chapter" id="outcome">
-      <span class="eyebrow">Outcome</span>
-      <h2>Live, and learning what makes parents pay</h2>
-      <p>CodingZones is live with 20 games, a free tier and premium access by monthly code, plus a separate offer for schools and tutoring centres. The next step is measuring which games children come back to and which channel brings paying parents.</p>
-    </section>
-
-    <section class="chapter" id="learned">
-      <span class="eyebrow">What I learned</span>
-      <h2>Design for the child, sell to the parent</h2>
-      <p>The child decides whether a game is fun, but the parent decides whether to pay. Designing for both changed every screen: playful and wordless for the child, clear and reassuring for the adult.</p>
-      <p>I also learned that paid ads are not a shortcut. Early ads brought visitors but not enough paying parents to cover their cost. That is why I'm now focusing on schools and tutoring centres, where one decision reaches a whole class.</p>
-    </section>
-
-    <div class="next rv">
-      <div><span class="eyebrow">See it live</span><h3>Play the free games at codingzones.com</h3></div>
-      <a class="btn primary" href="https://codingzones.com" target="_blank" rel="noopener">Visit codingzones.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
-  </div>
-</div>
+<section class="part" id="play" aria-label="Playing">
+<div class="say"><h2>Open it, hear the question, tap the answer.</h2><div><p>There is no sign-up. Every prompt can be read aloud and every target is big, so a child who can’t read yet can still play alone.</p></div></div>
+<div class="m phones" style="--n:3;--pb:#17223f;--pc:#d5dcf0"><figure><img src="assets/c/cz-cilukba.webp" alt="Cilukba shadow matching game" loading="lazy" width="540" height="1129"><figcaption>Match an animal to its shadow.</figcaption></figure><figure><img src="assets/c/cz-mudik.webp" alt="Mudik step planning game" loading="lazy" width="540" height="1129"><figcaption>Plan the steps, then press run. A first idea of coding.</figcaption></figure><figure><img src="assets/c/cz-kereta.webp" alt="Kereta colour pattern game" loading="lazy" width="540" height="1129"><figcaption>Find the pattern and pick the next carriage.</figcaption></figure></div>
+</section>
+<section class="part" id="system" aria-label="System">
+<div class="say"><h2>Learn one game and you know all twenty.</h2><div><p>I designed a frame, not twenty separate games. The bar, the progress, the voice prompt and the feedback stay in the same place.</p><p>The library works the same way: each card shows age, minutes and difficulty, so a parent can choose in seconds.</p></div></div>
+<div class="m phones" style="--n:3;--pb:#cfe6f7;--pc:#38526b"><figure><img src="assets/c/cz-home.webp" alt="Home screen with age group and last game" loading="lazy" width="540" height="1129"><figcaption>Home remembers the child’s age and last game.</figcaption></figure><figure><img src="assets/c/cz-list.webp" alt="Game list with difficulty, minutes and age" loading="lazy" width="540" height="1129"><figcaption>Difficulty, minutes and age on every card.</figcaption></figure><figure><img src="assets/c/cz-level.webp" alt="Level choice introduced by the robot Zozo" loading="lazy" width="540" height="1129"><figcaption>Every game opens the same way, with a note for parents.</figcaption></figure></div>
+</section>
+<section class="part" id="parents" aria-label="Parents">
+<div class="say"><h2>A gentle check on how a child is growing.</h2><div><p>Parents answer one simple question at a time about what their child can already do. “Not sure yet” is always an option, so nobody has to guess.</p><p>The result is a list of play ideas to try at home, not a score to worry about.</p></div></div>
+<div class="m phones" style="--n:2;--pb:#dff0dc;--pc:#3b5a3a"><figure><img src="assets/c/cz-tk-question.webp" alt="A question about playing with other children" loading="lazy" width="392" height="844"><figcaption>One question, a picture and an everyday example.</figcaption></figure><figure><img src="assets/c/cz-tk-ideas.webp" alt="Play ideas with steps" loading="lazy" width="392" height="844"><figcaption>Answers turn into play ideas with clear steps.</figcaption></figure></div>
+</section>
+<section class="part" id="decisions" aria-label="Decisions">
+<div class="say"><h2>Where I drew the line</h2><div><p>A children’s product can make more money by being pushier. I chose trust.</p></div></div>
+<ul class="choose"><li><h3>Five games free forever, no ads</h3><p>Parents see the value before they pay.</p></li><li><h3>A time limit with an adult lock</h3><p>The app helps end the session, even though that means less play time.</p></li><li><h3>No frameworks</h3><p>It cost me convenience and kept each game at 6 to 25 KB.</p></li></ul>
+</section>
+<section class="part" id="outcome" aria-label="Outcome">
+<div class="say"><h2>Live, and still learning what makes parents pay.</h2><div><p>Early ads brought visitors, but not enough paying parents to cover their cost. I am now focusing on schools and tutoring centres, where one decision reaches a whole class.</p><p>What I learned: the child decides if it is fun, the parent decides if it is worth it. Every screen has to answer both.</p></div></div>
+</section>
+<p class="note">I directed an AI coding assistant, reviewed every change and did the testing. <a class="lnk" href="https://codingzones.com">Play the free games</a></p>
 </main>
-
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px"><span>© 2026 Angga · Yogyakarta, Indonesia</span><span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a></span></div>
-</footer>
-<script src="assets/main.js"></script>
+<a class="next" href="jalan.html"><span>Next project</span><strong>Jalan</strong><i aria-hidden="true"></i><small aria-hidden="true">Keep scrolling</small></a>
+<footer class="end"><a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a><a href="https://www.linkedin.com/in/awanae/">LinkedIn</a><a href="assets/Angga-Ady-Ermawan-CV.pdf">CV</a></footer>
+<script src="assets/n/case.js"></script>
 </body>
 </html>
