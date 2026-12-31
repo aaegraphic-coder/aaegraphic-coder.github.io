@@ -1,7 +1,8 @@
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){v.src||(v.src=v.dataset.src);v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){if(v.dataset.off)return;v.src||(v.src=v.dataset.src);v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
 document.querySelectorAll('video[data-src]').forEach(v=>{if(calm||navigator.connection?.saveData){v.src=v.dataset.src;v.controls=true}else vio.observe(v)});
+document.querySelectorAll('video.walk').forEach(v=>v.addEventListener('click',()=>{if(v.controls)return;if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}));
 const links=[...document.querySelectorAll('.toc a')];
 const mark=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.hash==='#'+e.target.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollTo({left:a.offsetLeft-24,behavior:calm?'auto':'smooth'})})}),{rootMargin:'-35% 0px -60%'});
 document.querySelectorAll('.part[id]').forEach(s=>mark.observe(s));
@@ -13,7 +14,11 @@ const toc=document.querySelector('.toc');if(toc){const tl=toc.querySelector('.tl
   let e=0;for(let i=0;i<parts.length;i++)if(T[i]<=0)e=X[i]+(X[i+1]-X[i])*Math.min(1,-T[i]/(T[i+1]-T[i]));
   tp.style.setProperty('--e',Math.max(0,e)+'px');tp.style.setProperty('--s',-tl.scrollLeft+'px')};
  const ask=()=>{q||(q=requestAnimationFrame(fill))};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tl.addEventListener('scroll',ask,{passive:true});fill()}
-const c=document.getElementById('clock');if(c){const t=()=>c.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format();t();setInterval(t,15000)}
+/* clock: Indonesia time, the ring fills once a minute */
+{const c=document.getElementById('clock'),arc=document.querySelector('.ring circle+circle');if(c){const f=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Jakarta'}),hm=c.querySelector('b'),ap=c.querySelector('.ap');
+ const sync=()=>{const s=Date.now()%60000/1000;if(calm)arc.style.strokeDashoffset=60-s;else{arc.style.animation='none';arc.getBoundingClientRect();arc.style.animation='';arc.style.animationDelay=-s+'s'}};
+ const tick=()=>{const p=Object.fromEntries(f.formatToParts().map(x=>[x.type,x.value]));hm.textContent=p.hour+':'+p.minute;ap.textContent=p.dayPeriod;if(calm)sync();setTimeout(tick,1005-Date.now()%1000)};
+ tick();sync();document.addEventListener('visibilitychange',()=>document.hidden||sync())}}
 const doc=document.querySelector('.doc');if(doc){const b=doc.querySelector('.btn'),cl=doc.querySelector('.flag span'),h=doc.querySelector('.tip h3'),p=doc.querySelector('.tip p'),A=[cl.textContent,h.textContent,p.textContent];
  b.onclick=()=>{const ok=doc.classList.toggle('ok');cl.textContent=ok?'Liability is capped at the contract value for both parties.':A[0];h.textContent=ok?'Clause balanced':A[1];p.textContent=ok?'Both sides now carry the same risk. The person decided, not the AI.':A[2];b.textContent=ok?'Undo':'Accept the fairer version'}}
 const r=document.getElementById('w');if(r){const f=()=>r.closest('.de').style.setProperty('--w',r.value+'%');r.oninput=f;f()}
@@ -39,7 +44,7 @@ const dep=document.querySelector('.dep');if(dep)dep.onchange=()=>{const a=[...de
 /* reveal: things below the fold fade in one after another as they arrive */
 if(!calm&&'IntersectionObserver'in window){let wave=0,when=0;const seen=new IntersectionObserver(es=>{const now=performance.now();if(now-when>120)wave=0;when=now;
   es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(({target:t})=>{seen.unobserve(t);const d=Math.min(wave++,6)*85;t.style.transitionDelay=d+'ms';t.classList.add('in');setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},d+950)})},{threshold:.06,rootMargin:'0px 0px -7% 0px'});
- document.querySelectorAll('.nums p,.say>*,.side>*,.m>figure,.choose li,.gap>p,.lib>div,.doc>*,.de,.rank>*,.ko>*,.part>.note,main>.note').forEach(e=>{const r=e.getBoundingClientRect();if(!r.height||r.top>innerHeight*.9){e.classList.add('rv');seen.observe(e)}})}
+ document.querySelectorAll('.nums p,.say>*,.side>*,.m>figure,.choose li,.gap>p,.lib>div,.doc>*,.de,.rank>*,.zoo,.ko>*,.part>.note,main>.note').forEach(e=>{const r=e.getBoundingClientRect();if(!r.height||r.top>innerHeight*.9){e.classList.add('rv');seen.observe(e)}})}
 /* next project: reach the end, keep scrolling, the line fills and the next case opens */
 const nx=document.querySelector('.next'),root=document.documentElement;
 if(nx){if(calm){root.classList.add('still');root.classList.remove('arr')}else{const ti=nx.querySelector('strong');let p=0,goal=0,raf=0,since=0,last=0,y0=null,gone=false,pass=false;

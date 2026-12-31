@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limura Skin Quiz, a case study by Awan</title>
+<meta name="description" content="How Awan designed a one-minute skincare quiz that turns answers into an order, shipped as a Funnelish template.">
+<link rel="stylesheet" href="assets/n/site.css">
+<link rel="stylesheet" href="assets/n/case.css">
+<link rel="prefetch" href="koprez.html">
+<link rel="preload" href="assets/n/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{let t=sessionStorage.nx,r=document.documentElement;if(t){delete sessionStorage.nx;r.className="arr";r.style.setProperty("--nt",JSON.stringify(t))}}catch(e){}</script>
+</head>
+<body class="case">
+<a class="skip" href="#problem">Skip to case study</a>
+<header class="top">
+  <a class="name" href="index.html"><img src="assets/n/logo.webp" alt="Awan" width="683" height="144"></a>
+  <nav aria-label="Main"><a href="index.html#cases">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <div class="tr"><p class="clock"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="8" pathLength="60"/></svg><time id="clock"><b></b><span class="ap"></span></time><span class="tz">Indonesia (GMT+7)</span></p><a class="talk" href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg>Let’s talk</a></div>
+</header>
+<main>
+<figure class="cover"><div class="hero-m"><video class="walk" muted loop playsinline preload="none" poster="assets/c/lm-walk.webp" data-src="assets/c/lm-walk.mp4" width="1600" height="1000" aria-label="Full walkthrough of the Limura quiz, from landing page to thank-you screen"></video></div><figcaption>Full walkthrough of the prototype</figcaption></figure>
+<div class="ov"><h1>Limura Skin Quiz</h1><p class="lead">A one-minute skin quiz that ends in an order, not a list of products.</p></div>
+<dl class="facts"><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Company</dt><dd>Funnelish, UK, remote</dd></div><div><dt>When</dt><dd>February to March 2026</dd></div></dl>
+<div class="nums"><p><strong>3 taps</strong><span>to answer the whole quiz</span></p><p><strong>9 steps</strong><span>designed for mobile and desktop</span></p></div>
+<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#quiz">Quiz</a><a href="#result">Result</a><a href="#reward">Reward</a><a href="#build">Build</a><a href="#outcome">Outcome</a></div></nav>
+<section class="part" id="problem" aria-label="Problem">
+<div class="say"><h2>Shoppers tap the ad, then don’t know what to buy.</h2><div><p>They arrive from social media on a phone. They want better skin, but can’t tell which product fits them.</p><p>The quiz has to ask enough to recommend the right routine, and stay short enough that nobody leaves halfway.</p></div></div>
+</section>
+<section class="part" id="quiz" aria-label="Quiz">
+<div class="say"><h2>Show the answer, don’t name it.</h2><div><p>“Combination skin” means little to most people, but they know it when they see it. So we used photos as the answers.</p><p>A small counter shows how much is left. Back keeps earlier answers. The main button always sits where the thumb is.</p></div></div>
+<div class="m phones bare" style="--n:3;--pb:#f4f5f7"><figure><img src="assets/c/lm-q1.webp" alt="Question 1 of 3, choose your skin type" loading="lazy" width="560" height="1286"><figcaption>Skin type</figcaption></figure><figure><img src="assets/c/lm-q2.webp" alt="Question 2 of 3, current routine" loading="lazy" width="560" height="1286"><figcaption>Current routine</figcaption></figure><figure><img src="assets/c/lm-q3.webp" alt="Question 3 of 3, skincare goal" loading="lazy" width="560" height="1286"><figcaption>Goal</figcaption></figure></div>
+</section>
+<section class="part" id="result" aria-label="Result">
+<div class="say"><h2>No shopping list at the end.</h2><div><p>We ask for an email only once a personal result is waiting. Asking earlier would feel like a toll gate.</p><p>The matched routine opens with two products selected, and checkout keeps that selection. Adding the third is up to the shopper.</p></div></div>
+<div class="m phones bare" style="--n:3;--pb:#f4f5f7"><figure><img src="assets/c/lm-email.webp" alt="Email screen, your personalized routine is ready" loading="lazy" width="560" height="1286"><figcaption>Ask once there is something to give</figcaption></figure><figure><img src="assets/c/lm-result.webp" alt="Personalized 3-step routine with steps ticked" loading="lazy" width="560" height="1286"><figcaption>Each step says why it matters</figcaption></figure><figure><img src="assets/c/lm-checkout.webp" alt="One-page checkout with two of three products ticked" loading="lazy" width="560" height="1286"><figcaption>Same ticks, now in checkout</figcaption></figure></div>
+</section>
+<section class="part" id="reward" aria-label="Reward">
+<div class="say"><h2>Reward the next item. Don’t push it.</h2><div><p>No pop-up upsell. Each extra product unlocks something, and the shopper sees it happen. Try it.</p></div></div>
+<div class="rew"><div><label><input type="checkbox" value="14.99" checked><span>Cleanser</span><b>$14.99</b></label><label><input type="checkbox" value="17.99" checked><span>Clay Mask</span><b>$17.99</b></label><label><input type="checkbox" value="20.99"><span>Moisturizer</span><b>$20.99</b></label></div><div><div class="track"><i></i></div><ol><li class="on">Free gift</li><li class="on">Free shipping</li><li>18% off</li></ol><p aria-live="polite"><strong>$32.98</strong><span>Add one more to get 18% off.</span></p></div></div>
+</section>
+<section class="part" id="build" aria-label="Build">
+<div class="say"><h2>The live funnel had to match the design.</h2><div><p>Before release, every step was compared with the Figma file and each gap went back to the build team.</p></div></div>
+<ul class="choose"><li><h3>Checkout logic</h3><p>Shipping has to show as free as soon as two items are in the cart.</p></li><li><h3>Reward bar</h3><p>All three rules had to work: free gift, free shipping, 18% off.</p></li><li><h3>Missing details</h3><p>Checkout marks only the empty fields and scrolls to the first one.</p></li><li><h3>A way back</h3><p>Retake Quiz sits on both the result and the thank-you screen.</p></li></ul>
+</section>
+<section class="part" id="outcome" aria-label="Outcome">
+<div class="say"><h2>Live as a template any Funnelish store can rebrand.</h2><div><p>I designed it at Funnelish with a Jr. Product Designer, as a ready-made template. <a class="lnk" href="https://homee.myfunnelish.com/landing-page-28910282898249823456254837464">Open the live template</a></p><p>To judge it in a real store, we would watch four things: quiz completion, email capture, orders with all three products, and checkout conversion.</p></div></div>
+</section>
+<p class="note">Limura is a fictional demo brand. Product photos, reviews and customer numbers on the screens are placeholders. The video shows the coded prototype. The live link opens the Funnelish build.</p>
+</main>
+<a class="next" href="koprez.html"><span>Next project</span><strong>Koprez</strong><i aria-hidden="true"></i><small aria-hidden="true">Keep scrolling</small></a>
+<footer class="end"><a href="mailto:aaegraphic@gmail.com">aaegraphic@gmail.com</a><a href="https://www.linkedin.com/in/awanae/">LinkedIn</a><a href="assets/Angga-Ady-Ermawan-CV.pdf">CV</a></footer>
+<script src="assets/n/case.js"></script>
+</body>
+</html>

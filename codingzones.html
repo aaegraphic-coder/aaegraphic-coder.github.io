@@ -14,22 +14,26 @@
 <body class="case">
 <a class="skip" href="#problem">Skip to case study</a>
 <header class="top">
-  <a class="name" href="index.html">Awan</a>
+  <a class="name" href="index.html"><img src="assets/n/logo.webp" alt="Awan" width="683" height="144"></a>
   <nav aria-label="Main"><a href="index.html#cases">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
-  <p class="clock">Yogyakarta <time id="clock"></time></p>
+  <div class="tr"><p class="clock"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="8" pathLength="60"/></svg><time id="clock"><b></b><span class="ap"></span></time><span class="tz">Indonesia (GMT+7)</span></p><a class="talk" href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg>Let’s talk</a></div>
 </header>
 <main>
 <figure class="cover"><div class="hero-m"><img src="assets/n/cz.webp" alt="Three CodingZones screens: an animal game, the home screen and a robot path game" loading="lazy" width="1600" height="900"></div><figcaption>The game library</figcaption></figure>
 <div class="ov"><h1>CodingZones</h1><p class="lead">Twenty short games that teach logic to kids aged 3 to 10, on whatever phone the family has.</p></div>
 <dl class="facts"><div><dt>Role</dt><dd>Designer and product owner</dd></div><div><dt>Team</dt><dd>Me, with an AI coding assistant</dd></div><div><dt>Platform</dt><dd>Mobile web app, in Indonesian</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
 <div class="nums"><p><strong>20</strong><span>games shipped</span></p><p><strong>230+</strong><span>small releases, each checked on phone and desktop</span></p><p><strong>7 MB</strong><span>for the whole app, and it works offline</span></p></div>
-<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#play">Playing</a><a href="#system">System</a><a href="#parents">Parents</a><a href="#decisions">Decisions</a><a href="#outcome">Outcome</a></div></nav>
+<nav class="toc" aria-label="On this page"><div class="tl"><a href="#problem">Problem</a><a href="#play">Playing</a><a href="#characters">Characters</a><a href="#system">System</a><a href="#parents">Parents</a><a href="#decisions">Decisions</a><a href="#outcome">Outcome</a></div></nav>
 <section class="part" id="problem" aria-label="Problem">
 <div class="say"><h2>Two users share one cheap phone.</h2><div><p>Parents want screen time that is worth something, with no ads or surprise payments. Children want fun they can manage alone, often before they can read.</p><p>In most homes I design for, both use the same low-end Android with limited data.</p></div></div>
 </section>
 <section class="part" id="play" aria-label="Playing">
 <div class="say"><h2>Open it, hear the question, tap the answer.</h2><div><p>There is no sign-up. Every prompt can be read aloud and every target is big, so a child who can’t read yet can still play alone.</p></div></div>
 <div class="m phones" style="--n:3;--pb:#17223f;--pc:#d5dcf0"><figure><img src="assets/c/cz-cilukba.webp" alt="Cilukba shadow matching game" loading="lazy" width="540" height="1129"><figcaption>Match an animal to its shadow.</figcaption></figure><figure><img src="assets/c/cz-mudik.webp" alt="Mudik step planning game" loading="lazy" width="540" height="1129"><figcaption>Plan the steps, then press run. A first idea of coding.</figcaption></figure><figure><img src="assets/c/cz-kereta.webp" alt="Kereta colour pattern game" loading="lazy" width="540" height="1129"><figcaption>Find the pattern and pick the next carriage.</figcaption></figure></div>
+</section>
+<section class="part" id="characters" aria-label="Characters">
+<div class="say"><h2>One rule for every animal.</h2><div><p>All fourteen are built from the same blocks, in the same light, facing the same way. A new one fits in without redrawing the rest.</p><p>Each has six frames: quiet, a call with eyes shut, then quiet again. Enough to feel alive, light enough for a cheap phone.</p></div></div>
+<div class="zoo"><ul role="img" aria-label="Fourteen animated block animals: monkey, cat, lion, elephant, rabbit, frog, horse, puppy, chicken, turtle, bird, goat, duck, clownfish"><li style="--r:0;--d:0.00s"></li><li style="--r:1;--d:-0.75s"></li><li style="--r:2;--d:-1.50s"></li><li style="--r:3;--d:-0.15s"></li><li style="--r:4;--d:-0.90s"></li><li style="--r:5;--d:-1.65s"></li><li style="--r:6;--d:-0.30s"></li><li style="--r:7;--d:-1.05s"></li><li style="--r:8;--d:-1.80s"></li><li style="--r:9;--d:-0.45s"></li><li style="--r:10;--d:-1.20s"></li><li style="--r:11;--d:-1.95s"></li><li style="--r:12;--d:-0.60s"></li><li style="--r:13;--d:-1.35s"></li></ul><ol role="img" aria-label="The six frames of the monkey, side by side"><li style="--f:0"></li><li style="--f:1"></li><li style="--f:2"></li><li style="--f:3"></li><li style="--f:4"></li><li style="--f:5"></li></ol><p>Six frames make one call.</p></div>
 </section>
 <section class="part" id="system" aria-label="System">
 <div class="say"><h2>Learn one game and you know all twenty.</h2><div><p>I designed a frame, not twenty separate games. The bar, the progress, the voice prompt and the feedback stay in the same place.</p><p>The library works the same way: each card shows age, minutes and difficulty, so a parent can choose in seconds.</p></div></div>
